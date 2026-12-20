@@ -1,4 +1,4 @@
-import json, sys, html, os, glob, runpy
+import json, sys, html, os, glob, runpy, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from lessons import L
@@ -63,14 +63,46 @@ $('playAll').addEventListener('click',async()=>{try{speechSynthesis.cancel()}cat
 }
 </script>'''
 
-def head(title, search):
+# SEO: public address of the site. Every page gets title, description, canonical and Open Graph tags;
+# sitemap.xml and robots.txt are rebuilt on every run, so new lessons get into the sitemap automatically.
+SITE = 'https://annsggh.github.io/english/'
+SITE_NAME = 'Английский с нуля: бесплатный курс'
+OG_IMAGE = SITE + 'og-image.png'
+# Google Search Console "HTML tag" verification code (content="..."), empty = no tag.
+GOOGLE_VERIFY = ''
+YANDEX_VERIFY = ''
+
+def plain(s, limit=160):
+    s = re.sub(r'<[^>]+>', '', s)
+    s = re.sub(r'\s+', ' ', s).strip()
+    if len(s) > limit:
+        s = s[:limit - 1].rsplit(' ', 1)[0].rstrip(' ,.:;') + '…'
+    return s
+
+def head(title, search, desc, path, extra=''):
+    url = SITE + path
+    e = html.escape
+    verify = ''.join(f'<meta name="{k}" content="{e(v)}">\n' for k, v in (('google-site-verification', GOOGLE_VERIFY), ('yandex-verification', YANDEX_VERIFY)) if v)
     return f'''<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)}</title>
-<meta name="claude:search" content="{html.escape(search)}">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{e(SITE_NAME)}">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{OG_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6c900">
+{verify}{extra}<meta name="claude:search" content="{e(search)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 {CSS}
@@ -99,7 +131,8 @@ def lesson(d):
 <div class="pager">{prev}<a href="index.html">Все уроки</a></div>'''
     data = json.dumps({'n': n, 'route': [[x['n'], x['title']] for x in module_lessons(module_of(n))], 'snd': d['snd'], 'phr': d['phr'], 'dlg': d['dlg'], 'qz': d['qz']}, ensure_ascii=False).replace('</', '<\\/')
     search = f"Урок {n} из {TOTAL} курса английского с нуля, объяснения на русском: {d['title']}. Фразы с озвучкой и транскрипцией русскими буквами, грамматика, диалог и тест. Оформлен как посадочный талон и табло аэропорта."
-    return head(f"Урок {n}: {d['short']}", search) + f'''
+    desc = plain(f"Урок {n} бесплатного курса английского с нуля на русском. {d['teaser']} Фразы с озвучкой, транскрипция, диалог и тест.")
+    return head(f"Урок {n}: {d['title']} | Английский с нуля", search, desc, f"lesson-{n:02d}.html") + f'''
 <header class="band top">
 <div class="in hero">
 <div>
@@ -206,7 +239,13 @@ def home():
                     for m in range(1, module_of(TOTAL) + 1))
     last = L[-1]
     search = "Главная страница курса английского с нуля, где каждый день добавляется новый урок, для поездок, учёбы и работы, с объяснениями на русском. Список уроков карточками, каждый открывает интерактивный урок с озвучкой и тестом. Оформлена в жёлто-чёрных цветах аэропортового табло."
-    return head('Английский с нуля', search) + f'''
+    desc = plain(f"Бесплатный курс английского с нуля до B2 с объяснениями на русском: {TOTAL} уроков, новый каждый день. Фразы для поездок, учёбы и работы, озвучка, транскрипция и тесты.")
+    ld = json.dumps({'@context': 'https://schema.org', '@type': 'Course', 'name': 'Английский с нуля: для поездок, учёбы и работы',
+                     'description': desc, 'url': SITE, 'inLanguage': 'ru', 'isAccessibleForFree': True,
+                     'educationalLevel': 'Beginner', 'teaches': 'Английский язык (американский вариант) с нуля до B2',
+                     'provider': {'@type': 'Organization', 'name': SITE_NAME, 'url': SITE}}, ensure_ascii=False)
+    return head('Английский с нуля бесплатно: курс для поездок, учёбы и работы', search, desc, '',
+                f'<script type="application/ld+json">{ld}</script>\n') + f'''
 <header class="band top">
 <div class="in hero">
 <div>
@@ -256,4 +295,7 @@ os.makedirs(out, exist_ok=True)
 open(f'{out}/index.html', 'w').write(home())
 for d in L:
     open(f'{out}/lesson-{d["n"]:02d}.html', 'w').write(lesson(d))
+open(f'{out}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + ''.join(f'<url><loc>{SITE}{p}</loc></url>\n' for p in [''] + [f'lesson-{d["n"]:02d}.html' for d in L]) + '</urlset>\n')
+open(f'{out}/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n')
 print('ok', len(L))
