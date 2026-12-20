@@ -10,7 +10,7 @@
 
 ## Модуль 2: к уровню B1 (уроки 11–20)
 - [x] 11. Мой день и привычки: Present Simple полностью (he/she -s, do/does), частотные слова always/usually/never
-- [ ] 12. Прямо сейчас: Present Continuous, звонок и видеосвязь (Can you hear me? You're on mute)
+- [x] 12. Прямо сейчас: Present Continuous, звонок и видеосвязь (Can you hear me? You're on mute)
 - [ ] 13. Планы и договорённости: be going to, Present Continuous для будущего, назначить встречу с преподавателем (office hours)
 - [ ] 14. Транспорт в городе: такси, метро, Uber, спросить дорогу; предлоги места и движения
 - [ ] 15. Лекция на слух: как понимать структуру лекции (First of all, In contrast, To sum up), записывать конспект

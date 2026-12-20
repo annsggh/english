@@ -164,10 +164,17 @@ SITE = 'https://annsggh.github.io/english/'
 OG_IMAGE = SITE + 'og-image.png'
 # Anna's free game, shown on both home pages.
 GAME_URL = 'https://annsggh.github.io/night-racers/'
-# "Practice in the race" button in lessons: lesson number -> (link that opens the matching game chapter, chapter name).
-# Empty until the game sends its chapter links; a lesson without an entry shows no button.
-# {lang} in the link is replaced with the page language (ru, en, es, fr, de, it, zh).
-GAME_LINKS = {}
+# "Practice in the race" button in lessons: lesson number -> game chapter number.
+# The link opens that chapter in the page language (?chapter=N&lang=xx). A lesson without an entry shows no button.
+# Chapters come from the game (Curious Fox Racing v1.8.0); add new lessons here when the game adds chapters.
+GAME_CHAPTERS = {  # chapter -> (English name, Russian name)
+    1: ('First Night', 'Первая ночь'),
+    2: ('Takedown', 'Таран'),
+    3: ('Harbor Rain', 'Ливень в гавани'),
+    4: ('Frost Hills', 'Морозные холмы'),
+    5: ('Boss: Cobra', 'Босс: Кобра'),
+}
+GAME_LINKS = {1: 1, 3: 1, 4: 2, 2: 3, 10: 4, 7: 5}
 # Google Search Console "HTML tag" verification code (content="..."), empty = no tag.
 GOOGLE_VERIFY = ''
 YANDEX_VERIFY = ''
@@ -252,8 +259,10 @@ def game_block(lang, n):
     if n not in GAME_LINKS:
         return ''
     t = T[lang]
-    link, chapter = GAME_LINKS[n]
-    link = link.replace('{lang}', t['html_lang'].split('-')[0])
+    ch = GAME_LINKS[n]
+    en_name, ru_name = GAME_CHAPTERS[ch]
+    chapter = ru_name if lang == 'ru' else en_name
+    link = f"{GAME_URL}?chapter={ch}&lang={lang}"
     return f'''<section class="band next" id="race">
 <div class="in">
 <span class="gate">{t['race_gate']}</span>
