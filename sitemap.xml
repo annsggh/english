@@ -1,15 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://annsggh.github.io/english/</loc></url>
-<url><loc>https://annsggh.github.io/english/lesson-01.html</loc></url>
-<url><loc>https://annsggh.github.io/english/lesson-02.html</loc></url>
-<url><loc>https://annsggh.github.io/english/lesson-03.html</loc></url>
-<url><loc>https://annsggh.github.io/english/lesson-04.html</loc></url>
-<url><loc>https://annsggh.github.io/english/lesson-05.html</loc></url>
-<url><loc>https://annsggh.github.io/english/lesson-06.html</loc></url>
-<url><loc>https://annsggh.github.io/english/lesson-07.html</loc></url>
-<url><loc>https://annsggh.github.io/english/lesson-08.html</loc></url>
-<url><loc>https://annsggh.github.io/english/lesson-09.html</loc></url>
-<url><loc>https://annsggh.github.io/english/lesson-10.html</loc></url>
-<url><loc>https://annsggh.github.io/english/lesson-11.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://annsggh.github.io/english/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/"/></url>
+<url><loc>https://annsggh.github.io/english/en/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/"/></url>
+<url><loc>https://annsggh.github.io/english/lesson-01.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/lesson-01.html"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/lesson-01.html"/></url>
+<url><loc>https://annsggh.github.io/english/en/lesson-01.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/lesson-01.html"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/lesson-01.html"/></url>
+<url><loc>https://annsggh.github.io/english/lesson-02.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/lesson-02.html"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/lesson-02.html"/></url>
+<url><loc>https://annsggh.github.io/english/en/lesson-02.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/lesson-02.html"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/lesson-02.html"/></url>
+<url><loc>https://annsggh.github.io/english/lesson-03.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/lesson-03.html"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/lesson-03.html"/></url>
+<url><loc>https://annsggh.github.io/english/en/lesson-03.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/lesson-03.html"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/lesson-03.html"/></url>
+<url><loc>https://annsggh.github.io/english/lesson-04.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/lesson-04.html"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/lesson-04.html"/></url>
+<url><loc>https://annsggh.github.io/english/en/lesson-04.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/lesson-04.html"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/lesson-04.html"/></url>
+<url><loc>https://annsggh.github.io/english/lesson-05.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/lesson-05.html"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/lesson-05.html"/></url>
+<url><loc>https://annsggh.github.io/english/en/lesson-05.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/lesson-05.html"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/lesson-05.html"/></url>
+<url><loc>https://annsggh.github.io/english/lesson-06.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/lesson-06.html"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/lesson-06.html"/></url>
+<url><loc>https://annsggh.github.io/english/en/lesson-06.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/lesson-06.html"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/lesson-06.html"/></url>
+<url><loc>https://annsggh.github.io/english/lesson-07.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/lesson-07.html"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/lesson-07.html"/></url>
+<url><loc>https://annsggh.github.io/english/en/lesson-07.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/lesson-07.html"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/lesson-07.html"/></url>
+<url><loc>https://annsggh.github.io/english/lesson-08.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/lesson-08.html"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/lesson-08.html"/></url>
+<url><loc>https://annsggh.github.io/english/en/lesson-08.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/lesson-08.html"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/lesson-08.html"/></url>
+<url><loc>https://annsggh.github.io/english/lesson-09.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/lesson-09.html"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/lesson-09.html"/></url>
+<url><loc>https://annsggh.github.io/english/en/lesson-09.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/lesson-09.html"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/lesson-09.html"/></url>
+<url><loc>https://annsggh.github.io/english/lesson-10.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/lesson-10.html"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/lesson-10.html"/></url>
+<url><loc>https://annsggh.github.io/english/en/lesson-10.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/lesson-10.html"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/lesson-10.html"/></url>
+<url><loc>https://annsggh.github.io/english/lesson-11.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/lesson-11.html"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/lesson-11.html"/></url>
+<url><loc>https://annsggh.github.io/english/en/lesson-11.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://annsggh.github.io/english/lesson-11.html"/><xhtml:link rel="alternate" hreflang="en" href="https://annsggh.github.io/english/en/lesson-11.html"/></url>
 </urlset>
