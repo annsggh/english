@@ -4,65 +4,139 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Английский с нуля</title>
-<meta name="description" content="Десять интерактивных уроков английского с нуля для поездок, учёбы и работы, с объяснениями на русском и озвучкой.">
+<meta name="claude:search" content="Главная страница курса английского с нуля из десяти уроков для поездок, учёбы и работы, с объяснениями на русском. Список уроков карточками, каждый открывает интерактивный урок с озвучкой и тестом. Оформлена в жёлто-чёрных цветах аэропортового табло.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#121212,#f2f2f2);--soft:light-dark(#5a5a5a,#a9adb5);--sign:#ffd400;--zone:light-dark(#f4f4f1,#1a1d23);--line:light-dark(#e1e1dc,#2c3038);--acc:light-dark(#d7261e,#ff5a4f)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#121212,#f2f2f2);--soft:light-dark(#5a5a5a,#a9adb5);--sign:#ffd400;--signink:#121212;--zone:light-dark(#f4f4f1,#1a1d23);--line:light-dark(#e1e1dc,#2c3038);--acc:light-dark(#d7261e,#ff5a4f);--ok:light-dark(#0a7a3d,#3ccf7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.in{max-width:1000px;margin:0 auto}
-.top{background:var(--sign);color:#121212}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
 h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:800}
-.lead{font-size:19px;color:#3a3a2a;max-width:62ch;margin:0}
-.board{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.board a,.board .soon{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 18px;border-radius:14px;background:var(--zone);color:var(--ink);text-decoration:none;border:2px solid transparent}
-.board a:hover,.board a:focus-visible{border-color:var(--ink)}
-.n{width:52px;height:52px;border-radius:12px;background:#121212;color:var(--sign);display:grid;place-items:center;font-weight:800;font-size:22px}
-.board b{display:block;font-size:19px}
-.board small{color:var(--soft);font-size:15px}
-.st{font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;white-space:nowrap}
-.go{background:var(--sign);color:#121212}
-.wait{border:1px solid var(--line);color:var(--soft)}
-.soon{opacity:.65}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 10px;font-weight:800}
+h3{font-size:20px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:19px;color:var(--soft)}
+.top{background:var(--sign);color:var(--signink)}
+.top .lead{color:#3a3a2a}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.pass{background:#fff;color:#121212;border-radius:18px;display:grid;grid-template-columns:minmax(0,1fr) 92px;box-shadow:0 18px 0 -6px rgba(0,0,0,.18)}
+.pass .main{padding:20px 22px}
+.pass .stub{border-left:2px dashed #cfcfcf;padding:20px 12px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;font-size:13px}
+.pass .row{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:14px}
+.pass .code{font-size:clamp(40px,7vw,60px);font-weight:800;line-height:1}
+.pass small{display:block;font-size:13px;color:#666}
+.plane{width:48px;height:48px;flex:none}
+.route{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.route li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px;padding:6px 0;border-top:1px solid #eee}
+.route .n{width:28px;height:28px;border-radius:50%;background:#121212;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
+.route li.now .n{background:var(--acc)}
+.route li.now{font-weight:600}
+.route .t{color:#666;font-size:13px}
+.bars{display:flex;gap:3px;height:34px;align-items:stretch}
+.bars i{background:#121212;width:3px}.bars i:nth-child(3n){width:1px}.bars i:nth-child(4n){width:5px}
+nav.scroll{display:flex;gap:8px;white-space:nowrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{color:var(--ink);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--ink)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-footer{color:var(--soft);font-size:14px}
-</style>
+.say{width:44px;height:44px;border-radius:50%;border:0;background:var(--sign);color:#121212;display:inline-grid;place-items:center;flex:none}
+.say svg{width:20px;height:20px}
+.say.on{background:var(--acc);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.ph{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;background:var(--zone);border-radius:14px;padding:14px 16px}
+.ph b{display:block;font-size:19px}
+.ph .tr{color:var(--acc);font-size:15px}
+.ph .ru{color:var(--soft);font-size:15px}
+.grp{margin:30px 0 12px;font-size:15px;color:var(--soft);font-weight:600}
+.zone{background:var(--zone)}
+.snd{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin-top:18px}
+.card{background:var(--bg);border-radius:14px;padding:18px;border:1px solid var(--line)}
+.card .big{font-size:30px;font-weight:800;line-height:1.1;margin-bottom:6px}
+.card .ex{display:flex;gap:10px;align-items:center;margin-top:10px}
+.gram{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:760px){.gram{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:17px}
+td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:14px;color:var(--soft);font-weight:600}
+td b{color:var(--acc)}
+.dlg{display:grid;gap:10px;max-width:760px}
+.line{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}
+.line .who{font-size:13px;color:var(--soft)}
+.line.b{grid-template-columns:minmax(0,1fr) 44px}
+.line.b .txt{text-align:right}
+.line.b .say{order:2}
+.bubble{background:var(--zone);border-radius:14px;padding:10px 14px}
+.line.b .bubble{background:var(--sign);color:#121212}
+.line.b .bubble .who,.line.b .bubble .ru{color:#4a4a3a}
+.bubble .ru{font-size:14px;color:var(--soft)}
+.play{border:0;background:var(--ink);color:var(--bg);border-radius:99px;padding:12px 20px;min-height:44px;font-weight:600;margin:6px 0 18px}
+.q{margin-bottom:22px}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.q .opts button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 16px;min-height:44px}
+.q .opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.q .opts button.wrong{border-color:var(--acc);text-decoration:line-through}
+.q .fb{font-size:15px;margin-top:6px;min-height:1.4em}
+.score{font-size:clamp(40px,6vw,60px);font-weight:800;line-height:1}
+.quizw{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px}
+@media(max-width:760px){.quizw{grid-template-columns:minmax(0,1fr)}}
+.side{position:sticky;top:20px;align-self:start;background:var(--zone);border-radius:14px;padding:20px}
+.reset{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:8px 16px;min-height:44px;margin-top:12px}
+.hw{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:h}
+.hw li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+.hw li::before{counter-increment:h;content:counter(h);width:36px;height:36px;border-radius:50%;background:var(--sign);color:#121212;display:grid;place-items:center;font-weight:800}
+.next{background:#121212;color:#fff}
+.next .lead{color:#c9c9c9}
+.next .gate{display:inline-block;background:var(--sign);color:#121212;font-weight:800;padding:6px 14px;border-radius:8px;margin-bottom:14px}
+.note{font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){.say,.q .opts button{transition:background .15s,border-color .15s}}
+.route a{color:inherit;text-decoration:none}.route a:hover{text-decoration:underline}.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid #555;color:#fff;text-decoration:none}.pager a.go{background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800}.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.home a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--zone);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none}.home a:hover,.home a:focus-visible{outline:2px solid var(--ink)}.home .num{width:48px;height:48px;border-radius:50%;background:var(--sign);color:#121212;display:grid;place-items:center;font-weight:800;font-size:20px}.home b{display:block;font-size:19px;margin-bottom:4px}.home span.d{color:var(--soft);font-size:15px}</style>
 </head>
 <body>
+
 <header class="band top">
-<div class="in">
+<div class="in hero">
+<div>
 <h1>Английский с нуля: для поездок, учёбы и работы</h1>
-<p class="lead">Десять уроков от нуля к уверенной базе. В каждом: фразы с озвучкой и подсказкой русскими буквами, грамматика простыми словами, диалог и тест. Путь дальше: до уровня B2.</p>
+<p class="lead">Десять уроков базы, где бытовой английский идёт вместе с учебным и рабочим: в аэропорту, в аудитории, в письме преподавателю. Объяснения на русском, каждая фраза с озвучкой.</p>
+<p>Один урок занимает около 25 минут. Лучше проходить по уроку в два-три дня и каждый день 5 минут повторять фразы вслух.</p>
+<div class="pager" style="margin-top:8px"><a class="go" href="lesson-01.html" style="background:#121212;color:#fff;border-color:#121212">Начать с урока 1 →</a></div>
+</div>
+<div class="pass" aria-label="Маршрут курса">
+<div class="main">
+<div class="row">
+<div><small>Откуда</small><span class="code">0</span><small>с нуля</small></div>
+<svg class="plane" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 26l40-14-6 10-30 8z" fill="#121212"/><path d="M14 28l10 12 4-1-4-12z" fill="#d7261e"/></svg>
+<div style="text-align:right"><small>Куда</small><span class="code">B2</span><small>учёба и работа</small></div>
+</div>
+<ol class="route"><li><span class="n">1</span><a href="lesson-01.html">Приветствия и знакомство</a><span class="t"></span></li><li><span class="n">2</span><a href="lesson-02.html">Цифры, цены, время, даты</a><span class="t"></span></li><li><span class="n">3</span><a href="lesson-03.html">Рассказ о себе: учёба и работа</a><span class="t"></span></li><li><span class="n">4</span><a href="lesson-04.html">Аэропорт и дорога</a><span class="t"></span></li><li><span class="n">5</span><a href="lesson-05.html">На занятии: вопросы преподавателю</a><span class="t"></span></li><li><span class="n">6</span><a href="lesson-06.html">Жильё и отель</a><span class="t"></span></li><li><span class="n">7</span><a href="lesson-07.html">Small talk с однокурсниками и коллегами</a><span class="t"></span></li><li><span class="n">8</span><a href="lesson-08.html">Письма и сообщения по-деловому</a><span class="t"></span></li><li><span class="n">9</span><a href="lesson-09.html">Кафе, магазин, деньги</a><span class="t"></span></li><li><span class="n">10</span><a href="lesson-10.html">Помощь, здоровье, проблемы</a><span class="t"></span></li></ol>
+</div>
+<div class="stub">
+<div><small>Уроков</small><strong style="font-size:28px">10</strong></div>
+<div><small>Всего</small><strong>≈4 часа</strong></div>
+<div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+</div>
 </div>
 </header>
-<main class="band">
+<section class="band">
 <div class="in">
-<ol class="board" id="board"></ol>
+<h2>Уроки курса</h2>
+<p>Каждый урок: звуки или главная схема, фразы с озвучкой и транскрипцией, грамматика в одной таблице, диалог, тест и задание.</p>
+<div class="home"><a href="lesson-01.html"><span class="num">1</span><span><b>Приветствия и знакомство</b><span class="d">Здороваемся, знакомимся, благодарим. Пять звуков, которых нет в русском, и глагол to be.</span></span></a><a href="lesson-02.html"><span class="num">2</span><span><b>Цифры, цены, время и даты</b><span class="d">Считаем до 100, спрашиваем цену и время, называем даты и дедлайны.</span></span></a><a href="lesson-03.html"><span class="num">3</span><span><b>Рассказ о себе: учёба и работа</b><span class="d">Рассказываем, чем занимаешься и что изучаешь. Глаголы в настоящем времени.</span></span></a><a href="lesson-04.html"><span class="num">4</span><span><b>Аэропорт и дорога</b><span class="d">Регистрация, паспортный контроль, выход на посадку, такси и общественный транспорт.</span></span></a><a href="lesson-05.html"><span class="num">5</span><span><b>На занятии: вопросы преподавателю</b><span class="d">Переспрашиваем, задаём вопросы, высказываем мнение и договариваемся о встрече с преподавателем.</span></span></a><a href="lesson-06.html"><span class="num">6</span><span><b>Жильё и отель</b><span class="d">Заселение и выезд, просьбы, проблемы в номере, аренда квартиры.</span></span></a><a href="lesson-07.html"><span class="num">7</span><span><b>Small talk с однокурсниками и коллегами</b><span class="d">Лёгкий разговор: начать, поддержать, рассказать о выходных и вежливо закончить.</span></span></a><a href="lesson-08.html"><span class="num">8</span><span><b>Письма и сообщения по-деловому</b><span class="d">Пишем письмо преподавателю или коллеге: приветствие, просьба, вложение, подпись. И короткие сообщения.</span></span></a><a href="lesson-09.html"><span class="num">9</span><span><b>Кафе, магазин, деньги</b><span class="d">Заказываем еду, просим счёт, примеряем одежду, платим и возвращаем покупку.</span></span></a><a href="lesson-10.html"><span class="num">10</span><span><b>Помощь, здоровье, проблемы</b><span class="d">Срочная помощь, врач и аптека, потерянный паспорт. Фразы, которые лучше знать заранее.</span></span></a></div>
 </div>
-</main>
-<footer class="band"><div class="in">Озвучка работает в браузере. Лучше всего звучит в Chrome, Safari и Edge.</div></footer>
-<script>
-{
-// Чтобы открыть урок, впиши имя файла во второй элемент (например 'lessons/02.html').
-const L=[
-['Приветствия и знакомство','Здороваемся, представляемся, звуки th, w, r, глагол to be, диалог в отеле','lessons/01.html'],
-['Цифры, цены, время, даты','How much is it? What time is it? Номер рейса, дедлайн, thirteen и thirty',''],
-['Рассказ о себе: учёба и работа','Кто я, где учусь и работаю, чем занимаюсь',''],
-['Аэропорт и дорога','Регистрация, паспортный контроль, такси и транспорт',''],
-['На занятии: вопросы преподавателю','Как переспросить, уточнить задание, попросить помощи',''],
-['Жильё и отель','Бронь, заселение, проблемы с номером, аренда',''],
-['Small talk','Лёгкий разговор с однокурсниками и коллегами',''],
-['Письма и сообщения по-деловому','Вежливые email и сообщения преподавателю и коллегам',''],
-['Кафе, магазин, деньги','Заказ, оплата, возврат, чаевые',''],
-['Помощь, здоровье, проблемы','Аптека, врач, потерялась, экстренные ситуации','']
-];
-const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('board').innerHTML=L.map((l,i)=>{
-const inner=`<span class="n">${i+1}</span><span><b>${esc(l[0])}</b><small>${esc(l[1])}</small></span><span class="st ${l[2]?'go':'wait'}">${l[2]?'Открыть':'Скоро'}</span>`;
-return `<li>${l[2]?`<a href="${esc(l[2])}">${inner}</a>`:`<div class="soon">${inner}</div>`}</li>`}).join('');
-}
-</script>
+</section>
+<section class="band next">
+<div class="in">
+<span class="gate">После курса</span>
+<h2>Модуль 2: путь к B2</h2>
+<p class="lead">Академическое письмо, презентации на семинаре, рабочие встречи и понимание лекций на слух.</p>
+</div>
+</section>
 </body>
 </html>
