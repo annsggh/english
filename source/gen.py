@@ -270,7 +270,7 @@ def lesson(lang, d):
 {langbar(lang, file)}
 <div class="in hero">
 <div>
-<h1>{t['lesson'].format(n=n)}. {d['title']}</h1>
+<h1>{t['lesson'].format(n=n)}{t.get('sep', '. ')}{d['title']}</h1>
 <p class="lead">{d['lead']}</p>
 <p>{t['say_aloud']}</p>
 </div>
@@ -426,7 +426,7 @@ def home(lang):
 <section class="band next">
 <div class="in">
 <span class="gate">{t['newest_s']}</span>
-<h2>{t['lesson'].format(n=last['n'])}. {last['title']}</h2>
+<h2>{t['lesson'].format(n=last['n'])}{t.get('sep', '. ')}{last['title']}</h2>
 <p class="lead">{last['teaser']}{t['newest_p']}</p>
 <div class="pager"><a class="go" href="lesson-{last['n']:02d}.html">{t['open_l'].format(n=last['n'])}</a></div>
 </div>

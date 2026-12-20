@@ -118,7 +118,7 @@ T_MORE = {
     home_search="Pagina principale di un corso gratuito di inglese da zero con spiegazioni in italiano e una lezione nuova ogni giorno, per viaggiare, studiare e lavorare. Lezioni interattive con audio e quiz. Grafica gialla e nera da aeroporto.",
     ld_name="L'inglese da zero: per viaggiare, studiare e lavorare", ld_teaches='Inglese (americano) da zero al B2'),
  'zh': dict(
-    html_lang='zh-Hans', locale='zh_CN', dir='zh/', name='中文',
+    html_lang='zh-Hans', locale='zh_CN', dir='zh/', name='中文', sep='：',
     site_name='零基础英语：免费课程',
     modules={1: '第一单元：基础', 2: '第二单元：迈向 B1', 3: '第三单元：迈向 B1+', 4: '第四单元：迈向 B2', 5: '第五单元：B2'},
     module='第{m}单元', lesson='第{n}课', all_lessons='全部课程', listen='收听', this_lesson='本课', new='最新',
