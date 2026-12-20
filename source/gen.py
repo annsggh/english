@@ -82,6 +82,7 @@ T = {
     start='Начать с урока 1 →', route_label='Маршрут курса', lessons_n='Уроков', new_s='Новый', every_day='каждый день',
     lessons_h='Уроки курса', lessons_p='Каждый урок: звуки или главная схема, фразы с озвучкой и транскрипцией, грамматика в одной таблице, диалог, тест и задание.',
     game_gate='Игра', game_h='Гонки Curious Fox', game_p='Бесплатная игра от автора курса: ночные гонки по пяти городам и сюжет, который учит английскому. Играй прямо в браузере, а с телефона её можно поставить как приложение.', game_btn='Играть в Гонки Curious Fox →',
+    race_gate='Игра', race_h='Закрепи в гонке', race_p='Глава «{chapter}» в гонках Curious Fox повторяет фразы этого урока. Пройди её, а потом тест ниже.', race_btn='Играть главу →',
     newest_s='Самый новый урок', newest_p=' Новый урок появляется здесь каждый день утром.', open_l='Открыть урок {n} →',
     home_desc='Бесплатный курс английского с нуля до B2 с объяснениями на русском: {total} уроков, новый каждый день. Фразы для поездок, учёбы и работы, озвучка, транскрипция и тесты.',
     home_search='Главная страница курса английского с нуля, где каждый день добавляется новый урок, для поездок, учёбы и работы, с объяснениями на русском. Список уроков карточками, каждый открывает интерактивный урок с озвучкой и тестом. Оформлена в жёлто-чёрных цветах аэропортового табло.',
@@ -112,6 +113,7 @@ T = {
     start='Start with lesson 1 →', route_label='Course route', lessons_n='Lessons', new_s='New', every_day='every day',
     lessons_h='Course lessons', lessons_p='Every lesson has: sounds or a key pattern, phrases with audio and IPA, grammar in one table, a dialogue, a quiz and homework.',
     game_gate='Game', game_h='Curious Fox Racing', game_p='A free game from the author of this course: night races through five cities and a story that teaches English. Play it in your browser, or install it on your phone like an app.', game_btn='Play Curious Fox Racing →',
+    race_gate='Game', race_h='Practice in the race', race_p='The chapter "{chapter}" in Curious Fox Racing uses the phrases of this lesson. Play it, then take the quiz below.', race_btn='Play the chapter →',
     newest_s='Newest lesson', newest_p=' A new lesson appears here every morning.', open_l='Open lesson {n} →',
     home_desc='A free English course from zero to B2 for learners from any country: {total} lessons, a new one every day. Phrases for travel, study and work, with audio, IPA and quizzes.',
     home_search='Home page of a free English course for beginners from any country, explained in simple English, with a new lesson every day, for travel, study and work. Lesson cards open interactive lessons with audio and quizzes. Yellow and black airport-sign design.',
@@ -162,6 +164,10 @@ SITE = 'https://annsggh.github.io/english/'
 OG_IMAGE = SITE + 'og-image.png'
 # Anna's free game, shown on both home pages.
 GAME_URL = 'https://annsggh.github.io/night-racers/'
+# "Practice in the race" button in lessons: lesson number -> (link that opens the matching game chapter, chapter name).
+# Empty until the game sends its chapter links; a lesson without an entry shows no button.
+# {lang} in the link is replaced with the page language (ru, en, es, fr, de, it, zh).
+GAME_LINKS = {}
 # Google Search Console "HTML tag" verification code (content="..."), empty = no tag.
 GOOGLE_VERIFY = ''
 YANDEX_VERIFY = ''
@@ -241,6 +247,23 @@ def module_name(lang, m): return T[lang]['modules'].get(m, T[lang]['module'].for
 def module_lessons(lang, m): return [d for d in LESSONS[lang] if module_of(d['n']) == m]
 
 JS_KEYS = ('listen', 'this_lesson', 'tr', 'right', 'correct', 'answered', 'v_all', 'v_good', 'v_again')
+
+def game_block(lang, n):
+    if n not in GAME_LINKS:
+        return ''
+    t = T[lang]
+    link, chapter = GAME_LINKS[n]
+    link = link.replace('{lang}', t['html_lang'].split('-')[0])
+    return f'''<section class="band next" id="race">
+<div class="in">
+<span class="gate">{t['race_gate']}</span>
+<h2>{t['race_h']}</h2>
+<p class="lead">{t['race_p'].format(chapter=html.escape(chapter))}</p>
+<div class="pager"><a class="go" href="{html.escape(link)}" rel="noopener">{t['race_btn']}</a></div>
+</div>
+</section>
+
+'''
 
 def lesson(lang, d):
     t, Ls = T[lang], LESSONS[lang]
@@ -336,7 +359,7 @@ def lesson(lang, d):
 </div>
 </section>
 
-<section class="band zone" id="quiz">
+{game_block(lang, n)}<section class="band zone" id="quiz">
 <div class="in quizw">
 <div>
 <h2>{t['quiz_h']}</h2>
