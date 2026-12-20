@@ -17,6 +17,28 @@ def load(folder, start=None):
 # explanations in simple English and IPA instead of Russian-letter transcription.
 LESSONS = {'ru': load('lessons', L), 'en': load('lessons_en')}
 
+# More languages (explanations in the learner's language): source/lessons_<code>/lesson_NN.py.
+# These files are translations of the English lesson: the English phrases, IPA and dialogue lines come from
+# source/lessons_en/, the file gives only the text in its own language (see CLAUDE.md, "Other languages").
+def overlay(o, e):
+    n = e['n']
+    assert len(o['snd']) == len(e['snd']), f'lesson {n}: snd count differs from English'
+    assert len(o['phr']) == len(e['phr']) and all(len(a[1]) == len(b[1]) for a, b in zip(o['phr'], e['phr'])), f'lesson {n}: phr groups/phrases differ from English'
+    assert len(o['dlg']) == len(e['dlg']), f'lesson {n}: dlg count differs from English'
+    d = dict(o)
+    d['snd'] = [[a[0], a[1], b[2], b[3]] for a, b in zip(o['snd'], e['snd'])]
+    d['phr'] = [[a[0], [[p[0], p[1], tr] for p, tr in zip(b[1], a[1])]] for a, b in zip(o['phr'], e['phr'])]
+    d['dlg'] = [[b[0], a[0], b[2], a[1]] for a, b in zip(o['dlg'], e['dlg'])]
+    return d
+
+EXTRA = ('es', 'fr', 'de', 'it', 'zh')
+for code in EXTRA:
+    raw = load('lessons_' + code)
+    if raw:
+        assert len(raw) <= len(LESSONS['en'])
+        LESSONS[code] = [overlay(o, LESSONS['en'][o['n'] - 1]) for o in raw]
+ORDER = [l for l in ('ru', 'en') + EXTRA if l in LESSONS]
+
 CSS = open(os.path.join(HERE, 'style.css.txt')).read().replace(
     '</style>',
     '.route a{color:inherit;text-decoration:none}.route a:hover{text-decoration:underline}'
@@ -28,7 +50,7 @@ CSS = open(os.path.join(HERE, 'style.css.txt')).read().replace(
     '.home a:hover,.home a:focus-visible{outline:2px solid var(--ink)}'
     '.home .num{width:48px;height:48px;border-radius:50%;background:var(--sign);color:#121212;display:grid;place-items:center;font-weight:800;font-size:20px}'
     '.home b{display:block;font-size:19px;margin-bottom:4px}.home span.d{color:var(--soft);font-size:15px}'
-    '.langbar{display:flex;justify-content:flex-end;gap:6px;margin:0 0 12px}'
+    '.langbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:0 auto 12px}'
     '.langbar a,.langbar span{font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;border:1.5px solid #121212;color:#121212;text-decoration:none}'
     '.langbar span{background:#121212;color:var(--sign)}.langbar a:hover,.langbar a:focus-visible{background:rgba(0,0,0,.08)}'
     '</style>')
@@ -96,7 +118,8 @@ T = {
     ld_name='English from zero: for travel, study and work', ld_teaches='English (American) from zero to B2',
     other='Русская версия', other_title='Этот курс с объяснениями на русском'),
 }
-OTHER = {'ru': 'en', 'en': 'ru'}
+from ui import T_MORE
+T.update(T_MORE)
 
 JS = r'''<script>
 {
@@ -161,23 +184,26 @@ def url(lang, file):
 
 def alternates(file):
     """Language versions of one page, for hreflang and the sitemap."""
-    return [(l, url(l, file)) for l in ('ru', 'en') if has_page(l, file)]
+    return [(l, url(l, file)) for l in ORDER if has_page(l, file)]
 
 def langbar(lang, file):
-    """Language switch: the other language's version of the same page (or its home page if that lesson is not there yet)."""
-    o = OTHER[lang]
-    target = file if has_page(o, file) else 'index.html'
-    href = ('en/' if lang == 'ru' else '../') + ('' if target == 'index.html' else target)
-    if href == '../': href = '../index.html'
-    if href == 'en/': href = 'en/index.html'
-    return (f'<div class="in langbar"><span lang="{T[lang]["html_lang"]}">{T[lang]["name"]}</span>'
-            f'<a href="{href}" lang="{T[o]["html_lang"]}" hreflang="{T[o]["html_lang"]}" title="{html.escape(T[lang]["other_title"])}">{T[lang]["other"]}</a></div>')
+    """Language switch: every other language's version of the same page (or its home page if that lesson is not there yet)."""
+    up = '../' if T[lang]['dir'] else ''
+    items = []
+    for o in ORDER:
+        t = T[o]
+        if o == lang:
+            items.append(f'<span lang="{t["html_lang"]}">{t["name"]}</span>')
+        else:
+            target = file if has_page(o, file) else 'index.html'
+            items.append(f'<a href="{up}{t["dir"]}{target}" lang="{t["html_lang"]}" hreflang="{t["html_lang"]}">{t["name"]}</a>')
+    return f'<nav class="in langbar" aria-label="Language">{"".join(items)}</nav>'
 
 def head(lang, title, search, desc, file, extra=''):
     t = T[lang]
     e = html.escape
     alt = alternates(file)
-    hreflang = ''.join(f'<link rel="alternate" hreflang="{l}" href="{u}">\n' for l, u in alt)
+    hreflang = ''.join(f'<link rel="alternate" hreflang="{T[l]['html_lang']}" href="{u}">\n' for l, u in alt)
     if len(alt) > 1:
         hreflang += f'<link rel="alternate" hreflang="x-default" href="{url("en", file)}">\n'
     verify = ''.join(f'<meta name="{k}" content="{e(v)}">\n' for k, v in (('google-site-verification', GOOGLE_VERIFY), ('yandex-verification', YANDEX_VERIFY)) if v)
@@ -411,7 +437,7 @@ def home(lang):
 
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
 files = []
-for lang in ('ru', 'en'):
+for lang in ORDER:
     d_out = os.path.join(out, T[lang]['dir'])
     os.makedirs(d_out, exist_ok=True)
     open(os.path.join(d_out, 'index.html'), 'w').write(home(lang))
@@ -421,15 +447,16 @@ pages = ['index.html'] + [f'lesson-{n:02d}.html' for n in range(1, max(len(v) fo
 sm = ''
 for p in pages:
     alt = alternates(p)
-    links = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>' for l, u in alt) if len(alt) > 1 else ''
+    links = ''.join(f'<xhtml:link rel="alternate" hreflang="{T[l]['html_lang']}" href="{u}"/>' for l, u in alt) if len(alt) > 1 else ''
     sm += ''.join(f'<url><loc>{u}</loc>{links}</url>\n' for _, u in alt)
 open(f'{out}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     + sm + '</urlset>\n')
 open(f'{out}/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n')
-ru, en = len(LESSONS['ru']), len(LESSONS['en'])
-if ru != en:
-    # Not 'ok': every lesson must exist in both languages before publishing.
-    print(f'ERROR: Russian has {ru} lessons, English has {en}. Create source/lessons_en/lesson_NN.py for the missing ones '
-          f'(English version of the same lesson, see CLAUDE.md step 4), then run gen.py again.')
+counts = {l: len(LESSONS[l]) for l in ORDER}
+missing = [l for l in ORDER if counts[l] != counts['ru']]
+if missing:
+    # Not 'ok': every lesson must exist in every language before publishing.
+    print(f'ERROR: lesson counts differ: {counts}. Create the missing lesson files for {missing} '
+          f'(source/lessons_en/ and source/lessons_<code>/, see CLAUDE.md), then run gen.py again.')
     sys.exit(1)
-print('ok', ru, 'en', en)
+print('ok', counts['ru'], ' '.join(f'{l} {counts[l]}' for l in ORDER[1:]))

@@ -4,6 +4,8 @@
 
 **English version (explanations in simple English, for learners from any country): https://annsggh.github.io/english/en/**
 
+**Español: https://annsggh.github.io/english/es/**
+
 Бесплатный онлайн-курс английского для тех, кто говорит по-русски и начинает с нуля. Цель курса: уровень B2, чтобы спокойно путешествовать, учиться в университете и работать на английском. Новый урок добавляется каждый день.
 
 ## Что внутри каждого урока
