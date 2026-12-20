@@ -415,6 +415,9 @@ open(f'{out}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<
     + sm + '</urlset>\n')
 open(f'{out}/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n')
 ru, en = len(LESSONS['ru']), len(LESSONS['en'])
-print('ok', ru, 'en', en)
 if ru != en:
-    print(f'WARNING: Russian has {ru} lessons, English has {en}. Add source/lessons_en/lesson_NN.py for the missing ones.')
+    # Not 'ok': every lesson must exist in both languages before publishing.
+    print(f'ERROR: Russian has {ru} lessons, English has {en}. Create source/lessons_en/lesson_NN.py for the missing ones '
+          f'(English version of the same lesson, see CLAUDE.md step 4), then run gen.py again.')
+    sys.exit(1)
+print('ok', ru, 'en', en)
