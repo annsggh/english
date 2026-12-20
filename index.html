@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Английский с нуля</title>
+<meta name="description" content="Десять интерактивных уроков английского с нуля для поездок, учёбы и работы, с объяснениями на русском и озвучкой.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#121212,#f2f2f2);--soft:light-dark(#5a5a5a,#a9adb5);--sign:#ffd400;--zone:light-dark(#f4f4f1,#1a1d23);--line:light-dark(#e1e1dc,#2c3038);--acc:light-dark(#d7261e,#ff5a4f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.in{max-width:1000px;margin:0 auto}
+.top{background:var(--sign);color:#121212}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:800}
+.lead{font-size:19px;color:#3a3a2a;max-width:62ch;margin:0}
+.board{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.board a,.board .soon{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 18px;border-radius:14px;background:var(--zone);color:var(--ink);text-decoration:none;border:2px solid transparent}
+.board a:hover,.board a:focus-visible{border-color:var(--ink)}
+.n{width:52px;height:52px;border-radius:12px;background:#121212;color:var(--sign);display:grid;place-items:center;font-weight:800;font-size:22px}
+.board b{display:block;font-size:19px}
+.board small{color:var(--soft);font-size:15px}
+.st{font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.go{background:var(--sign);color:#121212}
+.wait{border:1px solid var(--line);color:var(--soft)}
+.soon{opacity:.65}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+footer{color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<header class="band top">
+<div class="in">
+<h1>Английский с нуля: для поездок, учёбы и работы</h1>
+<p class="lead">Десять уроков от нуля к уверенной базе. В каждом: фразы с озвучкой и подсказкой русскими буквами, грамматика простыми словами, диалог и тест. Путь дальше: до уровня B2.</p>
+</div>
+</header>
+<main class="band">
+<div class="in">
+<ol class="board" id="board"></ol>
+</div>
+</main>
+<footer class="band"><div class="in">Озвучка работает в браузере. Лучше всего звучит в Chrome, Safari и Edge.</div></footer>
+<script>
+{
+// Чтобы открыть урок, впиши имя файла во второй элемент (например 'lessons/02.html').
+const L=[
+['Приветствия и знакомство','Здороваемся, представляемся, звуки th, w, r, глагол to be, диалог в отеле','lessons/01.html'],
+['Цифры, цены, время, даты','How much is it? What time is it? Номер рейса, дедлайн, thirteen и thirty',''],
+['Рассказ о себе: учёба и работа','Кто я, где учусь и работаю, чем занимаюсь',''],
+['Аэропорт и дорога','Регистрация, паспортный контроль, такси и транспорт',''],
+['На занятии: вопросы преподавателю','Как переспросить, уточнить задание, попросить помощи',''],
+['Жильё и отель','Бронь, заселение, проблемы с номером, аренда',''],
+['Small talk','Лёгкий разговор с однокурсниками и коллегами',''],
+['Письма и сообщения по-деловому','Вежливые email и сообщения преподавателю и коллегам',''],
+['Кафе, магазин, деньги','Заказ, оплата, возврат, чаевые',''],
+['Помощь, здоровье, проблемы','Аптека, врач, потерялась, экстренные ситуации','']
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('board').innerHTML=L.map((l,i)=>{
+const inner=`<span class="n">${i+1}</span><span><b>${esc(l[0])}</b><small>${esc(l[1])}</small></span><span class="st ${l[2]?'go':'wait'}">${l[2]?'Открыть':'Скоро'}</span>`;
+return `<li>${l[2]?`<a href="${esc(l[2])}">${inner}</a>`:`<div class="soon">${inner}</div>`}</li>`}).join('');
+}
+</script>
+</body>
+</html>
