@@ -59,6 +59,7 @@ T = {
     home_p='Один урок занимает около 25 минут. Лучше проходить по уроку в два-три дня и каждый день 5 минут повторять фразы вслух.',
     start='Начать с урока 1 →', route_label='Маршрут курса', lessons_n='Уроков', new_s='Новый', every_day='каждый день',
     lessons_h='Уроки курса', lessons_p='Каждый урок: звуки или главная схема, фразы с озвучкой и транскрипцией, грамматика в одной таблице, диалог, тест и задание.',
+    game_gate='Игра', game_h='Night Racers: ночные гонки', game_p='Бесплатная игра от автора курса. Играй прямо в браузере, а с телефона её можно поставить как приложение. Скоро в игре появятся города и английский.', game_btn='Играть в Night Racers →',
     newest_s='Самый новый урок', newest_p=' Новый урок появляется здесь каждый день утром.', open_l='Открыть урок {n} →',
     home_desc='Бесплатный курс английского с нуля до B2 с объяснениями на русском: {total} уроков, новый каждый день. Фразы для поездок, учёбы и работы, озвучка, транскрипция и тесты.',
     home_search='Главная страница курса английского с нуля, где каждый день добавляется новый урок, для поездок, учёбы и работы, с объяснениями на русском. Список уроков карточками, каждый открывает интерактивный урок с озвучкой и тестом. Оформлена в жёлто-чёрных цветах аэропортового табло.',
@@ -88,6 +89,7 @@ T = {
     home_p='Free for everyone, in any country. One lesson takes about 25 minutes. Do one lesson every two or three days and say the phrases out loud for 5 minutes every day.',
     start='Start with lesson 1 →', route_label='Course route', lessons_n='Lessons', new_s='New', every_day='every day',
     lessons_h='Course lessons', lessons_p='Every lesson has: sounds or a key pattern, phrases with audio and IPA, grammar in one table, a dialogue, a quiz and homework.',
+    game_gate='Game', game_h='Night Racers: a night racing game', game_p='A free game from the author of this course. Play it in your browser, or install it on your phone like an app. Cities and English practice are coming soon.', game_btn='Play Night Racers →',
     newest_s='Newest lesson', newest_p=' A new lesson appears here every morning.', open_l='Open lesson {n} →',
     home_desc='A free English course from zero to B2 for learners from any country: {total} lessons, a new one every day. Phrases for travel, study and work, with audio, IPA and quizzes.',
     home_search='Home page of a free English course for beginners from any country, explained in simple English, with a new lesson every day, for travel, study and work. Lesson cards open interactive lessons with audio and quizzes. Yellow and black airport-sign design.',
@@ -135,6 +137,8 @@ $('playAll').addEventListener('click',async()=>{try{speechSynthesis.cancel()}cat
 # sitemap.xml and robots.txt are rebuilt on every run, so new lessons get into the sitemap automatically.
 SITE = 'https://annsggh.github.io/english/'
 OG_IMAGE = SITE + 'og-image.png'
+# Anna's free game, shown on both home pages.
+GAME_URL = 'https://annsggh.github.io/night-racers/'
 # Google Search Console "HTML tag" verification code (content="..."), empty = no tag.
 GOOGLE_VERIFY = ''
 YANDEX_VERIFY = ''
@@ -378,6 +382,14 @@ def home(lang):
 </div>
 </div>
 </header>
+<section class="band next" id="game">
+<div class="in">
+<span class="gate">{t['game_gate']}</span>
+<h2>{t['game_h']}</h2>
+<p class="lead">{t['game_p']}</p>
+<div class="pager"><a class="go" href="{GAME_URL}" rel="noopener">{t['game_btn']}</a></div>
+</div>
+</section>
 <section class="band">
 <div class="in">
 <h2>{t['lessons_h']}</h2>
