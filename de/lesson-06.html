@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6c900">
-<meta name="claude:search" content="Lektion 6 von 13 eines kostenlosen Englischkurses für Anfänger mit Erklärungen auf Deutsch: Hotels und Wohnungen. Sätze mit Audio und IPA-Aussprache, Grammatik, Dialog und Test. Gestaltet wie eine Bordkarte und ein Flughafenschild.">
+<meta name="claude:search" content="Lektion 6 von 14 eines kostenlosen Englischkurses für Anfänger mit Erklärungen auf Deutsch: Hotels und Wohnungen. Sätze mit Audio und IPA-Aussprache, Grammatik, Dialog und Test. Gestaltet wie eine Bordkarte und ein Flughafenschild.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +138,7 @@ td b{color:var(--acc)}
 <ol class="route" id="route"></ol>
 </div>
 <div class="stub">
-<div><small>Lektion</small><strong style="font-size:28px">6/13</strong></div>
+<div><small>Lektion</small><strong style="font-size:28px">6/14</strong></div>
 <div><small>Dauer</small><strong>25 Min.</strong></div>
 <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
@@ -185,8 +185,10 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Dialog: ein Problem im Zimmer</h2>
 <p>Hör dir den ganzen Dialog an, dann Satz für Satz. Beim zweiten Mal liest du die gelben Sätze laut: Das bist du.</p>
-<button class="play" id="playAll" type="button">Ganzen Dialog anhören</button>
+<button class="play" id="playAll" type="button" aria-pressed="false">Ganzen Dialog anhören</button>
 <div class="dlg" id="dlg"></div>
+<audio id="lessonPlayer" preload="none" hidden></audio>
+<p id="audioStatus" class="note" role="status" style="position:fixed;bottom:1rem;left:1rem;right:1rem;margin:0;text-align:center;pointer-events:none"></p>
 </div>
 </section>
 
@@ -224,10 +226,10 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 6, "route": [[1, "Hallo und schön, dich kennenzulernen"], [2, "Zahlen, Preise, Uhrzeit und Daten"], [3, "Über mich: Studium und Arbeit"], [4, "Am Flughafen und unterwegs"], [5, "Im Kurs: Fragen an die Lehrkraft"], [6, "Hotels und Wohnungen"], [7, "Small Talk mit Kommilitonen und Kollegen"], [8, "E-Mails und Nachrichten für Studium und Beruf"], [9, "Cafés, Läden und Geld"], [10, "Hilfe, Gesundheit und Probleme"]], "snd": [["receipt", "Die Quittung, der Kassenbon. Das p ist stumm.", "Can I have a receipt?", "/kæn aɪ hæv ə rɪˈsit/"], ["towel", "Das Handtuch. Zwei kurze Teile: „TAU-el“.", "a clean towel", "/ə klin ˈtaʊəl/"], ["Wi-Fi", "Klingt wie „wai-fai“.", "What's the Wi-Fi password?", "/wʌts ðə ˈwaɪfaɪ ˈpæswɜrd/"], ["key", "Der Schlüssel. Ein langes „i“.", "my room key", "/maɪ rum ki/"], ["rent", "Die Miete: das Geld, das du jeden Monat für eine Wohnung zahlst.", "How much is the rent?", "/haʊ mʌtʃ ɪz ðə rɛnt/"]], "phr": [["Ein- und Auschecken", [["I have a reservation.", "aɪ hæv ə ˌrɛzərˈveɪʃən", "Ich habe eine Reservierung."], ["I'd like to check in.", "aɪd laɪk tə ˈtʃɛk ɪn", "Ich möchte einchecken."], ["I'd like to check out.", "aɪd laɪk tə ˈtʃɛk aʊt", "Ich möchte auschecken."], ["For three nights.", "fɔr θri naɪts", "Für drei Nächte."], ["Is breakfast included?", "ɪz ˈbrɛkfəst ɪnˈkludɪd", "Ist das Frühstück inklusive?"]]], ["Fragen", [["What's the Wi-Fi password?", "wʌts ðə ˈwaɪfaɪ ˈpæswɜrd", "Wie ist das WLAN-Passwort?"], ["What time is checkout?", "wʌt taɪm ɪz ˈtʃɛkaʊt", "Um wie viel Uhr ist der Check-out?"], ["Can I leave my luggage here?", "kæn aɪ liv maɪ ˈlʌɡɪdʒ hɪr", "Kann ich mein Gepäck hier lassen?"], ["Could I have another towel?", "kʊd aɪ hæv əˈnʌðər ˈtaʊəl", "Könnte ich noch ein Handtuch bekommen?"]]], ["Probleme", [["The air conditioning doesn't work.", "ði ɛr kənˈdɪʃənɪŋ ˈdʌzənt wɜrk", "Die Klimaanlage funktioniert nicht."], ["There is no hot water.", "ðɛr ɪz noʊ hɑt ˈwɔtər", "Es gibt kein warmes Wasser."], ["The room is too noisy.", "ðə rum ɪz tu ˈnɔɪzi", "Das Zimmer ist zu laut."], ["Can I change rooms?", "kæn aɪ tʃeɪndʒ rumz", "Kann ich das Zimmer wechseln?"]]], ["Eine Wohnung mieten", [["I'm looking for an apartment.", "aɪm ˈlʊkɪŋ fɔr ən əˈpɑrtmənt", "Ich suche eine Wohnung."], ["How much is the rent?", "haʊ mʌtʃ ɪz ðə rɛnt", "Wie hoch ist die Miete?"], ["Are utilities included?", "ɑr juˈtɪlətiz ɪnˈkludɪd", "Sind die Nebenkosten inklusive? (Wasser, Strom, Heizung)"], ["When can I move in?", "wɛn kæn aɪ muv ɪn", "Wann kann ich einziehen?"]]]], "dlg": [["b", "Du", "Hi, this is room three-oh-four.", "Hallo, hier ist Zimmer dreihundertvier."], ["a", "Rezeption", "Hello! How can I help you?", "Hallo! Wie kann ich Ihnen helfen?"], ["b", "Du", "The air conditioning doesn't work, and it's very hot.", "Die Klimaanlage funktioniert nicht, und es ist sehr heiß."], ["a", "Rezeption", "I'm sorry. I'll send someone right away.", "Das tut mir leid. Ich schicke sofort jemanden."], ["b", "Du", "Thank you. Could I also have another towel?", "Danke. Könnte ich auch noch ein Handtuch bekommen?"], ["a", "Rezeption", "Of course. Anything else?", "Natürlich. Sonst noch etwas?"], ["b", "Du", "What time is checkout tomorrow?", "Um wie viel Uhr ist morgen der Check-out?"], ["a", "Rezeption", "At eleven a.m. You can leave your luggage here after that.", "Um elf Uhr. Danach können Sie Ihr Gepäck hier lassen."], ["b", "Du", "Perfect, thanks!", "Perfekt, danke!"]], "qz": [["Bitte höflich um ein Handtuch:", ["I want towel.", "Could I have a towel?", "Give towel."], 1], ["„I'd like“ bedeutet…", ["ich liebe", "ich hätte gern", "ich mochte"], 1], ["Wähle: I'd like ___ check in.", ["to", "for", "—"], 0], ["Wie fragst du, ob das Frühstück inklusive ist?", ["Is breakfast included?", "Breakfast is?", "Do breakfast include?"], 0], ["Wähle: The TV ___.", ["doesn't work", "not working is", "isn't work"], 0], ["Welcher Buchstabe ist in „receipt“ stumm?", ["r", "p", "t"], 1], ["Man fragt dich: „Would you like some tea?“ Du antwortest:", ["Yes, please.", "Yes, I like.", "I would."], 0], ["Wie fragst du nach den Nebenkosten?", ["Are utilities included?", "Is utility?", "Where utilities?"], 0]], "t": {"listen": "Anhören", "this_lesson": "diese Lektion", "tr": ["/", "/"], "right": "Richtig!", "correct": "Richtige Antwort: ", "answered": "{d} von {t} beantwortet.", "v_all": "Super, alles richtig! Du kannst zur nächsten Lektion gehen.", "v_good": "Gut gemacht! Wiederhole die Sätze mit Fehlern.", "v_again": "Wiederhole die Sätze der Lektion und mach den Test noch einmal."}},T=D.t;
+const D={"n": 6, "route": [[1, "Hallo und schön, dich kennenzulernen"], [2, "Zahlen, Preise, Uhrzeit und Daten"], [3, "Über mich: Studium und Arbeit"], [4, "Am Flughafen und unterwegs"], [5, "Im Kurs: Fragen an die Lehrkraft"], [6, "Hotels und Wohnungen"], [7, "Small Talk mit Kommilitonen und Kollegen"], [8, "E-Mails und Nachrichten für Studium und Beruf"], [9, "Cafés, Läden und Geld"], [10, "Hilfe, Gesundheit und Probleme"]], "snd": [["receipt", "Die Quittung, der Kassenbon. Das p ist stumm.", "Can I have a receipt?", "/kæn aɪ hæv ə rɪˈsit/"], ["towel", "Das Handtuch. Zwei kurze Teile: „TAU-el“.", "a clean towel", "/ə klin ˈtaʊəl/"], ["Wi-Fi", "Klingt wie „wai-fai“.", "What's the Wi-Fi password?", "/wʌts ðə ˈwaɪfaɪ ˈpæswɜrd/"], ["key", "Der Schlüssel. Ein langes „i“.", "my room key", "/maɪ rum ki/"], ["rent", "Die Miete: das Geld, das du jeden Monat für eine Wohnung zahlst.", "How much is the rent?", "/haʊ mʌtʃ ɪz ðə rɛnt/"]], "phr": [["Ein- und Auschecken", [["I have a reservation.", "aɪ hæv ə ˌrɛzərˈveɪʃən", "Ich habe eine Reservierung."], ["I'd like to check in.", "aɪd laɪk tə ˈtʃɛk ɪn", "Ich möchte einchecken."], ["I'd like to check out.", "aɪd laɪk tə ˈtʃɛk aʊt", "Ich möchte auschecken."], ["For three nights.", "fɔr θri naɪts", "Für drei Nächte."], ["Is breakfast included?", "ɪz ˈbrɛkfəst ɪnˈkludɪd", "Ist das Frühstück inklusive?"]]], ["Fragen", [["What's the Wi-Fi password?", "wʌts ðə ˈwaɪfaɪ ˈpæswɜrd", "Wie ist das WLAN-Passwort?"], ["What time is checkout?", "wʌt taɪm ɪz ˈtʃɛkaʊt", "Um wie viel Uhr ist der Check-out?"], ["Can I leave my luggage here?", "kæn aɪ liv maɪ ˈlʌɡɪdʒ hɪr", "Kann ich mein Gepäck hier lassen?"], ["Could I have another towel?", "kʊd aɪ hæv əˈnʌðər ˈtaʊəl", "Könnte ich noch ein Handtuch bekommen?"]]], ["Probleme", [["The air conditioning doesn't work.", "ði ɛr kənˈdɪʃənɪŋ ˈdʌzənt wɜrk", "Die Klimaanlage funktioniert nicht."], ["There is no hot water.", "ðɛr ɪz noʊ hɑt ˈwɔtər", "Es gibt kein warmes Wasser."], ["The room is too noisy.", "ðə rum ɪz tu ˈnɔɪzi", "Das Zimmer ist zu laut."], ["Can I change rooms?", "kæn aɪ tʃeɪndʒ rumz", "Kann ich das Zimmer wechseln?"]]], ["Eine Wohnung mieten", [["I'm looking for an apartment.", "aɪm ˈlʊkɪŋ fɔr ən əˈpɑrtmənt", "Ich suche eine Wohnung."], ["How much is the rent?", "haʊ mʌtʃ ɪz ðə rɛnt", "Wie hoch ist die Miete?"], ["Are utilities included?", "ɑr juˈtɪlətiz ɪnˈkludɪd", "Sind die Nebenkosten inklusive? (Wasser, Strom, Heizung)"], ["When can I move in?", "wɛn kæn aɪ muv ɪn", "Wann kann ich einziehen?"]]]], "dlg": [["b", "Du", "Hi, this is room three-oh-four.", "Hallo, hier ist Zimmer dreihundertvier."], ["a", "Rezeption", "Hello! How can I help you?", "Hallo! Wie kann ich Ihnen helfen?"], ["b", "Du", "The air conditioning doesn't work, and it's very hot.", "Die Klimaanlage funktioniert nicht, und es ist sehr heiß."], ["a", "Rezeption", "I'm sorry. I'll send someone right away.", "Das tut mir leid. Ich schicke sofort jemanden."], ["b", "Du", "Thank you. Could I also have another towel?", "Danke. Könnte ich auch noch ein Handtuch bekommen?"], ["a", "Rezeption", "Of course. Anything else?", "Natürlich. Sonst noch etwas?"], ["b", "Du", "What time is checkout tomorrow?", "Um wie viel Uhr ist morgen der Check-out?"], ["a", "Rezeption", "At eleven a.m. You can leave your luggage here after that.", "Um elf Uhr. Danach können Sie Ihr Gepäck hier lassen."], ["b", "Du", "Perfect, thanks!", "Perfekt, danke!"]], "qz": [["Bitte höflich um ein Handtuch:", ["I want towel.", "Could I have a towel?", "Give towel."], 1], ["„I'd like“ bedeutet…", ["ich liebe", "ich hätte gern", "ich mochte"], 1], ["Wähle: I'd like ___ check in.", ["to", "for", "—"], 0], ["Wie fragst du, ob das Frühstück inklusive ist?", ["Is breakfast included?", "Breakfast is?", "Do breakfast include?"], 0], ["Wähle: The TV ___.", ["doesn't work", "not working is", "isn't work"], 0], ["Welcher Buchstabe ist in „receipt“ stumm?", ["r", "p", "t"], 1], ["Man fragt dich: „Would you like some tea?“ Du antwortest:", ["Yes, please.", "Yes, I like.", "I would."], 0], ["Wie fragst du nach den Nebenkosten?", ["Are utilities included?", "Is utility?", "Where utilities?"], 0]], "audio": {"url": "../audio/lesson-06-f6f286f5b963.mp3", "clips": {"Can I have a receipt?": [0.0, 1.637], "a clean towel": [1.857, 3.366], "What's the Wi-Fi password?": [3.586, 5.63], "my room key": [5.85, 7.232], "How much is the rent?": [7.452, 9.054], "I have a reservation.": [9.274, 10.969], "I'd like to check in.": [11.189, 12.919], "I'd like to check out.": [13.139, 14.823], "For three nights.": [15.043, 16.645], "Is breakfast included?": [16.865, 18.873], "What time is checkout?": [19.093, 20.812], "Can I leave my luggage here?": [21.032, 23.133], "Could I have another towel?": [23.353, 25.072], "The air conditioning doesn't work.": [25.292, 27.788], "There is no hot water.": [28.008, 29.819], "The room is too noisy.": [30.039, 31.943], "Can I change rooms?": [32.163, 34.125], "I'm looking for an apartment.": [34.345, 36.203], "Are utilities included?": [36.423, 38.409], "When can I move in?": [38.629, 40.196], "Hi, this is room three-oh-four.": [40.416, 43.411], "Hello! How can I help you?": [43.631, 45.675], "The air conditioning doesn't work, and it's very hot.": [45.895, 50.017], "I'm sorry. I'll send someone right away.": [50.237, 53.011], "Thank you. Could I also have another towel?": [53.231, 55.983], "Of course. Anything else?": [56.203, 58.548], "What time is checkout tomorrow?": [58.768, 60.835], "At eleven a.m. You can leave your luggage here after that.": [61.055, 64.817], "Perfect, thanks!": [65.037, 66.581]}, "dialog": [40.416, 66.801], "error": "Audio konnte nicht abgespielt werden. Prüfe deine Verbindung und versuche es erneut."}, "t": {"listen": "Anhören", "this_lesson": "diese Lektion", "tr": ["/", "/"], "right": "Richtig!", "correct": "Richtige Antwort: ", "answered": "{d} von {t} beantwortet.", "v_all": "Super, alles richtig! Du kannst zur nächsten Lektion gehen.", "v_good": "Gut gemacht! Wiederhole die Sätze mit Fehlern.", "v_again": "Wiederhole die Sätze der Lektion und mach den Test noch einmal."}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const btn=t=>`<button class="say" type="button" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
+const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
@@ -246,14 +248,56 @@ $('reset').addEventListener('click',()=>{st={a:{}};draw()});
 window.claude?.hot?.snapshot(()=>st);
 const start=d=>{if(d&&d.a)st=d;draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-let voice=null;
-const pick=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/Google|Samantha|Natural/i.test(x.name))||v.find(x=>/^en-(US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
-if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
-const speak=(t,b,rate=.85)=>new Promise(res=>{
-try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;
-if(b)b.classList.add('on');u.onend=u.onerror=()=>{if(b)b.classList.remove('on');res()};speechSynthesis.speak(u)}catch(e){if(b)b.classList.remove('on');res()}});
-document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;try{speechSynthesis.cancel()}catch(x){}speak(b.dataset.say,b)});
-$('playAll').addEventListener('click',async()=>{try{speechSynthesis.cancel()}catch(x){}for(const b of document.querySelectorAll('#dlg .say')){await speak(b.dataset.say,b,.9)}});
+const player = $('lessonPlayer');
+const audioStatus = $('audioStatus');
+const all = $('playAll');
+let active = null, frame = 0;
+const stop = () => {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  if (active) {
+    active.button.classList.remove('on');
+    active.button.setAttribute('aria-pressed','false');
+  }
+  active = null;
+  player.pause();
+};
+const fail = token => {
+  if (active !== token) return;
+  stop();
+  audioStatus.textContent = D.audio.error;
+};
+const check = () => {
+  if (!active) return;
+  if (player.currentTime >= active.end || player.ended) stop();
+  else if (!player.paused && !frame) frame = requestAnimationFrame(() => { frame = 0; check(); });
+};
+const play = (range, button) => {
+  if (active?.button === button) { stop(); return; }
+  stop();
+  audioStatus.textContent = '';
+  if (!range) { audioStatus.textContent = D.audio.error; return; }
+  const [begin,end] = range;
+  const token = {end,button};
+  active = token;
+  button.classList.add('on');
+  button.setAttribute('aria-pressed','true');
+  try {
+    if (!player.src) player.src = D.audio.url;
+    player.currentTime = begin;
+    Promise.resolve(player.play()).catch(() => fail(token));
+  } catch { fail(token); }
+};
+player.addEventListener('playing',check);
+player.addEventListener('timeupdate',check);
+player.addEventListener('ended',stop);
+player.addEventListener('error',() => fail(active));
+document.addEventListener('click',e => {
+  const b = e.target.closest('.say');
+  if (b) play(Object.hasOwn(D.audio.clips,b.dataset.say) ? D.audio.clips[b.dataset.say] : null,b);
+});
+all.addEventListener('click',() => play(D.audio.dialog,all));
+
 }
 </script>
 </body>

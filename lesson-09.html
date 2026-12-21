@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6c900">
-<meta name="claude:search" content="Урок 9 из 13 курса английского с нуля, объяснения на русском: Кафе, магазин, деньги. Фразы с озвучкой и транскрипцией русскими буквами, грамматика, диалог и тест. Оформлен как посадочный талон и табло аэропорта.">
+<meta name="claude:search" content="Урок 9 из 14 курса английского с нуля, объяснения на русском: Кафе, магазин, деньги. Фразы с озвучкой и транскрипцией русскими буквами, грамматика, диалог и тест. Оформлен как посадочный талон и табло аэропорта.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +138,7 @@ td b{color:var(--acc)}
 <ol class="route" id="route"></ol>
 </div>
 <div class="stub">
-<div><small>Урок</small><strong style="font-size:28px">9/13</strong></div>
+<div><small>Урок</small><strong style="font-size:28px">9/14</strong></div>
 <div><small>Время</small><strong>25 мин</strong></div>
 <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
@@ -153,7 +153,7 @@ td b{color:var(--acc)}
 <section class="band zone" id="sounds">
 <div class="in">
 <h2>Слова, которые звучат не как пишутся</h2>
-<p>Русская подсказка в скобках приблизительная: слушай озвучку и копируй её. Если английский голос в браузере не установлен, озвучка может звучать с акцентом.</p>
+<p>Русская подсказка в скобках приблизительная: слушай озвучку и копируй её.</p>
 <div class="snd" id="snd"></div>
 </div>
 </section>
@@ -185,8 +185,10 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Диалог: заказ в кафе</h2>
 <p>Прослушай целиком, потом по одной реплике. На второй раз читай вслух за себя (жёлтые реплики).</p>
-<button class="play" id="playAll" type="button">Прослушать весь диалог</button>
+<button class="play" id="playAll" type="button" aria-pressed="false">Прослушать весь диалог</button>
 <div class="dlg" id="dlg"></div>
+<audio id="lessonPlayer" preload="none" hidden></audio>
+<p id="audioStatus" class="note" role="status" style="position:fixed;bottom:1rem;left:1rem;right:1rem;margin:0;text-align:center;pointer-events:none"></p>
 </div>
 </section>
 
@@ -224,10 +226,10 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 9, "route": [[1, "Приветствия и знакомство"], [2, "Цифры, цены, время и даты"], [3, "Рассказ о себе: учёба и работа"], [4, "Аэропорт и дорога"], [5, "На занятии: вопросы преподавателю"], [6, "Жильё и отель"], [7, "Small talk с однокурсниками и коллегами"], [8, "Письма и сообщения по-деловому"], [9, "Кафе, магазин, деньги"], [10, "Помощь, здоровье, проблемы"]], "snd": [["water", "В Америке «уадэр», t звучит почти как «д».", "A glass of water, please.", "(э глас ов уадэр, плиз)"], ["check / bill", "Счёт. В Америке check, в Британии bill.", "Can I have the check, please?", "(кэн ай хэв зэ чек, плиз)"], ["menu", "Звучит «мэнью».", "Can I see the menu?", "(кэн ай си зэ мэнью)"], ["size", "Размер. «сайз» со звонким «з».", "a smaller size", "(э смолэ сайз)"], ["tip", "Чаевые. В США обычно 15–20% в кафе.", "Is the tip included?", "(из зэ тип инклудид)"]], "phr": [["В кафе", [["A table for two, please.", "э тэйбл фо ту, плиз", "Столик на двоих, пожалуйста."], ["Can I see the menu?", "кэн ай си зэ мэнью", "Можно меню?"], ["I'd like a coffee, please.", "айд лайк э кофи, плиз", "Мне кофе, пожалуйста."], ["Can I have the check, please?", "кэн ай хэв зэ чек, плиз", "Можно счёт?"], ["For here or to go?", "фо хиэ о ту гоу", "Здесь или с собой? (спросят тебя)"]]], ["Особые пожелания", [["I'm vegetarian.", "айм вэджитэриэн", "Я вегетарианка."], ["Without sugar, please.", "уизаут шугэ, плиз", "Без сахара, пожалуйста."], ["Does it have nuts?", "даз ит хэв натс", "Здесь есть орехи?"], ["To go, please.", "ту гоу, плиз", "С собой, пожалуйста."]]], ["В магазине", [["I'm just looking, thanks.", "айм джаст лукинг, сэнкс", "Я просто смотрю, спасибо."], ["Do you have this in a smaller size?", "ду ю хэв зис ин э смолэ сайз", "Есть размер поменьше?"], ["Can I try it on?", "кэн ай трай ит он", "Можно примерить?"], ["Where is the fitting room?", "уэа из зэ фитинг рум", "Где примерочная?"], ["I'll take it.", "айл тэйк ит", "Я возьму."]]], ["Деньги", [["Can I get a receipt?", "кэн ай гет э рисит", "Можно чек?"], ["Where is the nearest ATM?", "уэа из зэ ниэрист эй-ти-эм", "Где ближайший банкомат?"], ["I'd like to return this.", "айд лайк ту ритёрн зис", "Я хочу вернуть это."], ["Can I get a refund?", "кэн ай гет э рифанд", "Можно вернуть деньги?"]]]], "dlg": [["a", "Официант", "Hi! Are you ready to order?", "Здравствуйте! Готовы сделать заказ?"], ["b", "Ты", "Yes. I'd like a salad and a cappuccino, please.", "Да. Мне салат и капучино, пожалуйста."], ["a", "Официант", "Sure. Anything else?", "Конечно. Что-нибудь ещё?"], ["b", "Ты", "Can I have some water too? And does the salad have nuts?", "И можно воды? А в салате есть орехи?"], ["a", "Официант", "No, it doesn't.", "Нет."], ["b", "Ты", "Great, thank you.", "Отлично, спасибо."], ["b", "Ты", "Excuse me, can I have the check, please?", "Извините, можно счёт?"], ["a", "Официант", "Here you go. You can pay by card here.", "Пожалуйста. Картой можно оплатить здесь."], ["b", "Ты", "Thanks! Can I get a receipt?", "Спасибо! Можно чек?"]], "qz": [["Как попросить счёт в США?", ["Can I have the check, please?", "Give money paper.", "Can I have the receipt of eat?"], 0], ["«For here or to go?» значит…", ["Куда вы идёте?", "Здесь или с собой?", "Вы отсюда?"], 1], ["Выбери: Do you have ___ tea?", ["some", "any", "a"], 1], ["Выбери: I'd like ___ water.", ["any", "some", "an"], 1], ["Продавец спрашивает, помочь ли тебе. Ты просто смотришь:", ["I'm just looking, thanks.", "No help!", "I look only."], 0], ["Как попросить примерить?", ["Can I try it on?", "Can I wear it?", "Can I dress?"], 0], ["«Refund» это…", ["скидка", "возврат денег", "размер"], 1], ["Решила купить:", ["I'll take it.", "I take it now me.", "I buy."], 0]], "t": {"listen": "Послушать", "this_lesson": "этот урок", "tr": ["[", "]"], "right": "Верно!", "correct": "Правильно: ", "answered": "Отвечено {d} из {t}.", "v_all": "Отлично, все верно! Можно идти дальше.", "v_good": "Хорошо! Повтори фразы, где ошиблась.", "v_again": "Повтори фразы урока и пройди тест ещё раз."}},T=D.t;
+const D={"n": 9, "route": [[1, "Приветствия и знакомство"], [2, "Цифры, цены, время и даты"], [3, "Рассказ о себе: учёба и работа"], [4, "Аэропорт и дорога"], [5, "На занятии: вопросы преподавателю"], [6, "Жильё и отель"], [7, "Small talk с однокурсниками и коллегами"], [8, "Письма и сообщения по-деловому"], [9, "Кафе, магазин, деньги"], [10, "Помощь, здоровье, проблемы"]], "snd": [["water", "В Америке «уадэр», t звучит почти как «д».", "A glass of water, please.", "(э глас ов уадэр, плиз)"], ["check / bill", "Счёт. В Америке check, в Британии bill.", "Can I have the check, please?", "(кэн ай хэв зэ чек, плиз)"], ["menu", "Звучит «мэнью».", "Can I see the menu?", "(кэн ай си зэ мэнью)"], ["size", "Размер. «сайз» со звонким «з».", "a smaller size", "(э смолэ сайз)"], ["tip", "Чаевые. В США обычно 15–20% в кафе.", "Is the tip included?", "(из зэ тип инклудид)"]], "phr": [["В кафе", [["A table for two, please.", "э тэйбл фо ту, плиз", "Столик на двоих, пожалуйста."], ["Can I see the menu?", "кэн ай си зэ мэнью", "Можно меню?"], ["I'd like a coffee, please.", "айд лайк э кофи, плиз", "Мне кофе, пожалуйста."], ["Can I have the check, please?", "кэн ай хэв зэ чек, плиз", "Можно счёт?"], ["For here or to go?", "фо хиэ о ту гоу", "Здесь или с собой? (спросят тебя)"]]], ["Особые пожелания", [["I'm vegetarian.", "айм вэджитэриэн", "Я вегетарианка."], ["Without sugar, please.", "уизаут шугэ, плиз", "Без сахара, пожалуйста."], ["Does it have nuts?", "даз ит хэв натс", "Здесь есть орехи?"], ["To go, please.", "ту гоу, плиз", "С собой, пожалуйста."]]], ["В магазине", [["I'm just looking, thanks.", "айм джаст лукинг, сэнкс", "Я просто смотрю, спасибо."], ["Do you have this in a smaller size?", "ду ю хэв зис ин э смолэ сайз", "Есть размер поменьше?"], ["Can I try it on?", "кэн ай трай ит он", "Можно примерить?"], ["Where is the fitting room?", "уэа из зэ фитинг рум", "Где примерочная?"], ["I'll take it.", "айл тэйк ит", "Я возьму."]]], ["Деньги", [["Can I get a receipt?", "кэн ай гет э рисит", "Можно чек?"], ["Where is the nearest ATM?", "уэа из зэ ниэрист эй-ти-эм", "Где ближайший банкомат?"], ["I'd like to return this.", "айд лайк ту ритёрн зис", "Я хочу вернуть это."], ["Can I get a refund?", "кэн ай гет э рифанд", "Можно вернуть деньги?"]]]], "dlg": [["a", "Официант", "Hi! Are you ready to order?", "Здравствуйте! Готовы сделать заказ?"], ["b", "Ты", "Yes. I'd like a salad and a cappuccino, please.", "Да. Мне салат и капучино, пожалуйста."], ["a", "Официант", "Sure. Anything else?", "Конечно. Что-нибудь ещё?"], ["b", "Ты", "Can I have some water too? And does the salad have nuts?", "И можно воды? А в салате есть орехи?"], ["a", "Официант", "No, it doesn't.", "Нет."], ["b", "Ты", "Great, thank you.", "Отлично, спасибо."], ["b", "Ты", "Excuse me, can I have the check, please?", "Извините, можно счёт?"], ["a", "Официант", "Here you go. You can pay by card here.", "Пожалуйста. Картой можно оплатить здесь."], ["b", "Ты", "Thanks! Can I get a receipt?", "Спасибо! Можно чек?"]], "qz": [["Как попросить счёт в США?", ["Can I have the check, please?", "Give money paper.", "Can I have the receipt of eat?"], 0], ["«For here or to go?» значит…", ["Куда вы идёте?", "Здесь или с собой?", "Вы отсюда?"], 1], ["Выбери: Do you have ___ tea?", ["some", "any", "a"], 1], ["Выбери: I'd like ___ water.", ["any", "some", "an"], 1], ["Продавец спрашивает, помочь ли тебе. Ты просто смотришь:", ["I'm just looking, thanks.", "No help!", "I look only."], 0], ["Как попросить примерить?", ["Can I try it on?", "Can I wear it?", "Can I dress?"], 0], ["«Refund» это…", ["скидка", "возврат денег", "размер"], 1], ["Решила купить:", ["I'll take it.", "I take it now me.", "I buy."], 0]], "audio": {"url": "audio/lesson-09-f1b72228c109.mp3", "clips": {"A glass of water, please.": [0.0, 2.194], "Can I have the check, please?": [2.414, 4.62], "Can I see the menu?": [4.84, 6.594], "a smaller size": [6.814, 8.509], "Is the tip included?": [8.729, 10.435], "A table for two, please.": [10.655, 12.931], "I'd like a coffee, please.": [13.151, 15.845], "For here or to go?": [16.065, 17.574], "I'm vegetarian.": [17.794, 19.292], "Without sugar, please.": [19.512, 21.393], "Does it have nuts?": [21.613, 23.378], "To go, please.": [23.598, 25.107], "I'm just looking, thanks.": [25.327, 27.498], "Do you have this in a smaller size?": [27.718, 30.458], "Can I try it on?": [30.678, 32.211], "Where is the fitting room?": [32.431, 34.045], "I'll take it.": [34.265, 35.484], "Can I get a receipt?": [35.704, 37.492], "Where is the nearest ATM?": [37.712, 39.837], "I'd like to return this.": [40.057, 42.042], "Can I get a refund?": [42.262, 44.096], "Hi! Are you ready to order?": [44.316, 46.557], "Yes. I'd like a salad and a cappuccino, please.": [46.777, 51.073], "Sure. Anything else?": [51.293, 53.441], "Can I have some water too? And does the salad have nuts?": [53.661, 57.771], "No, it doesn't.": [57.991, 59.512], "Great, thank you.": [59.732, 61.148], "Excuse me, can I have the check, please?": [61.368, 64.631], "Here you go. You can pay by card here.": [64.851, 67.916], "Thanks! Can I get a receipt?": [68.136, 70.563]}, "dialog": [44.316, 70.783], "error": "Не удалось воспроизвести запись. Проверь подключение и попробуй снова."}, "t": {"listen": "Послушать", "this_lesson": "этот урок", "tr": ["[", "]"], "right": "Верно!", "correct": "Правильно: ", "answered": "Отвечено {d} из {t}.", "v_all": "Отлично, все верно! Можно идти дальше.", "v_good": "Хорошо! Повтори фразы, где ошиблась.", "v_again": "Повтори фразы урока и пройди тест ещё раз."}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const btn=t=>`<button class="say" type="button" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
+const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
@@ -246,14 +248,56 @@ $('reset').addEventListener('click',()=>{st={a:{}};draw()});
 window.claude?.hot?.snapshot(()=>st);
 const start=d=>{if(d&&d.a)st=d;draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-let voice=null;
-const pick=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/Google|Samantha|Natural/i.test(x.name))||v.find(x=>/^en-(US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
-if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
-const speak=(t,b,rate=.85)=>new Promise(res=>{
-try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;
-if(b)b.classList.add('on');u.onend=u.onerror=()=>{if(b)b.classList.remove('on');res()};speechSynthesis.speak(u)}catch(e){if(b)b.classList.remove('on');res()}});
-document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;try{speechSynthesis.cancel()}catch(x){}speak(b.dataset.say,b)});
-$('playAll').addEventListener('click',async()=>{try{speechSynthesis.cancel()}catch(x){}for(const b of document.querySelectorAll('#dlg .say')){await speak(b.dataset.say,b,.9)}});
+const player = $('lessonPlayer');
+const audioStatus = $('audioStatus');
+const all = $('playAll');
+let active = null, frame = 0;
+const stop = () => {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  if (active) {
+    active.button.classList.remove('on');
+    active.button.setAttribute('aria-pressed','false');
+  }
+  active = null;
+  player.pause();
+};
+const fail = token => {
+  if (active !== token) return;
+  stop();
+  audioStatus.textContent = D.audio.error;
+};
+const check = () => {
+  if (!active) return;
+  if (player.currentTime >= active.end || player.ended) stop();
+  else if (!player.paused && !frame) frame = requestAnimationFrame(() => { frame = 0; check(); });
+};
+const play = (range, button) => {
+  if (active?.button === button) { stop(); return; }
+  stop();
+  audioStatus.textContent = '';
+  if (!range) { audioStatus.textContent = D.audio.error; return; }
+  const [begin,end] = range;
+  const token = {end,button};
+  active = token;
+  button.classList.add('on');
+  button.setAttribute('aria-pressed','true');
+  try {
+    if (!player.src) player.src = D.audio.url;
+    player.currentTime = begin;
+    Promise.resolve(player.play()).catch(() => fail(token));
+  } catch { fail(token); }
+};
+player.addEventListener('playing',check);
+player.addEventListener('timeupdate',check);
+player.addEventListener('ended',stop);
+player.addEventListener('error',() => fail(active));
+document.addEventListener('click',e => {
+  const b = e.target.closest('.say');
+  if (b) play(Object.hasOwn(D.audio.clips,b.dataset.say) ? D.audio.clips[b.dataset.say] : null,b);
+});
+all.addEventListener('click',() => play(D.audio.dialog,all));
+
 }
 </script>
 </body>

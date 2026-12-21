@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6c900">
-<meta name="claude:search" content="Lektion 7 von 13 eines kostenlosen Englischkurses für Anfänger mit Erklärungen auf Deutsch: Small Talk mit Kommilitonen und Kollegen. Sätze mit Audio und IPA-Aussprache, Grammatik, Dialog und Test. Gestaltet wie eine Bordkarte und ein Flughafenschild.">
+<meta name="claude:search" content="Lektion 7 von 14 eines kostenlosen Englischkurses für Anfänger mit Erklärungen auf Deutsch: Small Talk mit Kommilitonen und Kollegen. Sätze mit Audio und IPA-Aussprache, Grammatik, Dialog und Test. Gestaltet wie eine Bordkarte und ein Flughafenschild.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +138,7 @@ td b{color:var(--acc)}
 <ol class="route" id="route"></ol>
 </div>
 <div class="stub">
-<div><small>Lektion</small><strong style="font-size:28px">7/13</strong></div>
+<div><small>Lektion</small><strong style="font-size:28px">7/14</strong></div>
 <div><small>Dauer</small><strong>25 Min.</strong></div>
 <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
@@ -185,8 +185,10 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Dialog: vor der Vorlesung am Montag</h2>
 <p>Hör dir den ganzen Dialog an, dann Satz für Satz. Beim zweiten Mal liest du die gelben Sätze laut: Das bist du.</p>
-<button class="play" id="playAll" type="button">Ganzen Dialog anhören</button>
+<button class="play" id="playAll" type="button" aria-pressed="false">Ganzen Dialog anhören</button>
 <div class="dlg" id="dlg"></div>
+<audio id="lessonPlayer" preload="none" hidden></audio>
+<p id="audioStatus" class="note" role="status" style="position:fixed;bottom:1rem;left:1rem;right:1rem;margin:0;text-align:center;pointer-events:none"></p>
 </div>
 </section>
 
@@ -233,10 +235,10 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 7, "route": [[1, "Hallo und schön, dich kennenzulernen"], [2, "Zahlen, Preise, Uhrzeit und Daten"], [3, "Über mich: Studium und Arbeit"], [4, "Am Flughafen und unterwegs"], [5, "Im Kurs: Fragen an die Lehrkraft"], [6, "Hotels und Wohnungen"], [7, "Small Talk mit Kommilitonen und Kollegen"], [8, "E-Mails und Nachrichten für Studium und Beruf"], [9, "Cafés, Läden und Geld"], [10, "Hilfe, Gesundheit und Probleme"]], "snd": [["Ja/Nein-Frage", "Die Stimme geht am Ende hoch.", "Are you new here?", "/ɑr ju nu hɪr ↗/"], ["Frage mit Fragewort", "What, where, how: Die Stimme geht am Ende runter.", "Where are you from?", "/wɛr ɑr ju frʌm ↘/"], ["Really?", "Überraschung und Interesse: Die Stimme geht weit hoch.", "Really? That's great!", "/ˈrɪli ↗ ðæts ɡreɪt/"], ["How's it going?", "Ein lockeres „Wie läuft’s?“ unter Bekannten. Antwort: Good, thanks!", "How's it going?", "/haʊz ɪt ˈɡoʊɪŋ/"]], "phr": [["Anfangen", [["How's it going?", "haʊz ɪt ˈɡoʊɪŋ", "Wie läuft’s? (locker)"], ["How was your weekend?", "haʊ wʌz jɔr ˈwikˌɛnd", "Wie war dein Wochenende?"], ["Is this seat taken?", "ɪz ðɪs sit ˈteɪkən", "Ist dieser Platz frei?"], ["What a beautiful day!", "wʌt ə ˈbjutəfəl deɪ", "Was für ein schöner Tag! (das Wetter ist ein sicheres Thema)"]]], ["Reagieren", [["Really?", "ˈrɪli", "Wirklich?"], ["That's interesting!", "ðæts ˈɪntrəstɪŋ", "Interessant!"], ["That sounds great!", "ðæt saʊndz ɡreɪt", "Das klingt super!"], ["Me too.", "mi tu", "Ich auch."], ["Me neither.", "mi ˈniðər", "Ich auch nicht. (Antwort auf einen verneinten Satz)"]]], ["Erzählen", [["I went to New York.", "aɪ wɛnt tə nu jɔrk", "Ich war in New York."], ["It was great!", "ɪt wʌz ɡreɪt", "Es war toll!"], ["I stayed at home and relaxed.", "aɪ steɪd æt hoʊm ænd rɪˈlækst", "Ich bin zu Hause geblieben und habe mich ausgeruht."], ["I'm a bit tired today.", "aɪm ə bɪt taɪərd təˈdeɪ", "Ich bin heute ein bisschen müde."]]], ["Beenden", [["It was nice talking to you.", "ɪt wʌz naɪs ˈtɔkɪŋ tə ju", "Es war schön, mit dir zu reden."], ["I have to go, sorry.", "aɪ ˈhæf tə ɡoʊ ˈsɑri", "Ich muss los, sorry."], ["See you in class!", "si ju ɪn klæs", "Bis zum Kurs!"], ["Let's grab a coffee sometime.", "lɛts ɡræb ə ˈkɔfi ˈsʌmtaɪm", "Lass uns mal einen Kaffee trinken gehen. (locker)"]]]], "dlg": [["a", "Kommilitonin", "Hi, Anna! How's it going?", "Hi, Anna! Wie läuft’s?"], ["b", "Du", "Good, thanks! A bit tired. How was your weekend?", "Gut, danke! Ein bisschen müde. Wie war dein Wochenende?"], ["a", "Kommilitonin", "Great! I went hiking with friends.", "Super! Ich war mit Freunden wandern."], ["b", "Du", "Really? That sounds great! Where did you go?", "Wirklich? Das klingt toll! Wo wart ihr?"], ["a", "Kommilitonin", "To the White Mountains. What did you do?", "In den White Mountains. Und was hast du gemacht?"], ["b", "Du", "I went to New York. It was amazing!", "Ich war in New York. Es war fantastisch!"], ["a", "Kommilitonin", "Oh, I love New York! Let's grab a coffee after class and you can tell me.", "Oh, ich liebe New York! Lass uns nach dem Kurs einen Kaffee trinken, dann erzählst du mir alles."], ["b", "Du", "Sure! See you after class.", "Gern! Bis nach dem Kurs."]], "qz": [["„How's it going?“ bedeutet…", ["Wohin gehst du?", "Wie läuft’s?", "Wie komme ich dahin?"], 1], ["Jemand erzählt dir eine gute Nachricht. Du sagst:", ["That sounds great!", "I don't understand.", "Me neither."], 0], ["„Ich war in New York“", ["I go to New York.", "I went to New York.", "I goed to New York."], 1], ["Wähle: ___ you go out on Saturday?", ["Did", "Do", "Was"], 0], ["Wähle: It ___ great!", ["were", "was", "is been"], 1], ["„Ich mag keine Kälte.“ Du siehst das genauso. Du sagst:", ["Me too.", "Me neither.", "Me yes."], 1], ["Wie beendest du ein Gespräch höflich?", ["It was nice talking to you.", "Stop, please.", "Bye now go."], 0], ["Bei „Are you new here?“ geht die Stimme am Ende…", ["hoch", "runter", "bleibt gleich"], 0]], "t": {"listen": "Anhören", "this_lesson": "diese Lektion", "tr": ["/", "/"], "right": "Richtig!", "correct": "Richtige Antwort: ", "answered": "{d} von {t} beantwortet.", "v_all": "Super, alles richtig! Du kannst zur nächsten Lektion gehen.", "v_good": "Gut gemacht! Wiederhole die Sätze mit Fehlern.", "v_again": "Wiederhole die Sätze der Lektion und mach den Test noch einmal."}},T=D.t;
+const D={"n": 7, "route": [[1, "Hallo und schön, dich kennenzulernen"], [2, "Zahlen, Preise, Uhrzeit und Daten"], [3, "Über mich: Studium und Arbeit"], [4, "Am Flughafen und unterwegs"], [5, "Im Kurs: Fragen an die Lehrkraft"], [6, "Hotels und Wohnungen"], [7, "Small Talk mit Kommilitonen und Kollegen"], [8, "E-Mails und Nachrichten für Studium und Beruf"], [9, "Cafés, Läden und Geld"], [10, "Hilfe, Gesundheit und Probleme"]], "snd": [["Ja/Nein-Frage", "Die Stimme geht am Ende hoch.", "Are you new here?", "/ɑr ju nu hɪr ↗/"], ["Frage mit Fragewort", "What, where, how: Die Stimme geht am Ende runter.", "Where are you from?", "/wɛr ɑr ju frʌm ↘/"], ["Really?", "Überraschung und Interesse: Die Stimme geht weit hoch.", "Really? That's great!", "/ˈrɪli ↗ ðæts ɡreɪt/"], ["How's it going?", "Ein lockeres „Wie läuft’s?“ unter Bekannten. Antwort: Good, thanks!", "How's it going?", "/haʊz ɪt ˈɡoʊɪŋ/"]], "phr": [["Anfangen", [["How's it going?", "haʊz ɪt ˈɡoʊɪŋ", "Wie läuft’s? (locker)"], ["How was your weekend?", "haʊ wʌz jɔr ˈwikˌɛnd", "Wie war dein Wochenende?"], ["Is this seat taken?", "ɪz ðɪs sit ˈteɪkən", "Ist dieser Platz frei?"], ["What a beautiful day!", "wʌt ə ˈbjutəfəl deɪ", "Was für ein schöner Tag! (das Wetter ist ein sicheres Thema)"]]], ["Reagieren", [["Really?", "ˈrɪli", "Wirklich?"], ["That's interesting!", "ðæts ˈɪntrəstɪŋ", "Interessant!"], ["That sounds great!", "ðæt saʊndz ɡreɪt", "Das klingt super!"], ["Me too.", "mi tu", "Ich auch."], ["Me neither.", "mi ˈniðər", "Ich auch nicht. (Antwort auf einen verneinten Satz)"]]], ["Erzählen", [["I went to New York.", "aɪ wɛnt tə nu jɔrk", "Ich war in New York."], ["It was great!", "ɪt wʌz ɡreɪt", "Es war toll!"], ["I stayed at home and relaxed.", "aɪ steɪd æt hoʊm ænd rɪˈlækst", "Ich bin zu Hause geblieben und habe mich ausgeruht."], ["I'm a bit tired today.", "aɪm ə bɪt taɪərd təˈdeɪ", "Ich bin heute ein bisschen müde."]]], ["Beenden", [["It was nice talking to you.", "ɪt wʌz naɪs ˈtɔkɪŋ tə ju", "Es war schön, mit dir zu reden."], ["I have to go, sorry.", "aɪ ˈhæf tə ɡoʊ ˈsɑri", "Ich muss los, sorry."], ["See you in class!", "si ju ɪn klæs", "Bis zum Kurs!"], ["Let's grab a coffee sometime.", "lɛts ɡræb ə ˈkɔfi ˈsʌmtaɪm", "Lass uns mal einen Kaffee trinken gehen. (locker)"]]]], "dlg": [["a", "Kommilitonin", "Hi, Anna! How's it going?", "Hi, Anna! Wie läuft’s?"], ["b", "Du", "Good, thanks! A bit tired. How was your weekend?", "Gut, danke! Ein bisschen müde. Wie war dein Wochenende?"], ["a", "Kommilitonin", "Great! I went hiking with friends.", "Super! Ich war mit Freunden wandern."], ["b", "Du", "Really? That sounds great! Where did you go?", "Wirklich? Das klingt toll! Wo wart ihr?"], ["a", "Kommilitonin", "To the White Mountains. What did you do?", "In den White Mountains. Und was hast du gemacht?"], ["b", "Du", "I went to New York. It was amazing!", "Ich war in New York. Es war fantastisch!"], ["a", "Kommilitonin", "Oh, I love New York! Let's grab a coffee after class and you can tell me.", "Oh, ich liebe New York! Lass uns nach dem Kurs einen Kaffee trinken, dann erzählst du mir alles."], ["b", "Du", "Sure! See you after class.", "Gern! Bis nach dem Kurs."]], "qz": [["„How's it going?“ bedeutet…", ["Wohin gehst du?", "Wie läuft’s?", "Wie komme ich dahin?"], 1], ["Jemand erzählt dir eine gute Nachricht. Du sagst:", ["That sounds great!", "I don't understand.", "Me neither."], 0], ["„Ich war in New York“", ["I go to New York.", "I went to New York.", "I goed to New York."], 1], ["Wähle: ___ you go out on Saturday?", ["Did", "Do", "Was"], 0], ["Wähle: It ___ great!", ["were", "was", "is been"], 1], ["„Ich mag keine Kälte.“ Du siehst das genauso. Du sagst:", ["Me too.", "Me neither.", "Me yes."], 1], ["Wie beendest du ein Gespräch höflich?", ["It was nice talking to you.", "Stop, please.", "Bye now go."], 0], ["Bei „Are you new here?“ geht die Stimme am Ende…", ["hoch", "runter", "bleibt gleich"], 0]], "audio": {"url": "../audio/lesson-07-3fec65669af8.mp3", "clips": {"Are you new here?": [0.0, 1.405], "Where are you from?": [1.625, 2.983], "Really? That's great!": [3.203, 4.991], "How's it going?": [5.211, 6.57], "How was your weekend?": [6.79, 8.45], "Is this seat taken?": [8.67, 10.481], "What a beautiful day!": [10.701, 12.385], "Really?": [12.605, 13.569], "That's interesting!": [13.789, 15.112], "That sounds great!": [15.332, 17.016], "Me too.": [17.236, 18.385], "Me neither.": [18.605, 19.778], "I went to New York.": [19.998, 21.565], "It was great!": [21.785, 23.109], "I stayed at home and relaxed.": [23.329, 25.907], "I'm a bit tired today.": [26.127, 28.077], "It was nice talking to you.": [28.297, 30.224], "I have to go, sorry.": [30.444, 32.151], "See you in class!": [32.371, 34.217], "Let's grab a coffee sometime.": [34.437, 36.829], "Hi, Anna! How's it going?": [37.049, 39.313], "Good, thanks! A bit tired. How was your weekend?": [39.533, 43.26], "Great! I went hiking with friends.": [43.48, 46.104], "Really? That sounds great! Where did you go?": [46.324, 49.656], "To the White Mountains. What did you do?": [49.876, 52.721], "I went to New York. It was amazing!": [52.941, 55.46], "Oh, I love New York! Let's grab a coffee after class and you can tell me.": [55.68, 60.591], "Sure! See you after class.": [60.811, 63.331]}, "dialog": [37.049, 63.551], "error": "Audio konnte nicht abgespielt werden. Prüfe deine Verbindung und versuche es erneut."}, "t": {"listen": "Anhören", "this_lesson": "diese Lektion", "tr": ["/", "/"], "right": "Richtig!", "correct": "Richtige Antwort: ", "answered": "{d} von {t} beantwortet.", "v_all": "Super, alles richtig! Du kannst zur nächsten Lektion gehen.", "v_good": "Gut gemacht! Wiederhole die Sätze mit Fehlern.", "v_again": "Wiederhole die Sätze der Lektion und mach den Test noch einmal."}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const btn=t=>`<button class="say" type="button" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
+const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
@@ -255,14 +257,56 @@ $('reset').addEventListener('click',()=>{st={a:{}};draw()});
 window.claude?.hot?.snapshot(()=>st);
 const start=d=>{if(d&&d.a)st=d;draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-let voice=null;
-const pick=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/Google|Samantha|Natural/i.test(x.name))||v.find(x=>/^en-(US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
-if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
-const speak=(t,b,rate=.85)=>new Promise(res=>{
-try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;
-if(b)b.classList.add('on');u.onend=u.onerror=()=>{if(b)b.classList.remove('on');res()};speechSynthesis.speak(u)}catch(e){if(b)b.classList.remove('on');res()}});
-document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;try{speechSynthesis.cancel()}catch(x){}speak(b.dataset.say,b)});
-$('playAll').addEventListener('click',async()=>{try{speechSynthesis.cancel()}catch(x){}for(const b of document.querySelectorAll('#dlg .say')){await speak(b.dataset.say,b,.9)}});
+const player = $('lessonPlayer');
+const audioStatus = $('audioStatus');
+const all = $('playAll');
+let active = null, frame = 0;
+const stop = () => {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  if (active) {
+    active.button.classList.remove('on');
+    active.button.setAttribute('aria-pressed','false');
+  }
+  active = null;
+  player.pause();
+};
+const fail = token => {
+  if (active !== token) return;
+  stop();
+  audioStatus.textContent = D.audio.error;
+};
+const check = () => {
+  if (!active) return;
+  if (player.currentTime >= active.end || player.ended) stop();
+  else if (!player.paused && !frame) frame = requestAnimationFrame(() => { frame = 0; check(); });
+};
+const play = (range, button) => {
+  if (active?.button === button) { stop(); return; }
+  stop();
+  audioStatus.textContent = '';
+  if (!range) { audioStatus.textContent = D.audio.error; return; }
+  const [begin,end] = range;
+  const token = {end,button};
+  active = token;
+  button.classList.add('on');
+  button.setAttribute('aria-pressed','true');
+  try {
+    if (!player.src) player.src = D.audio.url;
+    player.currentTime = begin;
+    Promise.resolve(player.play()).catch(() => fail(token));
+  } catch { fail(token); }
+};
+player.addEventListener('playing',check);
+player.addEventListener('timeupdate',check);
+player.addEventListener('ended',stop);
+player.addEventListener('error',() => fail(active));
+document.addEventListener('click',e => {
+  const b = e.target.closest('.say');
+  if (b) play(Object.hasOwn(D.audio.clips,b.dataset.say) ? D.audio.clips[b.dataset.say] : null,b);
+});
+all.addEventListener('click',() => play(D.audio.dialog,all));
+
 }
 </script>
 </body>

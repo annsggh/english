@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6c900">
-<meta name="claude:search" content="Leçon 1 sur 13 d&#x27;un cours d&#x27;anglais gratuit pour débutants, avec des explications en français : Bonjour et enchanté·e. Phrases avec audio et prononciation en API, grammaire, dialogue et quiz. Design de carte d&#x27;embarquement et de panneau d&#x27;aéroport.">
+<meta name="claude:search" content="Leçon 1 sur 14 d&#x27;un cours d&#x27;anglais gratuit pour débutants, avec des explications en français : Bonjour et enchanté·e. Phrases avec audio et prononciation en API, grammaire, dialogue et quiz. Design de carte d&#x27;embarquement et de panneau d&#x27;aéroport.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +138,7 @@ td b{color:var(--acc)}
 <ol class="route" id="route"></ol>
 </div>
 <div class="stub">
-<div><small>Leçon</small><strong style="font-size:28px">1/13</strong></div>
+<div><small>Leçon</small><strong style="font-size:28px">1/14</strong></div>
 <div><small>Durée</small><strong>25 min</strong></div>
 <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
@@ -185,8 +185,10 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Dialogue : arrivée à l'hôtel</h2>
 <p>Écoute tout le dialogue, puis réplique par réplique. La deuxième fois, lis à voix haute les répliques jaunes : c'est toi.</p>
-<button class="play" id="playAll" type="button">Écouter tout le dialogue</button>
+<button class="play" id="playAll" type="button" aria-pressed="false">Écouter tout le dialogue</button>
 <div class="dlg" id="dlg"></div>
+<audio id="lessonPlayer" preload="none" hidden></audio>
+<p id="audioStatus" class="note" role="status" style="position:fixed;bottom:1rem;left:1rem;right:1rem;margin:0;text-align:center;pointer-events:none"></p>
 </div>
 </section>
 
@@ -233,10 +235,10 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 1, "route": [[1, "Bonjour et enchanté·e"], [2, "Nombres, prix, heure et dates"], [3, "Parler de soi : études et travail"], [4, "À l'aéroport et sur la route"], [5, "En cours : questions au professeur"], [6, "Hôtels et appartements"], [7, "Le small talk avec les camarades et les collègues"], [8, "E-mails et messages pour les études et le travail"], [9, "Cafés, magasins et argent"], [10, "Aide, santé et problèmes"]], "snd": [["th", "Mets le bout de la langue entre les dents et souffle. Ce n'est ni « s », ni « z », ni « f ».", "thank you", "/ˈθæŋk ju/"], ["w", "Arrondis les lèvres comme pour « ou », puis ouvre-les vite. Comme dans « oui ».", "welcome", "/ˈwɛlkəm/"], ["h", "Un souffle léger, comme quand tu embues une vitre. En français on ne le prononce pas, en anglais si !", "hello", "/həˈloʊ/"], ["r", "La langue ne touche pas le palais et ne vibre pas. Ce n'est pas le « r » de la gorge : recourbe un peu la langue vers l'arrière.", "sorry", "/ˈsɑri/"], ["ee / i", "Le « i » long et le « i » court changent le mot : sheep (mouton) et ship (bateau).", "sheep, ship", "/ʃip, ʃɪp/"]], "phr": [["Dire bonjour", [["Hello!", "həˈloʊ", "Bonjour ! (avec tout le monde)"], ["Hi!", "haɪ", "Salut !"], ["Good morning!", "ɡʊd ˈmɔrnɪŋ", "Bonjour ! (le matin)"], ["Good afternoon!", "ɡʊd ˌæftərˈnun", "Bonjour ! (l'après-midi)"], ["Good evening!", "ɡʊd ˈivnɪŋ", "Bonsoir !"], ["How are you?", "haʊ ɑr ju", "Comment ça va ?"], ["I'm fine, thank you. And you?", "aɪm faɪn ˈθæŋk ju ænd ju", "Bien, merci. Et toi ?"]]], ["Faire connaissance", [["What's your name?", "wʌts jɔr neɪm", "Comment tu t'appelles ?"], ["My name is Anna.", "maɪ neɪm ɪz ˈænə", "Je m'appelle Anna. (dis ton prénom)"], ["Nice to meet you!", "naɪs tə mit ju", "Enchanté·e !"], ["Where are you from?", "wɛr ɑr ju frʌm", "Tu viens d'où ?"], ["I'm from Brazil.", "aɪm frʌm brəˈzɪl", "Je viens du Brésil. (dis ton pays)"]]], ["À l'université et au travail", [["Nice to meet you, Professor Smith.", "naɪs tə mit ju prəˈfɛsər smɪθ", "Enchanté·e, professeur Smith."], ["I'm a new student here.", "aɪm ə nu ˈstudənt hɪr", "Je suis nouveau / nouvelle ici."], ["I work in marketing.", "aɪ wɜrk ɪn ˈmɑrkətɪŋ", "Je travaille dans le marketing. (dis ton domaine)"], ["Could you repeat that, please?", "kʊd ju rɪˈpit ðæt pliz", "Pourriez-vous répéter, s'il vous plaît ?"], ["Let me introduce myself.", "lɛt mi ˌɪntrəˈdus maɪˈsɛlf", "Permettez-moi de me présenter."]]], ["Politesse", [["Please.", "pliz", "S'il vous plaît. (pour demander)"], ["Thank you!", "ˈθæŋk ju", "Merci !"], ["You're welcome.", "jʊr ˈwɛlkəm", "De rien. (réponse à « merci »)"], ["Excuse me.", "ɪkˈskjuz mi", "Excusez-moi. (pour attirer l'attention ou passer)"], ["I'm sorry.", "aɪm ˈsɑri", "Je suis désolé·e. (si tu as fait une erreur)"], ["Yes. / No.", "jɛs / noʊ", "Oui. / Non."]]], ["Phrases de secours", [["I don't understand.", "aɪ doʊnt ˌʌndərˈstænd", "Je ne comprends pas."], ["Can you speak slowly, please?", "kæn ju spik ˈsloʊli pliz", "Pouvez-vous parler lentement, s'il vous plaît ?"], ["Do you speak Spanish?", "du ju spik ˈspænɪʃ", "Vous parlez français ?"], ["Goodbye! See you!", "ɡʊdˈbaɪ si ju", "Au revoir ! À bientôt !"]]]], "dlg": [["a", "Réceptionniste", "Good evening! Welcome to the hotel.", "Bonsoir ! Bienvenue à l'hôtel."], ["b", "Toi", "Hello! My name is Anna. I have a reservation.", "Bonjour ! Je m'appelle Anna. J'ai une réservation."], ["a", "Réceptionniste", "Nice to meet you, Anna. Your passport, please.", "Enchanté, Anna. Votre passeport, s'il vous plaît."], ["b", "Toi", "Here you are.", "Voilà."], ["a", "Réceptionniste", "Thank you. Your room is two-oh-five.", "Merci. Votre chambre est la deux cent cinq."], ["b", "Toi", "Sorry, I don't understand. Can you speak slowly, please?", "Pardon, je ne comprends pas. Pouvez-vous parler lentement, s'il vous plaît ?"], ["a", "Réceptionniste", "Of course. Room two... oh... five.", "Bien sûr. Chambre deux... zéro... cinq."], ["b", "Toi", "Thank you very much!", "Merci beaucoup !"], ["a", "Réceptionniste", "You're welcome. Have a nice stay!", "De rien. Bon séjour !"]], "qz": [["Comment dit-on « merci » ?", ["Please", "Thank you", "Sorry"], 1], ["On te dit « Thank you ». Tu réponds :", ["You're welcome", "Excuse me", "Goodbye"], 0], ["Il est 20 h, tu arrives à l'hôtel. Tu dis bonjour comment ?", ["Good morning", "Good evening", "Good night"], 1], ["Comment dit-on « Je ne comprends pas » ?", ["I'm sorry", "I don't understand", "Nice to meet you"], 1], ["Choisis la phrase correcte : « Je suis Anna ».", ["I Anna.", "I is Anna.", "I'm Anna."], 2], ["Comment attirer l'attention d'un passant ?", ["Excuse me", "Hi you", "Sorry me"], 0], ["Le professeur parle vite. Tu dis :", ["Could you repeat that, please?", "Goodbye!", "I'm fine, thank you."], 0], ["Comment demander « Tu viens d'où ? »", ["How are you?", "Where are you from?", "What's your name?"], 1], ["On dit « Good night »…", ["en se retrouvant le soir", "en partant le soir ou avant de dormir", "le matin"], 1]], "t": {"listen": "Écouter", "this_lesson": "cette leçon", "tr": ["/", "/"], "right": "Correct !", "correct": "Bonne réponse : ", "answered": "{d} sur {t} répondues.", "v_all": "Excellent, tout est juste ! Tu peux passer à la leçon suivante.", "v_good": "Bien joué ! Revois les phrases où tu as fait une erreur.", "v_again": "Revois les phrases de la leçon et refais le quiz."}},T=D.t;
+const D={"n": 1, "route": [[1, "Bonjour et enchanté·e"], [2, "Nombres, prix, heure et dates"], [3, "Parler de soi : études et travail"], [4, "À l'aéroport et sur la route"], [5, "En cours : questions au professeur"], [6, "Hôtels et appartements"], [7, "Le small talk avec les camarades et les collègues"], [8, "E-mails et messages pour les études et le travail"], [9, "Cafés, magasins et argent"], [10, "Aide, santé et problèmes"]], "snd": [["th", "Mets le bout de la langue entre les dents et souffle. Ce n'est ni « s », ni « z », ni « f ».", "thank you", "/ˈθæŋk ju/"], ["w", "Arrondis les lèvres comme pour « ou », puis ouvre-les vite. Comme dans « oui ».", "welcome", "/ˈwɛlkəm/"], ["h", "Un souffle léger, comme quand tu embues une vitre. En français on ne le prononce pas, en anglais si !", "hello", "/həˈloʊ/"], ["r", "La langue ne touche pas le palais et ne vibre pas. Ce n'est pas le « r » de la gorge : recourbe un peu la langue vers l'arrière.", "sorry", "/ˈsɑri/"], ["ee / i", "Le « i » long et le « i » court changent le mot : sheep (mouton) et ship (bateau).", "sheep, ship", "/ʃip, ʃɪp/"]], "phr": [["Dire bonjour", [["Hello!", "həˈloʊ", "Bonjour ! (avec tout le monde)"], ["Hi!", "haɪ", "Salut !"], ["Good morning!", "ɡʊd ˈmɔrnɪŋ", "Bonjour ! (le matin)"], ["Good afternoon!", "ɡʊd ˌæftərˈnun", "Bonjour ! (l'après-midi)"], ["Good evening!", "ɡʊd ˈivnɪŋ", "Bonsoir !"], ["How are you?", "haʊ ɑr ju", "Comment ça va ?"], ["I'm fine, thank you. And you?", "aɪm faɪn ˈθæŋk ju ænd ju", "Bien, merci. Et toi ?"]]], ["Faire connaissance", [["What's your name?", "wʌts jɔr neɪm", "Comment tu t'appelles ?"], ["My name is Anna.", "maɪ neɪm ɪz ˈænə", "Je m'appelle Anna. (dis ton prénom)"], ["Nice to meet you!", "naɪs tə mit ju", "Enchanté·e !"], ["Where are you from?", "wɛr ɑr ju frʌm", "Tu viens d'où ?"], ["I'm from Brazil.", "aɪm frʌm brəˈzɪl", "Je viens du Brésil. (dis ton pays)"]]], ["À l'université et au travail", [["Nice to meet you, Professor Smith.", "naɪs tə mit ju prəˈfɛsər smɪθ", "Enchanté·e, professeur Smith."], ["I'm a new student here.", "aɪm ə nu ˈstudənt hɪr", "Je suis nouveau / nouvelle ici."], ["I work in marketing.", "aɪ wɜrk ɪn ˈmɑrkətɪŋ", "Je travaille dans le marketing. (dis ton domaine)"], ["Could you repeat that, please?", "kʊd ju rɪˈpit ðæt pliz", "Pourriez-vous répéter, s'il vous plaît ?"], ["Let me introduce myself.", "lɛt mi ˌɪntrəˈdus maɪˈsɛlf", "Permettez-moi de me présenter."]]], ["Politesse", [["Please.", "pliz", "S'il vous plaît. (pour demander)"], ["Thank you!", "ˈθæŋk ju", "Merci !"], ["You're welcome.", "jʊr ˈwɛlkəm", "De rien. (réponse à « merci »)"], ["Excuse me.", "ɪkˈskjuz mi", "Excusez-moi. (pour attirer l'attention ou passer)"], ["I'm sorry.", "aɪm ˈsɑri", "Je suis désolé·e. (si tu as fait une erreur)"], ["Yes. / No.", "jɛs / noʊ", "Oui. / Non."]]], ["Phrases de secours", [["I don't understand.", "aɪ doʊnt ˌʌndərˈstænd", "Je ne comprends pas."], ["Can you speak slowly, please?", "kæn ju spik ˈsloʊli pliz", "Pouvez-vous parler lentement, s'il vous plaît ?"], ["Do you speak Spanish?", "du ju spik ˈspænɪʃ", "Vous parlez français ?"], ["Goodbye! See you!", "ɡʊdˈbaɪ si ju", "Au revoir ! À bientôt !"]]]], "dlg": [["a", "Réceptionniste", "Good evening! Welcome to the hotel.", "Bonsoir ! Bienvenue à l'hôtel."], ["b", "Toi", "Hello! My name is Anna. I have a reservation.", "Bonjour ! Je m'appelle Anna. J'ai une réservation."], ["a", "Réceptionniste", "Nice to meet you, Anna. Your passport, please.", "Enchanté, Anna. Votre passeport, s'il vous plaît."], ["b", "Toi", "Here you are.", "Voilà."], ["a", "Réceptionniste", "Thank you. Your room is two-oh-five.", "Merci. Votre chambre est la deux cent cinq."], ["b", "Toi", "Sorry, I don't understand. Can you speak slowly, please?", "Pardon, je ne comprends pas. Pouvez-vous parler lentement, s'il vous plaît ?"], ["a", "Réceptionniste", "Of course. Room two... oh... five.", "Bien sûr. Chambre deux... zéro... cinq."], ["b", "Toi", "Thank you very much!", "Merci beaucoup !"], ["a", "Réceptionniste", "You're welcome. Have a nice stay!", "De rien. Bon séjour !"]], "qz": [["Comment dit-on « merci » ?", ["Please", "Thank you", "Sorry"], 1], ["On te dit « Thank you ». Tu réponds :", ["You're welcome", "Excuse me", "Goodbye"], 0], ["Il est 20 h, tu arrives à l'hôtel. Tu dis bonjour comment ?", ["Good morning", "Good evening", "Good night"], 1], ["Comment dit-on « Je ne comprends pas » ?", ["I'm sorry", "I don't understand", "Nice to meet you"], 1], ["Choisis la phrase correcte : « Je suis Anna ».", ["I Anna.", "I is Anna.", "I'm Anna."], 2], ["Comment attirer l'attention d'un passant ?", ["Excuse me", "Hi you", "Sorry me"], 0], ["Le professeur parle vite. Tu dis :", ["Could you repeat that, please?", "Goodbye!", "I'm fine, thank you."], 0], ["Comment demander « Tu viens d'où ? »", ["How are you?", "Where are you from?", "What's your name?"], 1], ["On dit « Good night »…", ["en se retrouvant le soir", "en partant le soir ou avant de dormir", "le matin"], 1]], "audio": {"url": "../audio/lesson-01-865665a2a1aa.mp3", "clips": {"thank you": [0.0, 1.01], "welcome": [1.23, 2.147], "hello": [2.367, 3.273], "sorry": [3.493, 4.515], "sheep, ship": [4.735, 5.966], "Hello!": [6.186, 7.115], "Hi!": [7.335, 8.263], "Good morning!": [8.483, 9.598], "Good afternoon!": [9.818, 11.2], "Good evening!": [11.42, 12.697], "How are you?": [12.917, 14.101], "I'm fine, thank you. And you?": [14.321, 16.899], "What's your name?": [17.119, 18.419], "My name is Anna.": [18.639, 20.346], "Nice to meet you!": [20.566, 22.029], "Where are you from?": [22.249, 23.619], "I'm from Brazil.": [54.563, 56.025], "Nice to meet you, Professor Smith.": [25.464, 28.192], "I'm a new student here.": [28.412, 30.177], "I work in marketing.": [30.397, 32.15], "Could you repeat that, please?": [32.37, 34.483], "Let me introduce myself.": [34.703, 36.816], "Please.": [37.036, 38.14], "Thank you!": [38.36, 39.474], "You're welcome.": [39.694, 40.89], "Excuse me.": [41.11, 42.457], "I'm sorry.": [42.677, 43.861], "Yes. / No.": [44.081, 45.858], "I don't understand.": [46.078, 47.819], "Can you speak slowly, please?": [48.039, 50.431], "Do you speak Spanish?": [56.245, 58.289], "Goodbye! See you!": [52.52, 54.343], "Good evening! Welcome to the hotel.": [58.509, 61.121], "Hello! My name is Anna. I have a reservation.": [61.341, 64.929], "Nice to meet you, Anna. Your passport, please.": [65.149, 68.911], "Here you are.": [69.131, 70.315], "Thank you. Your room is two-oh-five.": [70.535, 73.182], "Sorry, I don't understand. Can you speak slowly, please?": [73.402, 77.733], "Of course. Room two... oh... five.": [77.953, 80.449], "Thank you very much!": [80.669, 82.422], "You're welcome. Have a nice stay!": [82.642, 85.057]}, "dialog": [58.509, 85.277], "error": "Impossible de lire l’audio. Vérifie ta connexion et réessaie."}, "t": {"listen": "Écouter", "this_lesson": "cette leçon", "tr": ["/", "/"], "right": "Correct !", "correct": "Bonne réponse : ", "answered": "{d} sur {t} répondues.", "v_all": "Excellent, tout est juste ! Tu peux passer à la leçon suivante.", "v_good": "Bien joué ! Revois les phrases où tu as fait une erreur.", "v_again": "Revois les phrases de la leçon et refais le quiz."}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const btn=t=>`<button class="say" type="button" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
+const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
@@ -255,14 +257,56 @@ $('reset').addEventListener('click',()=>{st={a:{}};draw()});
 window.claude?.hot?.snapshot(()=>st);
 const start=d=>{if(d&&d.a)st=d;draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-let voice=null;
-const pick=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/Google|Samantha|Natural/i.test(x.name))||v.find(x=>/^en-(US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
-if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
-const speak=(t,b,rate=.85)=>new Promise(res=>{
-try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;
-if(b)b.classList.add('on');u.onend=u.onerror=()=>{if(b)b.classList.remove('on');res()};speechSynthesis.speak(u)}catch(e){if(b)b.classList.remove('on');res()}});
-document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;try{speechSynthesis.cancel()}catch(x){}speak(b.dataset.say,b)});
-$('playAll').addEventListener('click',async()=>{try{speechSynthesis.cancel()}catch(x){}for(const b of document.querySelectorAll('#dlg .say')){await speak(b.dataset.say,b,.9)}});
+const player = $('lessonPlayer');
+const audioStatus = $('audioStatus');
+const all = $('playAll');
+let active = null, frame = 0;
+const stop = () => {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  if (active) {
+    active.button.classList.remove('on');
+    active.button.setAttribute('aria-pressed','false');
+  }
+  active = null;
+  player.pause();
+};
+const fail = token => {
+  if (active !== token) return;
+  stop();
+  audioStatus.textContent = D.audio.error;
+};
+const check = () => {
+  if (!active) return;
+  if (player.currentTime >= active.end || player.ended) stop();
+  else if (!player.paused && !frame) frame = requestAnimationFrame(() => { frame = 0; check(); });
+};
+const play = (range, button) => {
+  if (active?.button === button) { stop(); return; }
+  stop();
+  audioStatus.textContent = '';
+  if (!range) { audioStatus.textContent = D.audio.error; return; }
+  const [begin,end] = range;
+  const token = {end,button};
+  active = token;
+  button.classList.add('on');
+  button.setAttribute('aria-pressed','true');
+  try {
+    if (!player.src) player.src = D.audio.url;
+    player.currentTime = begin;
+    Promise.resolve(player.play()).catch(() => fail(token));
+  } catch { fail(token); }
+};
+player.addEventListener('playing',check);
+player.addEventListener('timeupdate',check);
+player.addEventListener('ended',stop);
+player.addEventListener('error',() => fail(active));
+document.addEventListener('click',e => {
+  const b = e.target.closest('.say');
+  if (b) play(Object.hasOwn(D.audio.clips,b.dataset.say) ? D.audio.clips[b.dataset.say] : null,b);
+});
+all.addEventListener('click',() => play(D.audio.dialog,all));
+
 }
 </script>
 </body>

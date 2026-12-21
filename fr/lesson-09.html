@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6c900">
-<meta name="claude:search" content="Leçon 9 sur 13 d&#x27;un cours d&#x27;anglais gratuit pour débutants, avec des explications en français : Cafés, magasins et argent. Phrases avec audio et prononciation en API, grammaire, dialogue et quiz. Design de carte d&#x27;embarquement et de panneau d&#x27;aéroport.">
+<meta name="claude:search" content="Leçon 9 sur 14 d&#x27;un cours d&#x27;anglais gratuit pour débutants, avec des explications en français : Cafés, magasins et argent. Phrases avec audio et prononciation en API, grammaire, dialogue et quiz. Design de carte d&#x27;embarquement et de panneau d&#x27;aéroport.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +138,7 @@ td b{color:var(--acc)}
 <ol class="route" id="route"></ol>
 </div>
 <div class="stub">
-<div><small>Leçon</small><strong style="font-size:28px">9/13</strong></div>
+<div><small>Leçon</small><strong style="font-size:28px">9/14</strong></div>
 <div><small>Durée</small><strong>25 min</strong></div>
 <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
@@ -185,8 +185,10 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Dialogue : commander au café</h2>
 <p>Écoute tout le dialogue, puis réplique par réplique. La deuxième fois, lis à voix haute les répliques jaunes : c'est toi.</p>
-<button class="play" id="playAll" type="button">Écouter tout le dialogue</button>
+<button class="play" id="playAll" type="button" aria-pressed="false">Écouter tout le dialogue</button>
 <div class="dlg" id="dlg"></div>
+<audio id="lessonPlayer" preload="none" hidden></audio>
+<p id="audioStatus" class="note" role="status" style="position:fixed;bottom:1rem;left:1rem;right:1rem;margin:0;text-align:center;pointer-events:none"></p>
 </div>
 </section>
 
@@ -224,10 +226,10 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 9, "route": [[1, "Bonjour et enchanté·e"], [2, "Nombres, prix, heure et dates"], [3, "Parler de soi : études et travail"], [4, "À l'aéroport et sur la route"], [5, "En cours : questions au professeur"], [6, "Hôtels et appartements"], [7, "Le small talk avec les camarades et les collègues"], [8, "E-mails et messages pour les études et le travail"], [9, "Cafés, magasins et argent"], [10, "Aide, santé et problèmes"]], "snd": [["water", "En anglais américain, le t sonne presque comme un « d » léger : « OUA-deur ».", "A glass of water, please.", "/ə ɡlæs əv ˈwɔɾər pliz/"], ["check / bill", "L'addition au restaurant. Aux États-Unis : check. Au Royaume-Uni : bill.", "Can I have the check, please?", "/kæn aɪ hæv ðə tʃɛk pliz/"], ["menu", "Se prononce « MÈ-niou ».", "Can I see the menu?", "/kæn aɪ si ðə ˈmɛnju/"], ["size", "La taille. Le s final se prononce « z ».", "a smaller size", "/ə ˈsmɔlər saɪz/"], ["tip", "Le pourboire. Aux États-Unis, on laisse en général 15 à 20 % au restaurant.", "Is the tip included?", "/ɪz ðə tɪp ɪnˈkludɪd/"]], "phr": [["Au café", [["A table for two, please.", "ə ˈteɪbəl fɔr tu pliz", "Une table pour deux, s'il vous plaît."], ["Can I see the menu?", "kæn aɪ si ðə ˈmɛnju", "Je peux voir la carte ?"], ["I'd like a coffee, please.", "aɪd laɪk ə ˈkɔfi pliz", "Un café, s'il vous plaît."], ["Can I have the check, please?", "kæn aɪ hæv ðə tʃɛk pliz", "L'addition, s'il vous plaît."], ["For here or to go?", "fɔr hɪr ɔr tə ɡoʊ", "Sur place ou à emporter ? (on te le demande)"]]], ["Demandes spéciales", [["I'm vegetarian.", "aɪm ˌvɛdʒəˈtɛriən", "Je suis végétarien·ne."], ["Without sugar, please.", "wɪˈðaʊt ˈʃʊɡər pliz", "Sans sucre, s'il vous plaît."], ["Does it have nuts?", "dʌz ɪt hæv nʌts", "Il y a des fruits à coque ? (important en cas d'allergie)"], ["To go, please.", "tə ɡoʊ pliz", "À emporter, s'il vous plaît."]]], ["Au magasin", [["I'm just looking, thanks.", "aɪm dʒʌst ˈlʊkɪŋ θæŋks", "Je regarde seulement, merci."], ["Do you have this in a smaller size?", "du ju hæv ðɪs ɪn ə ˈsmɔlər saɪz", "Vous l'avez dans une taille plus petite ?"], ["Can I try it on?", "kæn aɪ traɪ ɪt ɑn", "Je peux l'essayer ?"], ["Where is the fitting room?", "wɛr ɪz ðə ˈfɪtɪŋ rum", "Où sont les cabines d'essayage ?"], ["I'll take it.", "aɪl teɪk ɪt", "Je le prends."]]], ["Argent", [["Can I get a receipt?", "kæn aɪ ɡɛt ə rɪˈsit", "Je peux avoir un reçu ?"], ["Where is the nearest ATM?", "wɛr ɪz ðə ˈnɪrəst ˌeɪtiˈɛm", "Où est le distributeur le plus proche ?"], ["I'd like to return this.", "aɪd laɪk tə rɪˈtɜrn ðɪs", "Je voudrais rendre ceci."], ["Can I get a refund?", "kæn aɪ ɡɛt ə ˈrifʌnd", "Je peux être remboursé·e ?"]]]], "dlg": [["a", "Serveur", "Hi! Are you ready to order?", "Bonjour ! Vous avez choisi ?"], ["b", "Toi", "Yes. I'd like a salad and a cappuccino, please.", "Oui. Une salade et un cappuccino, s'il vous plaît."], ["a", "Serveur", "Sure. Anything else?", "Très bien. Autre chose ?"], ["b", "Toi", "Can I have some water too? And does the salad have nuts?", "Je peux avoir de l'eau aussi ? Et il y a des fruits à coque dans la salade ?"], ["a", "Serveur", "No, it doesn't.", "Non, il n'y en a pas."], ["b", "Toi", "Great, thank you.", "Parfait, merci."], ["b", "Toi", "Excuse me, can I have the check, please?", "Excusez-moi, l'addition, s'il vous plaît."], ["a", "Serveur", "Here you go. You can pay by card here.", "Voilà. Vous pouvez payer par carte ici."], ["b", "Toi", "Thanks! Can I get a receipt?", "Merci ! Je peux avoir un reçu ?"]], "qz": [["Comment demander l'addition aux États-Unis ?", ["Can I have the check, please?", "Give money paper.", "Can I have the receipt of eat?"], 0], ["« For here or to go? » veut dire…", ["Où allez-vous ?", "Sur place ou à emporter ?", "Vous êtes d'ici ?"], 1], ["Choisis : Do you have ___ tea?", ["some", "any", "a"], 1], ["Choisis : I'd like ___ water.", ["any", "some", "an"], 1], ["Le vendeur te propose son aide. Tu regardes seulement :", ["I'm just looking, thanks.", "No help!", "I look only."], 0], ["Comment demander à essayer un vêtement ?", ["Can I try it on?", "Can I wear it?", "Can I dress?"], 0], ["« Refund », c'est…", ["une réduction", "un remboursement", "une taille"], 1], ["Tu décides d'acheter :", ["I'll take it.", "I take it now me.", "I buy."], 0]], "t": {"listen": "Écouter", "this_lesson": "cette leçon", "tr": ["/", "/"], "right": "Correct !", "correct": "Bonne réponse : ", "answered": "{d} sur {t} répondues.", "v_all": "Excellent, tout est juste ! Tu peux passer à la leçon suivante.", "v_good": "Bien joué ! Revois les phrases où tu as fait une erreur.", "v_again": "Revois les phrases de la leçon et refais le quiz."}},T=D.t;
+const D={"n": 9, "route": [[1, "Bonjour et enchanté·e"], [2, "Nombres, prix, heure et dates"], [3, "Parler de soi : études et travail"], [4, "À l'aéroport et sur la route"], [5, "En cours : questions au professeur"], [6, "Hôtels et appartements"], [7, "Le small talk avec les camarades et les collègues"], [8, "E-mails et messages pour les études et le travail"], [9, "Cafés, magasins et argent"], [10, "Aide, santé et problèmes"]], "snd": [["water", "En anglais américain, le t sonne presque comme un « d » léger : « OUA-deur ».", "A glass of water, please.", "/ə ɡlæs əv ˈwɔɾər pliz/"], ["check / bill", "L'addition au restaurant. Aux États-Unis : check. Au Royaume-Uni : bill.", "Can I have the check, please?", "/kæn aɪ hæv ðə tʃɛk pliz/"], ["menu", "Se prononce « MÈ-niou ».", "Can I see the menu?", "/kæn aɪ si ðə ˈmɛnju/"], ["size", "La taille. Le s final se prononce « z ».", "a smaller size", "/ə ˈsmɔlər saɪz/"], ["tip", "Le pourboire. Aux États-Unis, on laisse en général 15 à 20 % au restaurant.", "Is the tip included?", "/ɪz ðə tɪp ɪnˈkludɪd/"]], "phr": [["Au café", [["A table for two, please.", "ə ˈteɪbəl fɔr tu pliz", "Une table pour deux, s'il vous plaît."], ["Can I see the menu?", "kæn aɪ si ðə ˈmɛnju", "Je peux voir la carte ?"], ["I'd like a coffee, please.", "aɪd laɪk ə ˈkɔfi pliz", "Un café, s'il vous plaît."], ["Can I have the check, please?", "kæn aɪ hæv ðə tʃɛk pliz", "L'addition, s'il vous plaît."], ["For here or to go?", "fɔr hɪr ɔr tə ɡoʊ", "Sur place ou à emporter ? (on te le demande)"]]], ["Demandes spéciales", [["I'm vegetarian.", "aɪm ˌvɛdʒəˈtɛriən", "Je suis végétarien·ne."], ["Without sugar, please.", "wɪˈðaʊt ˈʃʊɡər pliz", "Sans sucre, s'il vous plaît."], ["Does it have nuts?", "dʌz ɪt hæv nʌts", "Il y a des fruits à coque ? (important en cas d'allergie)"], ["To go, please.", "tə ɡoʊ pliz", "À emporter, s'il vous plaît."]]], ["Au magasin", [["I'm just looking, thanks.", "aɪm dʒʌst ˈlʊkɪŋ θæŋks", "Je regarde seulement, merci."], ["Do you have this in a smaller size?", "du ju hæv ðɪs ɪn ə ˈsmɔlər saɪz", "Vous l'avez dans une taille plus petite ?"], ["Can I try it on?", "kæn aɪ traɪ ɪt ɑn", "Je peux l'essayer ?"], ["Where is the fitting room?", "wɛr ɪz ðə ˈfɪtɪŋ rum", "Où sont les cabines d'essayage ?"], ["I'll take it.", "aɪl teɪk ɪt", "Je le prends."]]], ["Argent", [["Can I get a receipt?", "kæn aɪ ɡɛt ə rɪˈsit", "Je peux avoir un reçu ?"], ["Where is the nearest ATM?", "wɛr ɪz ðə ˈnɪrəst ˌeɪtiˈɛm", "Où est le distributeur le plus proche ?"], ["I'd like to return this.", "aɪd laɪk tə rɪˈtɜrn ðɪs", "Je voudrais rendre ceci."], ["Can I get a refund?", "kæn aɪ ɡɛt ə ˈrifʌnd", "Je peux être remboursé·e ?"]]]], "dlg": [["a", "Serveur", "Hi! Are you ready to order?", "Bonjour ! Vous avez choisi ?"], ["b", "Toi", "Yes. I'd like a salad and a cappuccino, please.", "Oui. Une salade et un cappuccino, s'il vous plaît."], ["a", "Serveur", "Sure. Anything else?", "Très bien. Autre chose ?"], ["b", "Toi", "Can I have some water too? And does the salad have nuts?", "Je peux avoir de l'eau aussi ? Et il y a des fruits à coque dans la salade ?"], ["a", "Serveur", "No, it doesn't.", "Non, il n'y en a pas."], ["b", "Toi", "Great, thank you.", "Parfait, merci."], ["b", "Toi", "Excuse me, can I have the check, please?", "Excusez-moi, l'addition, s'il vous plaît."], ["a", "Serveur", "Here you go. You can pay by card here.", "Voilà. Vous pouvez payer par carte ici."], ["b", "Toi", "Thanks! Can I get a receipt?", "Merci ! Je peux avoir un reçu ?"]], "qz": [["Comment demander l'addition aux États-Unis ?", ["Can I have the check, please?", "Give money paper.", "Can I have the receipt of eat?"], 0], ["« For here or to go? » veut dire…", ["Où allez-vous ?", "Sur place ou à emporter ?", "Vous êtes d'ici ?"], 1], ["Choisis : Do you have ___ tea?", ["some", "any", "a"], 1], ["Choisis : I'd like ___ water.", ["any", "some", "an"], 1], ["Le vendeur te propose son aide. Tu regardes seulement :", ["I'm just looking, thanks.", "No help!", "I look only."], 0], ["Comment demander à essayer un vêtement ?", ["Can I try it on?", "Can I wear it?", "Can I dress?"], 0], ["« Refund », c'est…", ["une réduction", "un remboursement", "une taille"], 1], ["Tu décides d'acheter :", ["I'll take it.", "I take it now me.", "I buy."], 0]], "audio": {"url": "../audio/lesson-09-f1b72228c109.mp3", "clips": {"A glass of water, please.": [0.0, 2.194], "Can I have the check, please?": [2.414, 4.62], "Can I see the menu?": [4.84, 6.594], "a smaller size": [6.814, 8.509], "Is the tip included?": [8.729, 10.435], "A table for two, please.": [10.655, 12.931], "I'd like a coffee, please.": [13.151, 15.845], "For here or to go?": [16.065, 17.574], "I'm vegetarian.": [17.794, 19.292], "Without sugar, please.": [19.512, 21.393], "Does it have nuts?": [21.613, 23.378], "To go, please.": [23.598, 25.107], "I'm just looking, thanks.": [25.327, 27.498], "Do you have this in a smaller size?": [27.718, 30.458], "Can I try it on?": [30.678, 32.211], "Where is the fitting room?": [32.431, 34.045], "I'll take it.": [34.265, 35.484], "Can I get a receipt?": [35.704, 37.492], "Where is the nearest ATM?": [37.712, 39.837], "I'd like to return this.": [40.057, 42.042], "Can I get a refund?": [42.262, 44.096], "Hi! Are you ready to order?": [44.316, 46.557], "Yes. I'd like a salad and a cappuccino, please.": [46.777, 51.073], "Sure. Anything else?": [51.293, 53.441], "Can I have some water too? And does the salad have nuts?": [53.661, 57.771], "No, it doesn't.": [57.991, 59.512], "Great, thank you.": [59.732, 61.148], "Excuse me, can I have the check, please?": [61.368, 64.631], "Here you go. You can pay by card here.": [64.851, 67.916], "Thanks! Can I get a receipt?": [68.136, 70.563]}, "dialog": [44.316, 70.783], "error": "Impossible de lire l’audio. Vérifie ta connexion et réessaie."}, "t": {"listen": "Écouter", "this_lesson": "cette leçon", "tr": ["/", "/"], "right": "Correct !", "correct": "Bonne réponse : ", "answered": "{d} sur {t} répondues.", "v_all": "Excellent, tout est juste ! Tu peux passer à la leçon suivante.", "v_good": "Bien joué ! Revois les phrases où tu as fait une erreur.", "v_again": "Revois les phrases de la leçon et refais le quiz."}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const btn=t=>`<button class="say" type="button" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
+const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
@@ -246,14 +248,56 @@ $('reset').addEventListener('click',()=>{st={a:{}};draw()});
 window.claude?.hot?.snapshot(()=>st);
 const start=d=>{if(d&&d.a)st=d;draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-let voice=null;
-const pick=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/Google|Samantha|Natural/i.test(x.name))||v.find(x=>/^en-(US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
-if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
-const speak=(t,b,rate=.85)=>new Promise(res=>{
-try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;
-if(b)b.classList.add('on');u.onend=u.onerror=()=>{if(b)b.classList.remove('on');res()};speechSynthesis.speak(u)}catch(e){if(b)b.classList.remove('on');res()}});
-document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;try{speechSynthesis.cancel()}catch(x){}speak(b.dataset.say,b)});
-$('playAll').addEventListener('click',async()=>{try{speechSynthesis.cancel()}catch(x){}for(const b of document.querySelectorAll('#dlg .say')){await speak(b.dataset.say,b,.9)}});
+const player = $('lessonPlayer');
+const audioStatus = $('audioStatus');
+const all = $('playAll');
+let active = null, frame = 0;
+const stop = () => {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  if (active) {
+    active.button.classList.remove('on');
+    active.button.setAttribute('aria-pressed','false');
+  }
+  active = null;
+  player.pause();
+};
+const fail = token => {
+  if (active !== token) return;
+  stop();
+  audioStatus.textContent = D.audio.error;
+};
+const check = () => {
+  if (!active) return;
+  if (player.currentTime >= active.end || player.ended) stop();
+  else if (!player.paused && !frame) frame = requestAnimationFrame(() => { frame = 0; check(); });
+};
+const play = (range, button) => {
+  if (active?.button === button) { stop(); return; }
+  stop();
+  audioStatus.textContent = '';
+  if (!range) { audioStatus.textContent = D.audio.error; return; }
+  const [begin,end] = range;
+  const token = {end,button};
+  active = token;
+  button.classList.add('on');
+  button.setAttribute('aria-pressed','true');
+  try {
+    if (!player.src) player.src = D.audio.url;
+    player.currentTime = begin;
+    Promise.resolve(player.play()).catch(() => fail(token));
+  } catch { fail(token); }
+};
+player.addEventListener('playing',check);
+player.addEventListener('timeupdate',check);
+player.addEventListener('ended',stop);
+player.addEventListener('error',() => fail(active));
+document.addEventListener('click',e => {
+  const b = e.target.closest('.say');
+  if (b) play(Object.hasOwn(D.audio.clips,b.dataset.say) ? D.audio.clips[b.dataset.say] : null,b);
+});
+all.addEventListener('click',() => play(D.audio.dialog,all));
+
 }
 </script>
 </body>

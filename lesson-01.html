@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6c900">
-<meta name="claude:search" content="Урок 1 из 13 курса английского с нуля, объяснения на русском: Приветствия и знакомство. Фразы с озвучкой и транскрипцией русскими буквами, грамматика, диалог и тест. Оформлен как посадочный талон и табло аэропорта.">
+<meta name="claude:search" content="Урок 1 из 14 курса английского с нуля, объяснения на русском: Приветствия и знакомство. Фразы с озвучкой и транскрипцией русскими буквами, грамматика, диалог и тест. Оформлен как посадочный талон и табло аэропорта.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +138,7 @@ td b{color:var(--acc)}
 <ol class="route" id="route"></ol>
 </div>
 <div class="stub">
-<div><small>Урок</small><strong style="font-size:28px">1/13</strong></div>
+<div><small>Урок</small><strong style="font-size:28px">1/14</strong></div>
 <div><small>Время</small><strong>25 мин</strong></div>
 <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
@@ -153,7 +153,7 @@ td b{color:var(--acc)}
 <section class="band zone" id="sounds">
 <div class="in">
 <h2>Пять звуков, которых нет в русском</h2>
-<p>Русская подсказка в скобках приблизительная: слушай озвучку и копируй её. Если английский голос в браузере не установлен, озвучка может звучать с акцентом.</p>
+<p>Русская подсказка в скобках приблизительная: слушай озвучку и копируй её.</p>
 <div class="snd" id="snd"></div>
 </div>
 </section>
@@ -185,8 +185,10 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Диалог: заселение в отель</h2>
 <p>Прослушай целиком, потом по одной реплике. На второй раз читай вслух за себя (жёлтые реплики).</p>
-<button class="play" id="playAll" type="button">Прослушать весь диалог</button>
+<button class="play" id="playAll" type="button" aria-pressed="false">Прослушать весь диалог</button>
 <div class="dlg" id="dlg"></div>
+<audio id="lessonPlayer" preload="none" hidden></audio>
+<p id="audioStatus" class="note" role="status" style="position:fixed;bottom:1rem;left:1rem;right:1rem;margin:0;text-align:center;pointer-events:none"></p>
 </div>
 </section>
 
@@ -233,10 +235,10 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 1, "route": [[1, "Приветствия и знакомство"], [2, "Цифры, цены, время и даты"], [3, "Рассказ о себе: учёба и работа"], [4, "Аэропорт и дорога"], [5, "На занятии: вопросы преподавателю"], [6, "Жильё и отель"], [7, "Small talk с однокурсниками и коллегами"], [8, "Письма и сообщения по-деловому"], [9, "Кафе, магазин, деньги"], [10, "Помощь, здоровье, проблемы"]], "snd": [["th", "Кончик языка между зубами и выдох. Не «с» и не «ф».", "thank you", "(сэнк ю)"], ["w", "Губы трубочкой, как для «у», и быстро раскрыть. Не «в».", "welcome", "(уэлкам)"], ["h", "Лёгкий выдох, как дышишь на стекло. Не грубое «х».", "hello", "(хэлоу)"], ["r", "Язык не дрожит и не касается нёба, чуть загнут назад.", "sorry", "(сори)"], ["ee / i", "Долгий «и» и короткий «и» различают слова: sheep (овца) и ship (корабль).", "sheep, ship", "(шиип, шип)"]], "phr": [["Приветствие", [["Hello!", "хэлоу", "Здравствуйте!"], ["Hi!", "хай", "Привет!"], ["Good morning!", "гуд монинг", "Доброе утро!"], ["Good afternoon!", "гуд афтэрнун", "Добрый день!"], ["Good evening!", "гуд ивнинг", "Добрый вечер!"], ["How are you?", "хау а ю", "Как дела?"], ["I'm fine, thank you. And you?", "айм файн, сэнк ю. энд ю", "Хорошо, спасибо. А у вас?"]]], ["Знакомство", [["What's your name?", "уотс ёр нэйм", "Как вас зовут?"], ["My name is Anna.", "май нэйм из Анна", "Меня зовут Анна."], ["Nice to meet you!", "найс ту мит ю", "Приятно познакомиться!"], ["Where are you from?", "уэа а ю фром", "Откуда вы?"], ["I'm from Russia.", "айм фром раша", "Я из России. (подставь свою страну)"]]], ["В университете и на работе", [["Nice to meet you, Professor Smith.", "найс ту мит ю, профэсэр смит", "Приятно познакомиться, профессор Смит."], ["I'm a new student here.", "айм э нью стьюдэнт хиэ", "Я здесь новая студентка."], ["I work in marketing.", "ай уёрк ин маркетинг", "Я работаю в маркетинге. (подставь свою сферу)"], ["Could you repeat that, please?", "куд ю рипит зэт, плиз", "Не могли бы вы повторить?"], ["Let me introduce myself.", "лет ми интродьюс майсэлф", "Позвольте представиться."]]], ["Вежливость", [["Please.", "плиз", "Пожалуйста (когда просишь)."], ["Thank you!", "сэнк ю", "Спасибо!"], ["You're welcome.", "ёр уэлкам", "Пожалуйста (в ответ на спасибо)."], ["Excuse me.", "икскьюз ми", "Извините (чтобы обратиться или пройти)."], ["I'm sorry.", "айм сори", "Простите (если виновата)."], ["Yes. / No.", "йес / ноу", "Да. / Нет."]]], ["Спасательные фразы", [["I don't understand.", "ай доунт андэрстэнд", "Я не понимаю."], ["Can you speak slowly, please?", "кэн ю спик слоули, плиз", "Говорите медленнее, пожалуйста."], ["Do you speak Russian?", "ду ю спик рашн", "Вы говорите по-русски?"], ["Goodbye! See you!", "гудбай! си ю", "До свидания! Увидимся!"]]]], "dlg": [["a", "Администратор", "Good evening! Welcome to the hotel.", "Добрый вечер! Добро пожаловать в отель."], ["b", "Ты", "Hello! My name is Anna. I have a reservation.", "Здравствуйте! Меня зовут Анна. У меня бронь."], ["a", "Администратор", "Nice to meet you, Anna. Your passport, please.", "Приятно познакомиться, Анна. Ваш паспорт, пожалуйста."], ["b", "Ты", "Here you are.", "Вот, пожалуйста."], ["a", "Администратор", "Thank you. Your room is two-oh-five.", "Спасибо. Ваш номер 205."], ["b", "Ты", "Sorry, I don't understand. Can you speak slowly, please?", "Простите, я не понимаю. Говорите медленнее, пожалуйста."], ["a", "Администратор", "Of course. Room two... oh... five.", "Конечно. Номер два... ноль... пять."], ["b", "Ты", "Thank you very much!", "Большое спасибо!"], ["a", "Администратор", "You're welcome. Have a nice stay!", "Пожалуйста. Приятного отдыха!"]], "qz": [["Как сказать «Спасибо»?", ["Please", "Thank you", "Sorry"], 1], ["Тебе сказали «Thank you». Что ответить?", ["You're welcome", "Excuse me", "Goodbye"], 0], ["Вечер, ты пришла в отель. Как поздороваться?", ["Good morning", "Good evening", "Good night"], 1], ["Как сказать «Я не понимаю»?", ["I'm sorry", "I don't understand", "Nice to meet you"], 1], ["Выбери правильное: «Я Анна».", ["I Anna", "I is Anna", "I'm Anna"], 2], ["Как вежливо обратиться к прохожему?", ["Excuse me", "Hi you", "Sorry me"], 0], ["Преподаватель говорит быстро. Что сказать?", ["Could you repeat that, please?", "Goodbye!", "I'm fine, thank you."], 0], ["Как спросить «Откуда вы?»", ["How are you?", "Where are you from?", "What's your name?"], 1], ["«Good night» говорят…", ["при встрече вечером", "при прощании перед сном", "утром"], 1]], "t": {"listen": "Послушать", "this_lesson": "этот урок", "tr": ["[", "]"], "right": "Верно!", "correct": "Правильно: ", "answered": "Отвечено {d} из {t}.", "v_all": "Отлично, все верно! Можно идти дальше.", "v_good": "Хорошо! Повтори фразы, где ошиблась.", "v_again": "Повтори фразы урока и пройди тест ещё раз."}},T=D.t;
+const D={"n": 1, "route": [[1, "Приветствия и знакомство"], [2, "Цифры, цены, время и даты"], [3, "Рассказ о себе: учёба и работа"], [4, "Аэропорт и дорога"], [5, "На занятии: вопросы преподавателю"], [6, "Жильё и отель"], [7, "Small talk с однокурсниками и коллегами"], [8, "Письма и сообщения по-деловому"], [9, "Кафе, магазин, деньги"], [10, "Помощь, здоровье, проблемы"]], "snd": [["th", "Кончик языка между зубами и выдох. Не «с» и не «ф».", "thank you", "(сэнк ю)"], ["w", "Губы трубочкой, как для «у», и быстро раскрыть. Не «в».", "welcome", "(уэлкам)"], ["h", "Лёгкий выдох, как дышишь на стекло. Не грубое «х».", "hello", "(хэлоу)"], ["r", "Язык не дрожит и не касается нёба, чуть загнут назад.", "sorry", "(сори)"], ["ee / i", "Долгий «и» и короткий «и» различают слова: sheep (овца) и ship (корабль).", "sheep, ship", "(шиип, шип)"]], "phr": [["Приветствие", [["Hello!", "хэлоу", "Здравствуйте!"], ["Hi!", "хай", "Привет!"], ["Good morning!", "гуд монинг", "Доброе утро!"], ["Good afternoon!", "гуд афтэрнун", "Добрый день!"], ["Good evening!", "гуд ивнинг", "Добрый вечер!"], ["How are you?", "хау а ю", "Как дела?"], ["I'm fine, thank you. And you?", "айм файн, сэнк ю. энд ю", "Хорошо, спасибо. А у вас?"]]], ["Знакомство", [["What's your name?", "уотс ёр нэйм", "Как вас зовут?"], ["My name is Anna.", "май нэйм из Анна", "Меня зовут Анна."], ["Nice to meet you!", "найс ту мит ю", "Приятно познакомиться!"], ["Where are you from?", "уэа а ю фром", "Откуда вы?"], ["I'm from Russia.", "айм фром раша", "Я из России. (подставь свою страну)"]]], ["В университете и на работе", [["Nice to meet you, Professor Smith.", "найс ту мит ю, профэсэр смит", "Приятно познакомиться, профессор Смит."], ["I'm a new student here.", "айм э нью стьюдэнт хиэ", "Я здесь новая студентка."], ["I work in marketing.", "ай уёрк ин маркетинг", "Я работаю в маркетинге. (подставь свою сферу)"], ["Could you repeat that, please?", "куд ю рипит зэт, плиз", "Не могли бы вы повторить?"], ["Let me introduce myself.", "лет ми интродьюс майсэлф", "Позвольте представиться."]]], ["Вежливость", [["Please.", "плиз", "Пожалуйста (когда просишь)."], ["Thank you!", "сэнк ю", "Спасибо!"], ["You're welcome.", "ёр уэлкам", "Пожалуйста (в ответ на спасибо)."], ["Excuse me.", "икскьюз ми", "Извините (чтобы обратиться или пройти)."], ["I'm sorry.", "айм сори", "Простите (если виновата)."], ["Yes. / No.", "йес / ноу", "Да. / Нет."]]], ["Спасательные фразы", [["I don't understand.", "ай доунт андэрстэнд", "Я не понимаю."], ["Can you speak slowly, please?", "кэн ю спик слоули, плиз", "Говорите медленнее, пожалуйста."], ["Do you speak Russian?", "ду ю спик рашн", "Вы говорите по-русски?"], ["Goodbye! See you!", "гудбай! си ю", "До свидания! Увидимся!"]]]], "dlg": [["a", "Администратор", "Good evening! Welcome to the hotel.", "Добрый вечер! Добро пожаловать в отель."], ["b", "Ты", "Hello! My name is Anna. I have a reservation.", "Здравствуйте! Меня зовут Анна. У меня бронь."], ["a", "Администратор", "Nice to meet you, Anna. Your passport, please.", "Приятно познакомиться, Анна. Ваш паспорт, пожалуйста."], ["b", "Ты", "Here you are.", "Вот, пожалуйста."], ["a", "Администратор", "Thank you. Your room is two-oh-five.", "Спасибо. Ваш номер 205."], ["b", "Ты", "Sorry, I don't understand. Can you speak slowly, please?", "Простите, я не понимаю. Говорите медленнее, пожалуйста."], ["a", "Администратор", "Of course. Room two... oh... five.", "Конечно. Номер два... ноль... пять."], ["b", "Ты", "Thank you very much!", "Большое спасибо!"], ["a", "Администратор", "You're welcome. Have a nice stay!", "Пожалуйста. Приятного отдыха!"]], "qz": [["Как сказать «Спасибо»?", ["Please", "Thank you", "Sorry"], 1], ["Тебе сказали «Thank you». Что ответить?", ["You're welcome", "Excuse me", "Goodbye"], 0], ["Вечер, ты пришла в отель. Как поздороваться?", ["Good morning", "Good evening", "Good night"], 1], ["Как сказать «Я не понимаю»?", ["I'm sorry", "I don't understand", "Nice to meet you"], 1], ["Выбери правильное: «Я Анна».", ["I Anna", "I is Anna", "I'm Anna"], 2], ["Как вежливо обратиться к прохожему?", ["Excuse me", "Hi you", "Sorry me"], 0], ["Преподаватель говорит быстро. Что сказать?", ["Could you repeat that, please?", "Goodbye!", "I'm fine, thank you."], 0], ["Как спросить «Откуда вы?»", ["How are you?", "Where are you from?", "What's your name?"], 1], ["«Good night» говорят…", ["при встрече вечером", "при прощании перед сном", "утром"], 1]], "audio": {"url": "audio/lesson-01-865665a2a1aa.mp3", "clips": {"thank you": [0.0, 1.01], "welcome": [1.23, 2.147], "hello": [2.367, 3.273], "sorry": [3.493, 4.515], "sheep, ship": [4.735, 5.966], "Hello!": [6.186, 7.115], "Hi!": [7.335, 8.263], "Good morning!": [8.483, 9.598], "Good afternoon!": [9.818, 11.2], "Good evening!": [11.42, 12.697], "How are you?": [12.917, 14.101], "I'm fine, thank you. And you?": [14.321, 16.899], "What's your name?": [17.119, 18.419], "My name is Anna.": [18.639, 20.346], "Nice to meet you!": [20.566, 22.029], "Where are you from?": [22.249, 23.619], "I'm from Russia.": [23.839, 25.244], "Nice to meet you, Professor Smith.": [25.464, 28.192], "I'm a new student here.": [28.412, 30.177], "I work in marketing.": [30.397, 32.15], "Could you repeat that, please?": [32.37, 34.483], "Let me introduce myself.": [34.703, 36.816], "Please.": [37.036, 38.14], "Thank you!": [38.36, 39.474], "You're welcome.": [39.694, 40.89], "Excuse me.": [41.11, 42.457], "I'm sorry.": [42.677, 43.861], "Yes. / No.": [44.081, 45.858], "I don't understand.": [46.078, 47.819], "Can you speak slowly, please?": [48.039, 50.431], "Do you speak Russian?": [50.651, 52.3], "Goodbye! See you!": [52.52, 54.343], "Good evening! Welcome to the hotel.": [58.509, 61.121], "Hello! My name is Anna. I have a reservation.": [61.341, 64.929], "Nice to meet you, Anna. Your passport, please.": [65.149, 68.911], "Here you are.": [69.131, 70.315], "Thank you. Your room is two-oh-five.": [70.535, 73.182], "Sorry, I don't understand. Can you speak slowly, please?": [73.402, 77.733], "Of course. Room two... oh... five.": [77.953, 80.449], "Thank you very much!": [80.669, 82.422], "You're welcome. Have a nice stay!": [82.642, 85.057]}, "dialog": [58.509, 85.277], "error": "Не удалось воспроизвести запись. Проверь подключение и попробуй снова."}, "t": {"listen": "Послушать", "this_lesson": "этот урок", "tr": ["[", "]"], "right": "Верно!", "correct": "Правильно: ", "answered": "Отвечено {d} из {t}.", "v_all": "Отлично, все верно! Можно идти дальше.", "v_good": "Хорошо! Повтори фразы, где ошиблась.", "v_again": "Повтори фразы урока и пройди тест ещё раз."}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const btn=t=>`<button class="say" type="button" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
+const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
@@ -255,14 +257,56 @@ $('reset').addEventListener('click',()=>{st={a:{}};draw()});
 window.claude?.hot?.snapshot(()=>st);
 const start=d=>{if(d&&d.a)st=d;draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-let voice=null;
-const pick=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/Google|Samantha|Natural/i.test(x.name))||v.find(x=>/^en-(US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
-if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
-const speak=(t,b,rate=.85)=>new Promise(res=>{
-try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;
-if(b)b.classList.add('on');u.onend=u.onerror=()=>{if(b)b.classList.remove('on');res()};speechSynthesis.speak(u)}catch(e){if(b)b.classList.remove('on');res()}});
-document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;try{speechSynthesis.cancel()}catch(x){}speak(b.dataset.say,b)});
-$('playAll').addEventListener('click',async()=>{try{speechSynthesis.cancel()}catch(x){}for(const b of document.querySelectorAll('#dlg .say')){await speak(b.dataset.say,b,.9)}});
+const player = $('lessonPlayer');
+const audioStatus = $('audioStatus');
+const all = $('playAll');
+let active = null, frame = 0;
+const stop = () => {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  if (active) {
+    active.button.classList.remove('on');
+    active.button.setAttribute('aria-pressed','false');
+  }
+  active = null;
+  player.pause();
+};
+const fail = token => {
+  if (active !== token) return;
+  stop();
+  audioStatus.textContent = D.audio.error;
+};
+const check = () => {
+  if (!active) return;
+  if (player.currentTime >= active.end || player.ended) stop();
+  else if (!player.paused && !frame) frame = requestAnimationFrame(() => { frame = 0; check(); });
+};
+const play = (range, button) => {
+  if (active?.button === button) { stop(); return; }
+  stop();
+  audioStatus.textContent = '';
+  if (!range) { audioStatus.textContent = D.audio.error; return; }
+  const [begin,end] = range;
+  const token = {end,button};
+  active = token;
+  button.classList.add('on');
+  button.setAttribute('aria-pressed','true');
+  try {
+    if (!player.src) player.src = D.audio.url;
+    player.currentTime = begin;
+    Promise.resolve(player.play()).catch(() => fail(token));
+  } catch { fail(token); }
+};
+player.addEventListener('playing',check);
+player.addEventListener('timeupdate',check);
+player.addEventListener('ended',stop);
+player.addEventListener('error',() => fail(active));
+document.addEventListener('click',e => {
+  const b = e.target.closest('.say');
+  if (b) play(Object.hasOwn(D.audio.clips,b.dataset.say) ? D.audio.clips[b.dataset.say] : null,b);
+});
+all.addEventListener('click',() => play(D.audio.dialog,all));
+
 }
 </script>
 </body>

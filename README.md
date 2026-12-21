@@ -35,3 +35,19 @@ The same free course with explanations in simple English and IPA pronunciation, 
 ## Лицензия
 
 Материалы курса распространяются по лицензии [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE): их можно свободно использовать, копировать, переводить и адаптировать, в том числе в своих уроках, если указать источник со ссылкой на https://annsggh.github.io/english/.
+
+### Озвучка уроков / Lesson audio
+
+Готовые MP3 находятся в `audio/` и воспроизводятся без браузерного синтеза и платного API.
+Чтобы добавить урок или изменить английские реплики, обновите озвучку и страницы:
+
+```sh
+python -m pip install piper-tts
+python source/render_audio.py /path/to/en_US-ljspeech-medium.onnx
+python source/gen.py
+```
+
+Нужен FFmpeg. Модель и её одноимённый JSON-конфиг:
+[Piper en_US-ljspeech-medium](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/medium).
+Голос обучен на [общественно-доступном датасете LJ Speech](https://keithito.com/LJ-Speech-Dataset/).
+Аудиомодель не входит в сайт. Новые языковые версии используют те же английские записи.

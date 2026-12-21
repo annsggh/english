@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6c900">
-<meta name="claude:search" content="Lezione 4 di 13 di un corso gratuito di inglese da zero con spiegazioni in italiano: In aeroporto e in viaggio. Frasi con audio e pronuncia IPA, grammatica, dialogo e quiz. Grafica da carta d&#x27;imbarco e cartello d&#x27;aeroporto.">
+<meta name="claude:search" content="Lezione 4 di 14 di un corso gratuito di inglese da zero con spiegazioni in italiano: In aeroporto e in viaggio. Frasi con audio e pronuncia IPA, grammatica, dialogo e quiz. Grafica da carta d&#x27;imbarco e cartello d&#x27;aeroporto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +138,7 @@ td b{color:var(--acc)}
 <ol class="route" id="route"></ol>
 </div>
 <div class="stub">
-<div><small>Lezione</small><strong style="font-size:28px">4/13</strong></div>
+<div><small>Lezione</small><strong style="font-size:28px">4/14</strong></div>
 <div><small>Durata</small><strong>25 min</strong></div>
 <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
@@ -185,8 +185,10 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Dialogo: controllo passaporti</h2>
 <p>Ascolta tutto il dialogo, poi una battuta alla volta. La seconda volta leggi ad alta voce le battute gialle: sei tu.</p>
-<button class="play" id="playAll" type="button">Ascolta tutto il dialogo</button>
+<button class="play" id="playAll" type="button" aria-pressed="false">Ascolta tutto il dialogo</button>
 <div class="dlg" id="dlg"></div>
+<audio id="lessonPlayer" preload="none" hidden></audio>
+<p id="audioStatus" class="note" role="status" style="position:fixed;bottom:1rem;left:1rem;right:1rem;margin:0;text-align:center;pointer-events:none"></p>
 </div>
 </section>
 
@@ -233,10 +235,10 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 4, "route": [[1, "Ciao e piacere di conoscerti"], [2, "Numeri, prezzi, ore e date"], [3, "Parlare di sé: studio e lavoro"], [4, "In aeroporto e in viaggio"], [5, "A lezione: domande al professore"], [6, "Hotel e appartamenti"], [7, "Small talk con compagni di corso e colleghi"], [8, "E-mail e messaggi per studio e lavoro"], [9, "Bar, negozi e soldi"], [10, "Aiuto, salute e problemi"]], "snd": [["gate", "Il gate, l'uscita d'imbarco.", "Gate twelve", "/ɡeɪt twɛlv/"], ["boarding", "L'imbarco. \"Now boarding\" vuol dire che l'imbarco è in corso.", "Now boarding", "/naʊ ˈbɔrdɪŋ/"], ["delayed", "Il volo è in ritardo.", "Your flight is delayed.", "/jɔr flaɪt ɪz dɪˈleɪd/"], ["luggage", "Il bagaglio. Il primo suono è come una \"a\" breve, non \"lu\".", "luggage", "/ˈlʌɡɪdʒ/"], ["canceled", "Il volo è cancellato. (Grafia britannica: cancelled.)", "The flight is canceled.", "/ðə flaɪt ɪz ˈkænsəld/"]], "phr": [["Check-in", [["Where is the check-in?", "wɛr ɪz ðə ˈtʃɛkɪn", "Dov'è il check-in?"], ["Here is my passport.", "hɪr ɪz maɪ ˈpæspɔrt", "Ecco il mio passaporto."], ["I have one bag.", "aɪ hæv wʌn bæɡ", "Ho un bagaglio."], ["A window seat, please.", "ə ˈwɪndoʊ sit pliz", "Un posto vicino al finestrino, per favore."], ["An aisle seat, please.", "ən aɪl sit pliz", "Un posto lato corridoio, per favore. (la s di aisle è muta)"]]], ["Controllo passaporti", [["What is the purpose of your visit?", "wʌt ɪz ðə ˈpɜrpəs əv jɔr ˈvɪzɪt", "Qual è lo scopo della sua visita? (te lo chiedono)"], ["I'm here to study.", "aɪm hɪr tə ˈstʌdi", "Sono qui per studiare."], ["I'm here on business.", "aɪm hɪr ɑn ˈbɪznəs", "Sono qui per lavoro."], ["I'm on vacation.", "aɪm ɑn veɪˈkeɪʃən", "Sono in vacanza."], ["I'm staying for two weeks.", "aɪm ˈsteɪɪŋ fɔr tu wiks", "Resto due settimane."], ["I'm staying at a hotel.", "aɪm ˈsteɪɪŋ æt ə hoʊˈtɛl", "Alloggio in un hotel."]]], ["In aeroporto", [["Where is gate twelve?", "wɛr ɪz ɡeɪt twɛlv", "Dov'è il gate dodici?"], ["My flight is delayed.", "maɪ flaɪt ɪz dɪˈleɪd", "Il mio volo è in ritardo."], ["I missed my flight.", "aɪ mɪst maɪ flaɪt", "Ho perso il volo."], ["Where is baggage claim?", "wɛr ɪz ˈbæɡɪdʒ kleɪm", "Dov'è il ritiro bagagli?"], ["My luggage didn't arrive.", "maɪ ˈlʌɡɪdʒ ˈdɪdənt əˈraɪv", "Il mio bagaglio non è arrivato."]]], ["Arrivare in città", [["Where can I get a taxi?", "wɛr kæn aɪ ɡɛt ə ˈtæksi", "Dove posso prendere un taxi?"], ["How do I get to the city center?", "haʊ du aɪ ɡɛt tə ðə ˈsɪti ˈsɛntər", "Come arrivo in centro?"], ["A ticket to downtown, please.", "ə ˈtɪkɪt tə ˌdaʊnˈtaʊn pliz", "Un biglietto per il centro, per favore. (downtown = centro città, negli USA)"], ["Does this bus go to the airport?", "dʌz ðɪs bʌs ɡoʊ tə ði ˈɛrpɔrt", "Questo autobus va all'aeroporto?"], ["Which stop is it?", "wɪtʃ stɑp ɪz ɪt", "Che fermata è?"]]]], "dlg": [["a", "Agente", "Good morning. Passport, please.", "Buongiorno. Passaporto, per favore."], ["b", "Tu", "Good morning. Here you are.", "Buongiorno. Ecco a Lei."], ["a", "Agente", "What is the purpose of your visit?", "Qual è lo scopo della sua visita?"], ["b", "Tu", "I'm here to study. I'm a student at Harvard.", "Sono qui per studiare. Sono una studentessa di Harvard."], ["a", "Agente", "How long are you staying?", "Quanto tempo resta?"], ["b", "Tu", "For one semester.", "Un semestre."], ["a", "Agente", "Where are you staying?", "Dove alloggia?"], ["b", "Tu", "In a student apartment in Cambridge.", "In un appartamento per studenti a Cambridge."], ["a", "Agente", "OK. Welcome to the United States.", "Va bene. Benvenuta negli Stati Uniti."], ["b", "Tu", "Thank you!", "Grazie!"]], "qz": [["\"Gate\" è…", ["il bagaglio", "l'uscita d'imbarco", "il biglietto"], 1], ["\"Your flight is delayed\" vuol dire…", ["il volo è in ritardo", "il volo è cancellato", "l'imbarco è in corso"], 0], ["Rispondi a \"What is the purpose of your visit?\"", ["I'm here to study.", "Yes, please.", "At nine."], 0], ["Come chiedi un posto vicino al finestrino?", ["A window seat, please.", "A door seat, please.", "Window me."], 0], ["Scegli: ___ a taxi near the exit.", ["There are", "There is", "It is"], 1], ["Scegli: ___ any buses to the city?", ["Is there", "Are there", "There are"], 1], ["Il tuo bagaglio non è arrivato:", ["My luggage didn't arrive.", "My luggage is delayed flight.", "I have no bag please."], 0], ["Come chiedi la strada per il centro?", ["How do I get to the city center?", "Where center?", "How much center?"], 0]], "t": {"listen": "Ascolta", "this_lesson": "questa lezione", "tr": ["/", "/"], "right": "Giusto!", "correct": "Risposta giusta: ", "answered": "{d} di {t} risposte.", "v_all": "Ottimo, tutto giusto! Puoi passare alla prossima lezione.", "v_good": "Brava/o! Ripassa le frasi in cui hai sbagliato.", "v_again": "Ripassa le frasi della lezione e rifai il quiz."}},T=D.t;
+const D={"n": 4, "route": [[1, "Ciao e piacere di conoscerti"], [2, "Numeri, prezzi, ore e date"], [3, "Parlare di sé: studio e lavoro"], [4, "In aeroporto e in viaggio"], [5, "A lezione: domande al professore"], [6, "Hotel e appartamenti"], [7, "Small talk con compagni di corso e colleghi"], [8, "E-mail e messaggi per studio e lavoro"], [9, "Bar, negozi e soldi"], [10, "Aiuto, salute e problemi"]], "snd": [["gate", "Il gate, l'uscita d'imbarco.", "Gate twelve", "/ɡeɪt twɛlv/"], ["boarding", "L'imbarco. \"Now boarding\" vuol dire che l'imbarco è in corso.", "Now boarding", "/naʊ ˈbɔrdɪŋ/"], ["delayed", "Il volo è in ritardo.", "Your flight is delayed.", "/jɔr flaɪt ɪz dɪˈleɪd/"], ["luggage", "Il bagaglio. Il primo suono è come una \"a\" breve, non \"lu\".", "luggage", "/ˈlʌɡɪdʒ/"], ["canceled", "Il volo è cancellato. (Grafia britannica: cancelled.)", "The flight is canceled.", "/ðə flaɪt ɪz ˈkænsəld/"]], "phr": [["Check-in", [["Where is the check-in?", "wɛr ɪz ðə ˈtʃɛkɪn", "Dov'è il check-in?"], ["Here is my passport.", "hɪr ɪz maɪ ˈpæspɔrt", "Ecco il mio passaporto."], ["I have one bag.", "aɪ hæv wʌn bæɡ", "Ho un bagaglio."], ["A window seat, please.", "ə ˈwɪndoʊ sit pliz", "Un posto vicino al finestrino, per favore."], ["An aisle seat, please.", "ən aɪl sit pliz", "Un posto lato corridoio, per favore. (la s di aisle è muta)"]]], ["Controllo passaporti", [["What is the purpose of your visit?", "wʌt ɪz ðə ˈpɜrpəs əv jɔr ˈvɪzɪt", "Qual è lo scopo della sua visita? (te lo chiedono)"], ["I'm here to study.", "aɪm hɪr tə ˈstʌdi", "Sono qui per studiare."], ["I'm here on business.", "aɪm hɪr ɑn ˈbɪznəs", "Sono qui per lavoro."], ["I'm on vacation.", "aɪm ɑn veɪˈkeɪʃən", "Sono in vacanza."], ["I'm staying for two weeks.", "aɪm ˈsteɪɪŋ fɔr tu wiks", "Resto due settimane."], ["I'm staying at a hotel.", "aɪm ˈsteɪɪŋ æt ə hoʊˈtɛl", "Alloggio in un hotel."]]], ["In aeroporto", [["Where is gate twelve?", "wɛr ɪz ɡeɪt twɛlv", "Dov'è il gate dodici?"], ["My flight is delayed.", "maɪ flaɪt ɪz dɪˈleɪd", "Il mio volo è in ritardo."], ["I missed my flight.", "aɪ mɪst maɪ flaɪt", "Ho perso il volo."], ["Where is baggage claim?", "wɛr ɪz ˈbæɡɪdʒ kleɪm", "Dov'è il ritiro bagagli?"], ["My luggage didn't arrive.", "maɪ ˈlʌɡɪdʒ ˈdɪdənt əˈraɪv", "Il mio bagaglio non è arrivato."]]], ["Arrivare in città", [["Where can I get a taxi?", "wɛr kæn aɪ ɡɛt ə ˈtæksi", "Dove posso prendere un taxi?"], ["How do I get to the city center?", "haʊ du aɪ ɡɛt tə ðə ˈsɪti ˈsɛntər", "Come arrivo in centro?"], ["A ticket to downtown, please.", "ə ˈtɪkɪt tə ˌdaʊnˈtaʊn pliz", "Un biglietto per il centro, per favore. (downtown = centro città, negli USA)"], ["Does this bus go to the airport?", "dʌz ðɪs bʌs ɡoʊ tə ði ˈɛrpɔrt", "Questo autobus va all'aeroporto?"], ["Which stop is it?", "wɪtʃ stɑp ɪz ɪt", "Che fermata è?"]]]], "dlg": [["a", "Agente", "Good morning. Passport, please.", "Buongiorno. Passaporto, per favore."], ["b", "Tu", "Good morning. Here you are.", "Buongiorno. Ecco a Lei."], ["a", "Agente", "What is the purpose of your visit?", "Qual è lo scopo della sua visita?"], ["b", "Tu", "I'm here to study. I'm a student at Harvard.", "Sono qui per studiare. Sono una studentessa di Harvard."], ["a", "Agente", "How long are you staying?", "Quanto tempo resta?"], ["b", "Tu", "For one semester.", "Un semestre."], ["a", "Agente", "Where are you staying?", "Dove alloggia?"], ["b", "Tu", "In a student apartment in Cambridge.", "In un appartamento per studenti a Cambridge."], ["a", "Agente", "OK. Welcome to the United States.", "Va bene. Benvenuta negli Stati Uniti."], ["b", "Tu", "Thank you!", "Grazie!"]], "qz": [["\"Gate\" è…", ["il bagaglio", "l'uscita d'imbarco", "il biglietto"], 1], ["\"Your flight is delayed\" vuol dire…", ["il volo è in ritardo", "il volo è cancellato", "l'imbarco è in corso"], 0], ["Rispondi a \"What is the purpose of your visit?\"", ["I'm here to study.", "Yes, please.", "At nine."], 0], ["Come chiedi un posto vicino al finestrino?", ["A window seat, please.", "A door seat, please.", "Window me."], 0], ["Scegli: ___ a taxi near the exit.", ["There are", "There is", "It is"], 1], ["Scegli: ___ any buses to the city?", ["Is there", "Are there", "There are"], 1], ["Il tuo bagaglio non è arrivato:", ["My luggage didn't arrive.", "My luggage is delayed flight.", "I have no bag please."], 0], ["Come chiedi la strada per il centro?", ["How do I get to the city center?", "Where center?", "How much center?"], 0]], "audio": {"url": "../audio/lesson-04-6b1def0f3c99.mp3", "clips": {"Gate twelve": [0.0, 1.266], "Now boarding": [1.486, 2.774], "Your flight is delayed.": [2.994, 4.875], "luggage": [5.095, 6.163], "The flight is canceled.": [53.822, 55.471], "Where is the check-in?": [8.299, 9.947], "Here is my passport.": [10.167, 12.176], "I have one bag.": [12.396, 13.859], "A window seat, please.": [14.079, 16.262], "An aisle seat, please.": [16.482, 18.641], "What is the purpose of your visit?": [18.861, 21.137], "I'm here to study.": [21.357, 22.924], "I'm here on business.": [23.144, 25.106], "I'm on vacation.": [25.326, 26.789], "I'm staying for two weeks.": [27.009, 29.064], "I'm staying at a hotel.": [29.284, 31.119], "Where is gate twelve?": [31.339, 33.197], "My flight is delayed.": [33.417, 35.251], "I missed my flight.": [35.471, 37.189], "Where is baggage claim?": [37.409, 39.151], "My luggage didn't arrive.": [39.371, 41.217], "Where can I get a taxi?": [41.437, 43.457], "How do I get to the city center?": [43.677, 45.918], "A ticket to downtown, please.": [46.138, 48.855], "Does this bus go to the airport?": [49.075, 51.838], "Which stop is it?": [52.058, 53.602], "Good morning. Passport, please.": [55.691, 58.373], "Good morning. Here you are.": [58.593, 60.497], "I'm here to study. I'm a student at Harvard.": [63.213, 66.429], "How long are you staying?": [66.649, 68.367], "For one semester.": [68.587, 70.085], "Where are you staying?": [70.305, 71.698], "In a student apartment in Cambridge.": [71.918, 74.554], "OK. Welcome to the United States.": [74.774, 77.723], "Thank you!": [77.943, 79.046]}, "dialog": [55.691, 79.266], "error": "Impossibile riprodurre l’audio. Controlla la connessione e riprova."}, "t": {"listen": "Ascolta", "this_lesson": "questa lezione", "tr": ["/", "/"], "right": "Giusto!", "correct": "Risposta giusta: ", "answered": "{d} di {t} risposte.", "v_all": "Ottimo, tutto giusto! Puoi passare alla prossima lezione.", "v_good": "Brava/o! Ripassa le frasi in cui hai sbagliato.", "v_again": "Ripassa le frasi della lezione e rifai il quiz."}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const btn=t=>`<button class="say" type="button" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
+const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
@@ -255,14 +257,56 @@ $('reset').addEventListener('click',()=>{st={a:{}};draw()});
 window.claude?.hot?.snapshot(()=>st);
 const start=d=>{if(d&&d.a)st=d;draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-let voice=null;
-const pick=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/Google|Samantha|Natural/i.test(x.name))||v.find(x=>/^en-(US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
-if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
-const speak=(t,b,rate=.85)=>new Promise(res=>{
-try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;
-if(b)b.classList.add('on');u.onend=u.onerror=()=>{if(b)b.classList.remove('on');res()};speechSynthesis.speak(u)}catch(e){if(b)b.classList.remove('on');res()}});
-document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;try{speechSynthesis.cancel()}catch(x){}speak(b.dataset.say,b)});
-$('playAll').addEventListener('click',async()=>{try{speechSynthesis.cancel()}catch(x){}for(const b of document.querySelectorAll('#dlg .say')){await speak(b.dataset.say,b,.9)}});
+const player = $('lessonPlayer');
+const audioStatus = $('audioStatus');
+const all = $('playAll');
+let active = null, frame = 0;
+const stop = () => {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  if (active) {
+    active.button.classList.remove('on');
+    active.button.setAttribute('aria-pressed','false');
+  }
+  active = null;
+  player.pause();
+};
+const fail = token => {
+  if (active !== token) return;
+  stop();
+  audioStatus.textContent = D.audio.error;
+};
+const check = () => {
+  if (!active) return;
+  if (player.currentTime >= active.end || player.ended) stop();
+  else if (!player.paused && !frame) frame = requestAnimationFrame(() => { frame = 0; check(); });
+};
+const play = (range, button) => {
+  if (active?.button === button) { stop(); return; }
+  stop();
+  audioStatus.textContent = '';
+  if (!range) { audioStatus.textContent = D.audio.error; return; }
+  const [begin,end] = range;
+  const token = {end,button};
+  active = token;
+  button.classList.add('on');
+  button.setAttribute('aria-pressed','true');
+  try {
+    if (!player.src) player.src = D.audio.url;
+    player.currentTime = begin;
+    Promise.resolve(player.play()).catch(() => fail(token));
+  } catch { fail(token); }
+};
+player.addEventListener('playing',check);
+player.addEventListener('timeupdate',check);
+player.addEventListener('ended',stop);
+player.addEventListener('error',() => fail(active));
+document.addEventListener('click',e => {
+  const b = e.target.closest('.say');
+  if (b) play(Object.hasOwn(D.audio.clips,b.dataset.say) ? D.audio.clips[b.dataset.say] : null,b);
+});
+all.addEventListener('click',() => play(D.audio.dialog,all));
+
 }
 </script>
 </body>

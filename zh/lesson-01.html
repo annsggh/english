@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6c900">
-<meta name="claude:search" content="零基础免费英语课（中文讲解）共13课中的第1课：你好，很高兴认识你。带音频和国际音标的句子、语法、对话和测验。页面设计成登机牌和机场指示牌的样子。">
+<meta name="claude:search" content="零基础免费英语课（中文讲解）共14课中的第1课：你好，很高兴认识你。带音频和国际音标的句子、语法、对话和测验。页面设计成登机牌和机场指示牌的样子。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +138,7 @@ td b{color:var(--acc)}
 <ol class="route" id="route"></ol>
 </div>
 <div class="stub">
-<div><small>课</small><strong style="font-size:28px">1/13</strong></div>
+<div><small>课</small><strong style="font-size:28px">1/14</strong></div>
 <div><small>时长</small><strong>25 分钟</strong></div>
 <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
@@ -185,8 +185,10 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>对话：在酒店办理入住</h2>
 <p>先完整听一遍，再一句一句听。第二遍时，大声读出黄色的句子：那是你说的话。</p>
-<button class="play" id="playAll" type="button">播放整段对话</button>
+<button class="play" id="playAll" type="button" aria-pressed="false">播放整段对话</button>
 <div class="dlg" id="dlg"></div>
+<audio id="lessonPlayer" preload="none" hidden></audio>
+<p id="audioStatus" class="note" role="status" style="position:fixed;bottom:1rem;left:1rem;right:1rem;margin:0;text-align:center;pointer-events:none"></p>
 </div>
 </section>
 
@@ -233,10 +235,10 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 1, "route": [[1, "你好，很高兴认识你"], [2, "数字、价格、时间和日期"], [3, "介绍自己：学习和工作"], [4, "在机场和路上"], [5, "课堂上：向老师提问"], [6, "酒店和公寓"], [7, "和同学、同事闲聊（small talk）"], [8, "学习和工作中的邮件与消息"], [9, "咖啡馆、商店和钱"], [10, "求助、健康和遇到问题"]], "snd": [["th", "舌尖放在上下牙齿之间，轻轻送气。不是\"s\"，也不是\"f\"或\"t\"。", "thank you", "/ˈθæŋk ju/"], ["w", "嘴唇先像发\"乌\"一样收圆，然后快速张开。牙齿不碰嘴唇，不是\"v\"。", "welcome", "/ˈwɛlkəm/"], ["h", "轻轻呼气，像对着玻璃哈气。不要像汉语\"h\"那样用喉咙摩擦。", "hello", "/həˈloʊ/"], ["r", "舌头不碰上颚，也不颤动，稍微向后卷。", "sorry", "/ˈsɑri/"], ["ee / i", "长音\"i\"和短音\"i\"会区分单词：sheep（绵羊）和 ship（船）。", "sheep, ship", "/ʃip, ʃɪp/"]], "phr": [["打招呼", [["Hello!", "həˈloʊ", "你好！（对谁都可以）"], ["Hi!", "haɪ", "嗨！（比较随意）"], ["Good morning!", "ɡʊd ˈmɔrnɪŋ", "早上好！"], ["Good afternoon!", "ɡʊd ˌæftərˈnun", "下午好！"], ["Good evening!", "ɡʊd ˈivnɪŋ", "晚上好！（见面时）"], ["How are you?", "haʊ ɑr ju", "你好吗？"], ["I'm fine, thank you. And you?", "aɪm faɪn ˈθæŋk ju ænd ju", "我很好，谢谢。你呢？"]]], ["认识新朋友", [["What's your name?", "wʌts jɔr neɪm", "你叫什么名字？"], ["My name is Anna.", "maɪ neɪm ɪz ˈænə", "我叫 Anna。（换成你的名字）"], ["Nice to meet you!", "naɪs tə mit ju", "很高兴认识你！"], ["Where are you from?", "wɛr ɑr ju frʌm", "你是哪里人？"], ["I'm from Brazil.", "aɪm frʌm brəˈzɪl", "我来自巴西。（换成你的国家）"]]], ["在大学和工作中", [["Nice to meet you, Professor Smith.", "naɪs tə mit ju prəˈfɛsər smɪθ", "很高兴认识您，Smith 教授。"], ["I'm a new student here.", "aɪm ə nu ˈstudənt hɪr", "我是这里的新生。"], ["I work in marketing.", "aɪ wɜrk ɪn ˈmɑrkətɪŋ", "我在市场营销部门工作。（换成你的领域）"], ["Could you repeat that, please?", "kʊd ju rɪˈpit ðæt pliz", "请您再说一遍好吗？"], ["Let me introduce myself.", "lɛt mi ˌɪntrəˈdus maɪˈsɛlf", "请允许我自我介绍。"]]], ["礼貌用语", [["Please.", "pliz", "请。（请求别人时）"], ["Thank you!", "ˈθæŋk ju", "谢谢！"], ["You're welcome.", "jʊr ˈwɛlkəm", "不客气。（回答\"谢谢\"）"], ["Excuse me.", "ɪkˈskjuz mi", "打扰一下。（引起注意或借过）"], ["I'm sorry.", "aɪm ˈsɑri", "对不起。（自己做错时）"], ["Yes. / No.", "jɛs / noʊ", "是。/ 不是。"]]], ["救命句", [["I don't understand.", "aɪ doʊnt ˌʌndərˈstænd", "我听不懂。"], ["Can you speak slowly, please?", "kæn ju spik ˈsloʊli pliz", "请说慢一点好吗？"], ["Do you speak Spanish?", "du ju spik ˈspænɪʃ", "你会说中文吗？"], ["Goodbye! See you!", "ɡʊdˈbaɪ si ju", "再见！回头见！"]]]], "dlg": [["a", "前台", "Good evening! Welcome to the hotel.", "晚上好！欢迎光临。"], ["b", "你", "Hello! My name is Anna. I have a reservation.", "你好！我叫 Anna，我有预订。"], ["a", "前台", "Nice to meet you, Anna. Your passport, please.", "很高兴见到您，Anna。请出示护照。"], ["b", "你", "Here you are.", "给您。"], ["a", "前台", "Thank you. Your room is two-oh-five.", "谢谢。您的房间是 205。"], ["b", "你", "Sorry, I don't understand. Can you speak slowly, please?", "对不起，我没听懂。请说慢一点好吗？"], ["a", "前台", "Of course. Room two... oh... five.", "当然。房间 二……零……五。"], ["b", "你", "Thank you very much!", "非常感谢！"], ["a", "前台", "You're welcome. Have a nice stay!", "不客气。祝您入住愉快！"]], "qz": [["\"谢谢\"怎么说？", ["Please", "Thank you", "Sorry"], 1], ["别人对你说 \"Thank you\"，你怎么回答？", ["You're welcome", "Excuse me", "Goodbye"], 0], ["晚上 8 点你到了酒店，怎么打招呼？", ["Good morning", "Good evening", "Good night"], 1], ["\"我听不懂\"怎么说？", ["I'm sorry", "I don't understand", "Nice to meet you"], 1], ["选出正确的句子：\"我是 Anna\"。", ["I Anna.", "I is Anna.", "I'm Anna."], 2], ["在街上想叫住路人，怎么说？", ["Excuse me", "Hi you", "Sorry me"], 0], ["老师说得太快，你说：", ["Could you repeat that, please?", "Goodbye!", "I'm fine, thank you."], 0], ["怎么问\"你是哪里人？\"", ["How are you?", "Where are you from?", "What's your name?"], 1], ["\"Good night\" 用在……", ["晚上见面时", "晚上道别或睡觉前", "早上"], 1]], "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。"}},T=D.t;
+const D={"n": 1, "route": [[1, "你好，很高兴认识你"], [2, "数字、价格、时间和日期"], [3, "介绍自己：学习和工作"], [4, "在机场和路上"], [5, "课堂上：向老师提问"], [6, "酒店和公寓"], [7, "和同学、同事闲聊（small talk）"], [8, "学习和工作中的邮件与消息"], [9, "咖啡馆、商店和钱"], [10, "求助、健康和遇到问题"]], "snd": [["th", "舌尖放在上下牙齿之间，轻轻送气。不是\"s\"，也不是\"f\"或\"t\"。", "thank you", "/ˈθæŋk ju/"], ["w", "嘴唇先像发\"乌\"一样收圆，然后快速张开。牙齿不碰嘴唇，不是\"v\"。", "welcome", "/ˈwɛlkəm/"], ["h", "轻轻呼气，像对着玻璃哈气。不要像汉语\"h\"那样用喉咙摩擦。", "hello", "/həˈloʊ/"], ["r", "舌头不碰上颚，也不颤动，稍微向后卷。", "sorry", "/ˈsɑri/"], ["ee / i", "长音\"i\"和短音\"i\"会区分单词：sheep（绵羊）和 ship（船）。", "sheep, ship", "/ʃip, ʃɪp/"]], "phr": [["打招呼", [["Hello!", "həˈloʊ", "你好！（对谁都可以）"], ["Hi!", "haɪ", "嗨！（比较随意）"], ["Good morning!", "ɡʊd ˈmɔrnɪŋ", "早上好！"], ["Good afternoon!", "ɡʊd ˌæftərˈnun", "下午好！"], ["Good evening!", "ɡʊd ˈivnɪŋ", "晚上好！（见面时）"], ["How are you?", "haʊ ɑr ju", "你好吗？"], ["I'm fine, thank you. And you?", "aɪm faɪn ˈθæŋk ju ænd ju", "我很好，谢谢。你呢？"]]], ["认识新朋友", [["What's your name?", "wʌts jɔr neɪm", "你叫什么名字？"], ["My name is Anna.", "maɪ neɪm ɪz ˈænə", "我叫 Anna。（换成你的名字）"], ["Nice to meet you!", "naɪs tə mit ju", "很高兴认识你！"], ["Where are you from?", "wɛr ɑr ju frʌm", "你是哪里人？"], ["I'm from Brazil.", "aɪm frʌm brəˈzɪl", "我来自巴西。（换成你的国家）"]]], ["在大学和工作中", [["Nice to meet you, Professor Smith.", "naɪs tə mit ju prəˈfɛsər smɪθ", "很高兴认识您，Smith 教授。"], ["I'm a new student here.", "aɪm ə nu ˈstudənt hɪr", "我是这里的新生。"], ["I work in marketing.", "aɪ wɜrk ɪn ˈmɑrkətɪŋ", "我在市场营销部门工作。（换成你的领域）"], ["Could you repeat that, please?", "kʊd ju rɪˈpit ðæt pliz", "请您再说一遍好吗？"], ["Let me introduce myself.", "lɛt mi ˌɪntrəˈdus maɪˈsɛlf", "请允许我自我介绍。"]]], ["礼貌用语", [["Please.", "pliz", "请。（请求别人时）"], ["Thank you!", "ˈθæŋk ju", "谢谢！"], ["You're welcome.", "jʊr ˈwɛlkəm", "不客气。（回答\"谢谢\"）"], ["Excuse me.", "ɪkˈskjuz mi", "打扰一下。（引起注意或借过）"], ["I'm sorry.", "aɪm ˈsɑri", "对不起。（自己做错时）"], ["Yes. / No.", "jɛs / noʊ", "是。/ 不是。"]]], ["救命句", [["I don't understand.", "aɪ doʊnt ˌʌndərˈstænd", "我听不懂。"], ["Can you speak slowly, please?", "kæn ju spik ˈsloʊli pliz", "请说慢一点好吗？"], ["Do you speak Spanish?", "du ju spik ˈspænɪʃ", "你会说中文吗？"], ["Goodbye! See you!", "ɡʊdˈbaɪ si ju", "再见！回头见！"]]]], "dlg": [["a", "前台", "Good evening! Welcome to the hotel.", "晚上好！欢迎光临。"], ["b", "你", "Hello! My name is Anna. I have a reservation.", "你好！我叫 Anna，我有预订。"], ["a", "前台", "Nice to meet you, Anna. Your passport, please.", "很高兴见到您，Anna。请出示护照。"], ["b", "你", "Here you are.", "给您。"], ["a", "前台", "Thank you. Your room is two-oh-five.", "谢谢。您的房间是 205。"], ["b", "你", "Sorry, I don't understand. Can you speak slowly, please?", "对不起，我没听懂。请说慢一点好吗？"], ["a", "前台", "Of course. Room two... oh... five.", "当然。房间 二……零……五。"], ["b", "你", "Thank you very much!", "非常感谢！"], ["a", "前台", "You're welcome. Have a nice stay!", "不客气。祝您入住愉快！"]], "qz": [["\"谢谢\"怎么说？", ["Please", "Thank you", "Sorry"], 1], ["别人对你说 \"Thank you\"，你怎么回答？", ["You're welcome", "Excuse me", "Goodbye"], 0], ["晚上 8 点你到了酒店，怎么打招呼？", ["Good morning", "Good evening", "Good night"], 1], ["\"我听不懂\"怎么说？", ["I'm sorry", "I don't understand", "Nice to meet you"], 1], ["选出正确的句子：\"我是 Anna\"。", ["I Anna.", "I is Anna.", "I'm Anna."], 2], ["在街上想叫住路人，怎么说？", ["Excuse me", "Hi you", "Sorry me"], 0], ["老师说得太快，你说：", ["Could you repeat that, please?", "Goodbye!", "I'm fine, thank you."], 0], ["怎么问\"你是哪里人？\"", ["How are you?", "Where are you from?", "What's your name?"], 1], ["\"Good night\" 用在……", ["晚上见面时", "晚上道别或睡觉前", "早上"], 1]], "audio": {"url": "../audio/lesson-01-865665a2a1aa.mp3", "clips": {"thank you": [0.0, 1.01], "welcome": [1.23, 2.147], "hello": [2.367, 3.273], "sorry": [3.493, 4.515], "sheep, ship": [4.735, 5.966], "Hello!": [6.186, 7.115], "Hi!": [7.335, 8.263], "Good morning!": [8.483, 9.598], "Good afternoon!": [9.818, 11.2], "Good evening!": [11.42, 12.697], "How are you?": [12.917, 14.101], "I'm fine, thank you. And you?": [14.321, 16.899], "What's your name?": [17.119, 18.419], "My name is Anna.": [18.639, 20.346], "Nice to meet you!": [20.566, 22.029], "Where are you from?": [22.249, 23.619], "I'm from Brazil.": [54.563, 56.025], "Nice to meet you, Professor Smith.": [25.464, 28.192], "I'm a new student here.": [28.412, 30.177], "I work in marketing.": [30.397, 32.15], "Could you repeat that, please?": [32.37, 34.483], "Let me introduce myself.": [34.703, 36.816], "Please.": [37.036, 38.14], "Thank you!": [38.36, 39.474], "You're welcome.": [39.694, 40.89], "Excuse me.": [41.11, 42.457], "I'm sorry.": [42.677, 43.861], "Yes. / No.": [44.081, 45.858], "I don't understand.": [46.078, 47.819], "Can you speak slowly, please?": [48.039, 50.431], "Do you speak Spanish?": [56.245, 58.289], "Goodbye! See you!": [52.52, 54.343], "Good evening! Welcome to the hotel.": [58.509, 61.121], "Hello! My name is Anna. I have a reservation.": [61.341, 64.929], "Nice to meet you, Anna. Your passport, please.": [65.149, 68.911], "Here you are.": [69.131, 70.315], "Thank you. Your room is two-oh-five.": [70.535, 73.182], "Sorry, I don't understand. Can you speak slowly, please?": [73.402, 77.733], "Of course. Room two... oh... five.": [77.953, 80.449], "Thank you very much!": [80.669, 82.422], "You're welcome. Have a nice stay!": [82.642, 85.057]}, "dialog": [58.509, 85.277], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。"}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const btn=t=>`<button class="say" type="button" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
+const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
@@ -255,14 +257,56 @@ $('reset').addEventListener('click',()=>{st={a:{}};draw()});
 window.claude?.hot?.snapshot(()=>st);
 const start=d=>{if(d&&d.a)st=d;draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-let voice=null;
-const pick=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/Google|Samantha|Natural/i.test(x.name))||v.find(x=>/^en-(US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
-if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
-const speak=(t,b,rate=.85)=>new Promise(res=>{
-try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;
-if(b)b.classList.add('on');u.onend=u.onerror=()=>{if(b)b.classList.remove('on');res()};speechSynthesis.speak(u)}catch(e){if(b)b.classList.remove('on');res()}});
-document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;try{speechSynthesis.cancel()}catch(x){}speak(b.dataset.say,b)});
-$('playAll').addEventListener('click',async()=>{try{speechSynthesis.cancel()}catch(x){}for(const b of document.querySelectorAll('#dlg .say')){await speak(b.dataset.say,b,.9)}});
+const player = $('lessonPlayer');
+const audioStatus = $('audioStatus');
+const all = $('playAll');
+let active = null, frame = 0;
+const stop = () => {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  if (active) {
+    active.button.classList.remove('on');
+    active.button.setAttribute('aria-pressed','false');
+  }
+  active = null;
+  player.pause();
+};
+const fail = token => {
+  if (active !== token) return;
+  stop();
+  audioStatus.textContent = D.audio.error;
+};
+const check = () => {
+  if (!active) return;
+  if (player.currentTime >= active.end || player.ended) stop();
+  else if (!player.paused && !frame) frame = requestAnimationFrame(() => { frame = 0; check(); });
+};
+const play = (range, button) => {
+  if (active?.button === button) { stop(); return; }
+  stop();
+  audioStatus.textContent = '';
+  if (!range) { audioStatus.textContent = D.audio.error; return; }
+  const [begin,end] = range;
+  const token = {end,button};
+  active = token;
+  button.classList.add('on');
+  button.setAttribute('aria-pressed','true');
+  try {
+    if (!player.src) player.src = D.audio.url;
+    player.currentTime = begin;
+    Promise.resolve(player.play()).catch(() => fail(token));
+  } catch { fail(token); }
+};
+player.addEventListener('playing',check);
+player.addEventListener('timeupdate',check);
+player.addEventListener('ended',stop);
+player.addEventListener('error',() => fail(active));
+document.addEventListener('click',e => {
+  const b = e.target.closest('.say');
+  if (b) play(Object.hasOwn(D.audio.clips,b.dataset.say) ? D.audio.clips[b.dataset.say] : null,b);
+});
+all.addEventListener('click',() => play(D.audio.dialog,all));
+
 }
 </script>
 </body>

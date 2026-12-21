@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6c900">
-<meta name="claude:search" content="Lección 5 de 13 de un curso gratis de inglés desde cero, con explicaciones en español: En clase: preguntas al profesor. Frases con audio y pronunciación en AFI, gramática, diálogo y test. Diseño de tarjeta de embarque y cartel de aeropuerto.">
+<meta name="claude:search" content="Lección 5 de 14 de un curso gratis de inglés desde cero, con explicaciones en español: En clase: preguntas al profesor. Frases con audio y pronunciación en AFI, gramática, diálogo y test. Diseño de tarjeta de embarque y cartel de aeropuerto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +138,7 @@ td b{color:var(--acc)}
 <ol class="route" id="route"></ol>
 </div>
 <div class="stub">
-<div><small>Lección</small><strong style="font-size:28px">5/13</strong></div>
+<div><small>Lección</small><strong style="font-size:28px">5/14</strong></div>
 <div><small>Tiempo</small><strong>25 min</strong></div>
 <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
@@ -185,8 +185,10 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Diálogo: hablar con el profesor después de clase</h2>
 <p>Escucha el diálogo completo y luego frase por frase. La segunda vez, lee en voz alta las frases amarillas: son las tuyas.</p>
-<button class="play" id="playAll" type="button">Escuchar todo el diálogo</button>
+<button class="play" id="playAll" type="button" aria-pressed="false">Escuchar todo el diálogo</button>
 <div class="dlg" id="dlg"></div>
+<audio id="lessonPlayer" preload="none" hidden></audio>
+<p id="audioStatus" class="note" role="status" style="position:fixed;bottom:1rem;left:1rem;right:1rem;margin:0;text-align:center;pointer-events:none"></p>
 </div>
 </section>
 
@@ -224,10 +226,10 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 5, "route": [[1, "Saludos y presentaciones"], [2, "Números, precios, hora y fechas"], [3, "Sobre mí: estudios y trabajo"], [4, "En el aeropuerto y de camino"], [5, "En clase: preguntas al profesor"], [6, "Hoteles y pisos"], [7, "Small talk con compañeros de clase y de trabajo"], [8, "Correos y mensajes para estudiar y trabajar"], [9, "Cafeterías, tiendas y dinero"], [10, "Ayuda, salud y problemas"]], "snd": [["could, would", "La l no se pronuncia.", "Could you help me?", "/kʊd ju hɛlp mi/"], ["assignment", "La g no se pronuncia. Significa tarea o trabajo del profesor.", "assignment", "/əˈsaɪnmənt/"], ["schedule", "En EE. UU. \"SKÉ-yul\", en Reino Unido \"SHÉ-diul\". Significa horario.", "schedule", "/ˈskɛdʒul/"], ["lecture", "Clase magistral, conferencia. La t suena como \"ch\". ¡No significa \"lectura\"!", "lecture", "/ˈlɛktʃər/"], ["question", "La parte del medio suena como \"ch\".", "I have a question.", "/aɪ hæv ə ˈkwɛstʃən/"]], "phr": [["Pedir que repitan", [["Could you repeat that, please?", "kʊd ju rɪˈpit ðæt pliz", "¿Podría repetirlo, por favor?"], ["Could you speak more slowly?", "kʊd ju spik mɔr ˈsloʊli", "¿Podría hablar más despacio?"], ["Could you spell that?", "kʊd ju spɛl ðæt", "¿Podría deletrearlo?"], ["Could you give an example?", "kʊd ju ɡɪv ən ɪɡˈzæmpəl", "¿Podría poner un ejemplo?"]]], ["Hacer una pregunta", [["I have a question.", "aɪ hæv ə ˈkwɛstʃən", "Tengo una pregunta."], ["What does this word mean?", "wʌt dʌz ðɪs wɜrd min", "¿Qué significa esta palabra?"], ["How do you say this in English?", "haʊ də ju seɪ ðɪs ɪn ˈɪŋɡlɪʃ", "¿Cómo se dice esto en inglés?"], ["When is the deadline?", "wɛn ɪz ðə ˈdɛdlaɪn", "¿Cuándo es la fecha de entrega?"], ["Will this be on the exam?", "wɪl ðɪs bi ɑn ði ɪɡˈzæm", "¿Esto entrará en el examen?"]]], ["Participar en una discusión", [["I agree.", "aɪ əˈɡri", "Estoy de acuerdo."], ["I disagree, because…", "aɪ ˌdɪsəˈɡri bɪˈkɔz", "No estoy de acuerdo, porque…"], ["In my opinion…", "ɪn maɪ əˈpɪnjən", "En mi opinión…"], ["Can I add something?", "kæn aɪ æd ˈsʌmθɪŋ", "¿Puedo añadir algo?"], ["Sorry, I'm late.", "ˈsɑri aɪm leɪt", "Perdón por llegar tarde."]]], ["Quedar", [["Do you have office hours?", "du ju hæv ˈɔfɪs aʊərz", "¿Tiene horas de tutoría? (office hours)"], ["Can we meet after class?", "kæn wi mit ˈæftər klæs", "¿Podemos vernos después de clase?"], ["Can I send it by email?", "kæn aɪ sɛnd ɪt baɪ ˈimeɪl", "¿Puedo enviarlo por correo?"], ["Could I have more time?", "kʊd aɪ hæv mɔr taɪm", "¿Podría tener más tiempo?"]]]], "dlg": [["b", "Tú", "Excuse me, Professor Smith. Do you have a minute?", "Disculpe, profesor Smith. ¿Tiene un minuto?"], ["a", "Profesor", "Sure. How can I help?", "Claro. ¿En qué puedo ayudarte?"], ["b", "Tú", "I have a question about the assignment. When is the deadline?", "Tengo una pregunta sobre la tarea. ¿Cuándo es la fecha de entrega?"], ["a", "Profesor", "It's due next Friday.", "Es el viernes que viene."], ["b", "Tú", "Sorry, could you repeat that, please?", "Perdón, ¿podría repetirlo, por favor?"], ["a", "Profesor", "Next Friday, the tenth.", "El viernes que viene, el día diez."], ["b", "Tú", "Thank you. Can I send it by email?", "Gracias. ¿Puedo enviarla por correo?"], ["a", "Profesor", "Yes, of course. And come to my office hours if you need help.", "Sí, claro. Y ven a mis horas de tutoría si necesitas ayuda."], ["b", "Tú", "Great, thank you very much!", "¡Genial, muchas gracias!"]], "qz": [["Lo más educado para decirle a un profesor:", ["Repeat!", "Can you repeat?", "Could you repeat that, please?"], 2], ["¿Cómo preguntas qué significa una palabra?", ["What does this word mean?", "What this word means?", "What mean this word?"], 0], ["\"Assignment\" es…", ["un horario", "una tarea del profesor", "un examen"], 1], ["¿Cómo dices que no estás de acuerdo con educación?", ["No!", "I disagree, because…", "You are wrong."], 1], ["Elige la frase correcta.", ["Could you to help me?", "Could you help me?", "Could you helping me?"], 1], ["\"Office hours\" son…", ["el horario de una empresa", "horas en que el profesor atiende a los estudiantes", "una jornada laboral"], 1], ["Llegas tarde a clase:", ["Sorry, I'm late.", "Hello, late.", "I am sorry late."], 0], ["¿Cómo empiezas a dar tu opinión?", ["In my opinion…", "My opinion is say…", "I opinion…"], 0]], "t": {"listen": "Escuchar", "this_lesson": "esta lección", "tr": ["/", "/"], "right": "¡Correcto!", "correct": "Respuesta correcta: ", "answered": "{d} de {t} respondidas.", "v_all": "¡Excelente, todo correcto! Puedes pasar a la siguiente lección.", "v_good": "¡Muy bien! Repasa las frases en las que fallaste.", "v_again": "Repasa las frases de la lección y vuelve a hacer el test."}},T=D.t;
+const D={"n": 5, "route": [[1, "Saludos y presentaciones"], [2, "Números, precios, hora y fechas"], [3, "Sobre mí: estudios y trabajo"], [4, "En el aeropuerto y de camino"], [5, "En clase: preguntas al profesor"], [6, "Hoteles y pisos"], [7, "Small talk con compañeros de clase y de trabajo"], [8, "Correos y mensajes para estudiar y trabajar"], [9, "Cafeterías, tiendas y dinero"], [10, "Ayuda, salud y problemas"]], "snd": [["could, would", "La l no se pronuncia.", "Could you help me?", "/kʊd ju hɛlp mi/"], ["assignment", "La g no se pronuncia. Significa tarea o trabajo del profesor.", "assignment", "/əˈsaɪnmənt/"], ["schedule", "En EE. UU. \"SKÉ-yul\", en Reino Unido \"SHÉ-diul\". Significa horario.", "schedule", "/ˈskɛdʒul/"], ["lecture", "Clase magistral, conferencia. La t suena como \"ch\". ¡No significa \"lectura\"!", "lecture", "/ˈlɛktʃər/"], ["question", "La parte del medio suena como \"ch\".", "I have a question.", "/aɪ hæv ə ˈkwɛstʃən/"]], "phr": [["Pedir que repitan", [["Could you repeat that, please?", "kʊd ju rɪˈpit ðæt pliz", "¿Podría repetirlo, por favor?"], ["Could you speak more slowly?", "kʊd ju spik mɔr ˈsloʊli", "¿Podría hablar más despacio?"], ["Could you spell that?", "kʊd ju spɛl ðæt", "¿Podría deletrearlo?"], ["Could you give an example?", "kʊd ju ɡɪv ən ɪɡˈzæmpəl", "¿Podría poner un ejemplo?"]]], ["Hacer una pregunta", [["I have a question.", "aɪ hæv ə ˈkwɛstʃən", "Tengo una pregunta."], ["What does this word mean?", "wʌt dʌz ðɪs wɜrd min", "¿Qué significa esta palabra?"], ["How do you say this in English?", "haʊ də ju seɪ ðɪs ɪn ˈɪŋɡlɪʃ", "¿Cómo se dice esto en inglés?"], ["When is the deadline?", "wɛn ɪz ðə ˈdɛdlaɪn", "¿Cuándo es la fecha de entrega?"], ["Will this be on the exam?", "wɪl ðɪs bi ɑn ði ɪɡˈzæm", "¿Esto entrará en el examen?"]]], ["Participar en una discusión", [["I agree.", "aɪ əˈɡri", "Estoy de acuerdo."], ["I disagree, because…", "aɪ ˌdɪsəˈɡri bɪˈkɔz", "No estoy de acuerdo, porque…"], ["In my opinion…", "ɪn maɪ əˈpɪnjən", "En mi opinión…"], ["Can I add something?", "kæn aɪ æd ˈsʌmθɪŋ", "¿Puedo añadir algo?"], ["Sorry, I'm late.", "ˈsɑri aɪm leɪt", "Perdón por llegar tarde."]]], ["Quedar", [["Do you have office hours?", "du ju hæv ˈɔfɪs aʊərz", "¿Tiene horas de tutoría? (office hours)"], ["Can we meet after class?", "kæn wi mit ˈæftər klæs", "¿Podemos vernos después de clase?"], ["Can I send it by email?", "kæn aɪ sɛnd ɪt baɪ ˈimeɪl", "¿Puedo enviarlo por correo?"], ["Could I have more time?", "kʊd aɪ hæv mɔr taɪm", "¿Podría tener más tiempo?"]]]], "dlg": [["b", "Tú", "Excuse me, Professor Smith. Do you have a minute?", "Disculpe, profesor Smith. ¿Tiene un minuto?"], ["a", "Profesor", "Sure. How can I help?", "Claro. ¿En qué puedo ayudarte?"], ["b", "Tú", "I have a question about the assignment. When is the deadline?", "Tengo una pregunta sobre la tarea. ¿Cuándo es la fecha de entrega?"], ["a", "Profesor", "It's due next Friday.", "Es el viernes que viene."], ["b", "Tú", "Sorry, could you repeat that, please?", "Perdón, ¿podría repetirlo, por favor?"], ["a", "Profesor", "Next Friday, the tenth.", "El viernes que viene, el día diez."], ["b", "Tú", "Thank you. Can I send it by email?", "Gracias. ¿Puedo enviarla por correo?"], ["a", "Profesor", "Yes, of course. And come to my office hours if you need help.", "Sí, claro. Y ven a mis horas de tutoría si necesitas ayuda."], ["b", "Tú", "Great, thank you very much!", "¡Genial, muchas gracias!"]], "qz": [["Lo más educado para decirle a un profesor:", ["Repeat!", "Can you repeat?", "Could you repeat that, please?"], 2], ["¿Cómo preguntas qué significa una palabra?", ["What does this word mean?", "What this word means?", "What mean this word?"], 0], ["\"Assignment\" es…", ["un horario", "una tarea del profesor", "un examen"], 1], ["¿Cómo dices que no estás de acuerdo con educación?", ["No!", "I disagree, because…", "You are wrong."], 1], ["Elige la frase correcta.", ["Could you to help me?", "Could you help me?", "Could you helping me?"], 1], ["\"Office hours\" son…", ["el horario de una empresa", "horas en que el profesor atiende a los estudiantes", "una jornada laboral"], 1], ["Llegas tarde a clase:", ["Sorry, I'm late.", "Hello, late.", "I am sorry late."], 0], ["¿Cómo empiezas a dar tu opinión?", ["In my opinion…", "My opinion is say…", "I opinion…"], 0]], "audio": {"url": "../audio/lesson-05-7ee19c1f09e0.mp3", "clips": {"Could you help me?": [0.0, 1.3], "assignment": [1.52, 2.693], "schedule": [2.913, 3.9], "lecture": [4.12, 5.177], "I have a question.": [5.397, 6.813], "Could you repeat that, please?": [7.033, 9.193], "Could you speak more slowly?": [9.413, 11.421], "Could you spell that?": [11.641, 13.139], "Could you give an example?": [13.359, 14.927], "What does this word mean?": [15.147, 17.387], "How do you say this in English?": [17.607, 20.162], "When is the deadline?": [20.382, 21.937], "Will this be on the exam?": [22.157, 24.062], "I agree.": [24.282, 25.478], "I disagree, because…": [25.698, 27.695], "In my opinion…": [27.915, 29.412], "Can I add something?": [29.632, 31.258], "Sorry, I'm late.": [31.478, 33.533], "Do you have office hours?": [33.753, 35.657], "Can we meet after class?": [35.877, 38.083], "Can I send it by email?": [38.303, 40.358], "Could I have more time?": [40.578, 42.203], "Excuse me, Professor Smith. Do you have a minute?": [42.423, 46.162], "Sure. How can I help?": [46.382, 48.193], "I have a question about the assignment. When is the deadline?": [48.413, 52.256], "It's due next Friday.": [52.476, 54.264], "Sorry, could you repeat that, please?": [54.484, 57.271], "Next Friday, the tenth.": [57.491, 59.534], "Thank you. Can I send it by email?": [59.754, 62.459], "Yes, of course. And come to my office hours if you need help.": [62.679, 66.894], "Great, thank you very much!": [67.114, 69.378]}, "dialog": [42.423, 69.598], "error": "No se pudo reproducir el audio. Comprueba tu conexión e inténtalo de nuevo."}, "t": {"listen": "Escuchar", "this_lesson": "esta lección", "tr": ["/", "/"], "right": "¡Correcto!", "correct": "Respuesta correcta: ", "answered": "{d} de {t} respondidas.", "v_all": "¡Excelente, todo correcto! Puedes pasar a la siguiente lección.", "v_good": "¡Muy bien! Repasa las frases en las que fallaste.", "v_again": "Repasa las frases de la lección y vuelve a hacer el test."}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const btn=t=>`<button class="say" type="button" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
+const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
@@ -246,14 +248,56 @@ $('reset').addEventListener('click',()=>{st={a:{}};draw()});
 window.claude?.hot?.snapshot(()=>st);
 const start=d=>{if(d&&d.a)st=d;draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-let voice=null;
-const pick=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/Google|Samantha|Natural/i.test(x.name))||v.find(x=>/^en-(US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
-if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
-const speak=(t,b,rate=.85)=>new Promise(res=>{
-try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;
-if(b)b.classList.add('on');u.onend=u.onerror=()=>{if(b)b.classList.remove('on');res()};speechSynthesis.speak(u)}catch(e){if(b)b.classList.remove('on');res()}});
-document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;try{speechSynthesis.cancel()}catch(x){}speak(b.dataset.say,b)});
-$('playAll').addEventListener('click',async()=>{try{speechSynthesis.cancel()}catch(x){}for(const b of document.querySelectorAll('#dlg .say')){await speak(b.dataset.say,b,.9)}});
+const player = $('lessonPlayer');
+const audioStatus = $('audioStatus');
+const all = $('playAll');
+let active = null, frame = 0;
+const stop = () => {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  if (active) {
+    active.button.classList.remove('on');
+    active.button.setAttribute('aria-pressed','false');
+  }
+  active = null;
+  player.pause();
+};
+const fail = token => {
+  if (active !== token) return;
+  stop();
+  audioStatus.textContent = D.audio.error;
+};
+const check = () => {
+  if (!active) return;
+  if (player.currentTime >= active.end || player.ended) stop();
+  else if (!player.paused && !frame) frame = requestAnimationFrame(() => { frame = 0; check(); });
+};
+const play = (range, button) => {
+  if (active?.button === button) { stop(); return; }
+  stop();
+  audioStatus.textContent = '';
+  if (!range) { audioStatus.textContent = D.audio.error; return; }
+  const [begin,end] = range;
+  const token = {end,button};
+  active = token;
+  button.classList.add('on');
+  button.setAttribute('aria-pressed','true');
+  try {
+    if (!player.src) player.src = D.audio.url;
+    player.currentTime = begin;
+    Promise.resolve(player.play()).catch(() => fail(token));
+  } catch { fail(token); }
+};
+player.addEventListener('playing',check);
+player.addEventListener('timeupdate',check);
+player.addEventListener('ended',stop);
+player.addEventListener('error',() => fail(active));
+document.addEventListener('click',e => {
+  const b = e.target.closest('.say');
+  if (b) play(Object.hasOwn(D.audio.clips,b.dataset.say) ? D.audio.clips[b.dataset.say] : null,b);
+});
+all.addEventListener('click',() => play(D.audio.dialog,all));
+
 }
 </script>
 </body>

@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6c900">
-<meta name="claude:search" content="零基础免费英语课（中文讲解）共13课中的第5课：课堂上：向老师提问。带音频和国际音标的句子、语法、对话和测验。页面设计成登机牌和机场指示牌的样子。">
+<meta name="claude:search" content="零基础免费英语课（中文讲解）共14课中的第5课：课堂上：向老师提问。带音频和国际音标的句子、语法、对话和测验。页面设计成登机牌和机场指示牌的样子。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +138,7 @@ td b{color:var(--acc)}
 <ol class="route" id="route"></ol>
 </div>
 <div class="stub">
-<div><small>课</small><strong style="font-size:28px">5/13</strong></div>
+<div><small>课</small><strong style="font-size:28px">5/14</strong></div>
 <div><small>时长</small><strong>25 分钟</strong></div>
 <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
@@ -185,8 +185,10 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>对话：下课后和教授交谈</h2>
 <p>先完整听一遍，再一句一句听。第二遍时，大声读出黄色的句子：那是你说的话。</p>
-<button class="play" id="playAll" type="button">播放整段对话</button>
+<button class="play" id="playAll" type="button" aria-pressed="false">播放整段对话</button>
 <div class="dlg" id="dlg"></div>
+<audio id="lessonPlayer" preload="none" hidden></audio>
+<p id="audioStatus" class="note" role="status" style="position:fixed;bottom:1rem;left:1rem;right:1rem;margin:0;text-align:center;pointer-events:none"></p>
 </div>
 </section>
 
@@ -224,10 +226,10 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 5, "route": [[1, "你好，很高兴认识你"], [2, "数字、价格、时间和日期"], [3, "介绍自己：学习和工作"], [4, "在机场和路上"], [5, "课堂上：向老师提问"], [6, "酒店和公寓"], [7, "和同学、同事闲聊（small talk）"], [8, "学习和工作中的邮件与消息"], [9, "咖啡馆、商店和钱"], [10, "求助、健康和遇到问题"]], "snd": [["could, would", "字母 l 不发音。", "Could you help me?", "/kʊd ju hɛlp mi/"], ["assignment", "g 不发音。意思是作业、老师布置的任务。", "assignment", "/əˈsaɪnmənt/"], ["schedule", "美式读\"SKE-jool\"，英式读\"SHED-yool\"。意思是时间表、课程表。", "schedule", "/ˈskɛdʒul/"], ["lecture", "大课、讲座。t 读起来像\"ch\"。", "lecture", "/ˈlɛktʃər/"], ["question", "中间的音像\"ch\"。", "I have a question.", "/aɪ hæv ə ˈkwɛstʃən/"]], "phr": [["请对方重复", [["Could you repeat that, please?", "kʊd ju rɪˈpit ðæt pliz", "请您再说一遍好吗？"], ["Could you speak more slowly?", "kʊd ju spik mɔr ˈsloʊli", "您能说慢一点吗？"], ["Could you spell that?", "kʊd ju spɛl ðæt", "您能拼一下吗？"], ["Could you give an example?", "kʊd ju ɡɪv ən ɪɡˈzæmpəl", "您能举个例子吗？"]]], ["提问", [["I have a question.", "aɪ hæv ə ˈkwɛstʃən", "我有一个问题。"], ["What does this word mean?", "wʌt dʌz ðɪs wɜrd min", "这个词是什么意思？"], ["How do you say this in English?", "haʊ də ju seɪ ðɪs ɪn ˈɪŋɡlɪʃ", "这个用英语怎么说？"], ["When is the deadline?", "wɛn ɪz ðə ˈdɛdlaɪn", "截止日期是什么时候？"], ["Will this be on the exam?", "wɪl ðɪs bi ɑn ði ɪɡˈzæm", "这个会考吗？"]]], ["参与讨论", [["I agree.", "aɪ əˈɡri", "我同意。"], ["I disagree, because…", "aɪ ˌdɪsəˈɡri bɪˈkɔz", "我不同意，因为……"], ["In my opinion…", "ɪn maɪ əˈpɪnjən", "我认为……"], ["Can I add something?", "kæn aɪ æd ˈsʌmθɪŋ", "我可以补充一点吗？"], ["Sorry, I'm late.", "ˈsɑri aɪm leɪt", "对不起，我迟到了。"]]], ["约时间", [["Do you have office hours?", "du ju hæv ˈɔfɪs aʊərz", "您有答疑时间吗？（office hours）"], ["Can we meet after class?", "kæn wi mit ˈæftər klæs", "下课后我们能见一面吗？"], ["Can I send it by email?", "kæn aɪ sɛnd ɪt baɪ ˈimeɪl", "我可以用邮件发给您吗？"], ["Could I have more time?", "kʊd aɪ hæv mɔr taɪm", "我能多要一些时间吗？"]]]], "dlg": [["b", "你", "Excuse me, Professor Smith. Do you have a minute?", "打扰一下，Smith 教授。您有一分钟吗？"], ["a", "教授", "Sure. How can I help?", "当然。有什么可以帮你？"], ["b", "你", "I have a question about the assignment. When is the deadline?", "我有一个关于作业的问题。截止日期是什么时候？"], ["a", "教授", "It's due next Friday.", "下周五交。"], ["b", "你", "Sorry, could you repeat that, please?", "对不起，您能再说一遍吗？"], ["a", "教授", "Next Friday, the tenth.", "下周五，十号。"], ["b", "你", "Thank you. Can I send it by email?", "谢谢。我可以用邮件发给您吗？"], ["a", "教授", "Yes, of course. And come to my office hours if you need help.", "可以，当然。需要帮助的话就来我的答疑时间。"], ["b", "你", "Great, thank you very much!", "太好了，非常感谢！"]], "qz": [["对教授最礼貌的说法：", ["Repeat!", "Can you repeat?", "Could you repeat that, please?"], 2], ["怎么问一个词的意思？", ["What does this word mean?", "What this word means?", "What mean this word?"], 0], ["\"Assignment\" 是……", ["时间表", "作业", "考试"], 1], ["怎么礼貌地表示不同意？", ["No!", "I disagree, because…", "You are wrong."], 1], ["选出正确的句子。", ["Could you to help me?", "Could you help me?", "Could you helping me?"], 1], ["\"Office hours\" 是……", ["公司的营业时间", "教授接待学生的答疑时间", "一个工作日"], 1], ["你上课迟到了：", ["Sorry, I'm late.", "Hello, late.", "I am sorry late."], 0], ["怎么开始表达你的观点？", ["In my opinion…", "My opinion is say…", "I opinion…"], 0]], "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。"}},T=D.t;
+const D={"n": 5, "route": [[1, "你好，很高兴认识你"], [2, "数字、价格、时间和日期"], [3, "介绍自己：学习和工作"], [4, "在机场和路上"], [5, "课堂上：向老师提问"], [6, "酒店和公寓"], [7, "和同学、同事闲聊（small talk）"], [8, "学习和工作中的邮件与消息"], [9, "咖啡馆、商店和钱"], [10, "求助、健康和遇到问题"]], "snd": [["could, would", "字母 l 不发音。", "Could you help me?", "/kʊd ju hɛlp mi/"], ["assignment", "g 不发音。意思是作业、老师布置的任务。", "assignment", "/əˈsaɪnmənt/"], ["schedule", "美式读\"SKE-jool\"，英式读\"SHED-yool\"。意思是时间表、课程表。", "schedule", "/ˈskɛdʒul/"], ["lecture", "大课、讲座。t 读起来像\"ch\"。", "lecture", "/ˈlɛktʃər/"], ["question", "中间的音像\"ch\"。", "I have a question.", "/aɪ hæv ə ˈkwɛstʃən/"]], "phr": [["请对方重复", [["Could you repeat that, please?", "kʊd ju rɪˈpit ðæt pliz", "请您再说一遍好吗？"], ["Could you speak more slowly?", "kʊd ju spik mɔr ˈsloʊli", "您能说慢一点吗？"], ["Could you spell that?", "kʊd ju spɛl ðæt", "您能拼一下吗？"], ["Could you give an example?", "kʊd ju ɡɪv ən ɪɡˈzæmpəl", "您能举个例子吗？"]]], ["提问", [["I have a question.", "aɪ hæv ə ˈkwɛstʃən", "我有一个问题。"], ["What does this word mean?", "wʌt dʌz ðɪs wɜrd min", "这个词是什么意思？"], ["How do you say this in English?", "haʊ də ju seɪ ðɪs ɪn ˈɪŋɡlɪʃ", "这个用英语怎么说？"], ["When is the deadline?", "wɛn ɪz ðə ˈdɛdlaɪn", "截止日期是什么时候？"], ["Will this be on the exam?", "wɪl ðɪs bi ɑn ði ɪɡˈzæm", "这个会考吗？"]]], ["参与讨论", [["I agree.", "aɪ əˈɡri", "我同意。"], ["I disagree, because…", "aɪ ˌdɪsəˈɡri bɪˈkɔz", "我不同意，因为……"], ["In my opinion…", "ɪn maɪ əˈpɪnjən", "我认为……"], ["Can I add something?", "kæn aɪ æd ˈsʌmθɪŋ", "我可以补充一点吗？"], ["Sorry, I'm late.", "ˈsɑri aɪm leɪt", "对不起，我迟到了。"]]], ["约时间", [["Do you have office hours?", "du ju hæv ˈɔfɪs aʊərz", "您有答疑时间吗？（office hours）"], ["Can we meet after class?", "kæn wi mit ˈæftər klæs", "下课后我们能见一面吗？"], ["Can I send it by email?", "kæn aɪ sɛnd ɪt baɪ ˈimeɪl", "我可以用邮件发给您吗？"], ["Could I have more time?", "kʊd aɪ hæv mɔr taɪm", "我能多要一些时间吗？"]]]], "dlg": [["b", "你", "Excuse me, Professor Smith. Do you have a minute?", "打扰一下，Smith 教授。您有一分钟吗？"], ["a", "教授", "Sure. How can I help?", "当然。有什么可以帮你？"], ["b", "你", "I have a question about the assignment. When is the deadline?", "我有一个关于作业的问题。截止日期是什么时候？"], ["a", "教授", "It's due next Friday.", "下周五交。"], ["b", "你", "Sorry, could you repeat that, please?", "对不起，您能再说一遍吗？"], ["a", "教授", "Next Friday, the tenth.", "下周五，十号。"], ["b", "你", "Thank you. Can I send it by email?", "谢谢。我可以用邮件发给您吗？"], ["a", "教授", "Yes, of course. And come to my office hours if you need help.", "可以，当然。需要帮助的话就来我的答疑时间。"], ["b", "你", "Great, thank you very much!", "太好了，非常感谢！"]], "qz": [["对教授最礼貌的说法：", ["Repeat!", "Can you repeat?", "Could you repeat that, please?"], 2], ["怎么问一个词的意思？", ["What does this word mean?", "What this word means?", "What mean this word?"], 0], ["\"Assignment\" 是……", ["时间表", "作业", "考试"], 1], ["怎么礼貌地表示不同意？", ["No!", "I disagree, because…", "You are wrong."], 1], ["选出正确的句子。", ["Could you to help me?", "Could you help me?", "Could you helping me?"], 1], ["\"Office hours\" 是……", ["公司的营业时间", "教授接待学生的答疑时间", "一个工作日"], 1], ["你上课迟到了：", ["Sorry, I'm late.", "Hello, late.", "I am sorry late."], 0], ["怎么开始表达你的观点？", ["In my opinion…", "My opinion is say…", "I opinion…"], 0]], "audio": {"url": "../audio/lesson-05-7ee19c1f09e0.mp3", "clips": {"Could you help me?": [0.0, 1.3], "assignment": [1.52, 2.693], "schedule": [2.913, 3.9], "lecture": [4.12, 5.177], "I have a question.": [5.397, 6.813], "Could you repeat that, please?": [7.033, 9.193], "Could you speak more slowly?": [9.413, 11.421], "Could you spell that?": [11.641, 13.139], "Could you give an example?": [13.359, 14.927], "What does this word mean?": [15.147, 17.387], "How do you say this in English?": [17.607, 20.162], "When is the deadline?": [20.382, 21.937], "Will this be on the exam?": [22.157, 24.062], "I agree.": [24.282, 25.478], "I disagree, because…": [25.698, 27.695], "In my opinion…": [27.915, 29.412], "Can I add something?": [29.632, 31.258], "Sorry, I'm late.": [31.478, 33.533], "Do you have office hours?": [33.753, 35.657], "Can we meet after class?": [35.877, 38.083], "Can I send it by email?": [38.303, 40.358], "Could I have more time?": [40.578, 42.203], "Excuse me, Professor Smith. Do you have a minute?": [42.423, 46.162], "Sure. How can I help?": [46.382, 48.193], "I have a question about the assignment. When is the deadline?": [48.413, 52.256], "It's due next Friday.": [52.476, 54.264], "Sorry, could you repeat that, please?": [54.484, 57.271], "Next Friday, the tenth.": [57.491, 59.534], "Thank you. Can I send it by email?": [59.754, 62.459], "Yes, of course. And come to my office hours if you need help.": [62.679, 66.894], "Great, thank you very much!": [67.114, 69.378]}, "dialog": [42.423, 69.598], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。"}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const btn=t=>`<button class="say" type="button" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
+const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
@@ -246,14 +248,56 @@ $('reset').addEventListener('click',()=>{st={a:{}};draw()});
 window.claude?.hot?.snapshot(()=>st);
 const start=d=>{if(d&&d.a)st=d;draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-let voice=null;
-const pick=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/Google|Samantha|Natural/i.test(x.name))||v.find(x=>/^en-(US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
-if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
-const speak=(t,b,rate=.85)=>new Promise(res=>{
-try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;
-if(b)b.classList.add('on');u.onend=u.onerror=()=>{if(b)b.classList.remove('on');res()};speechSynthesis.speak(u)}catch(e){if(b)b.classList.remove('on');res()}});
-document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;try{speechSynthesis.cancel()}catch(x){}speak(b.dataset.say,b)});
-$('playAll').addEventListener('click',async()=>{try{speechSynthesis.cancel()}catch(x){}for(const b of document.querySelectorAll('#dlg .say')){await speak(b.dataset.say,b,.9)}});
+const player = $('lessonPlayer');
+const audioStatus = $('audioStatus');
+const all = $('playAll');
+let active = null, frame = 0;
+const stop = () => {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  if (active) {
+    active.button.classList.remove('on');
+    active.button.setAttribute('aria-pressed','false');
+  }
+  active = null;
+  player.pause();
+};
+const fail = token => {
+  if (active !== token) return;
+  stop();
+  audioStatus.textContent = D.audio.error;
+};
+const check = () => {
+  if (!active) return;
+  if (player.currentTime >= active.end || player.ended) stop();
+  else if (!player.paused && !frame) frame = requestAnimationFrame(() => { frame = 0; check(); });
+};
+const play = (range, button) => {
+  if (active?.button === button) { stop(); return; }
+  stop();
+  audioStatus.textContent = '';
+  if (!range) { audioStatus.textContent = D.audio.error; return; }
+  const [begin,end] = range;
+  const token = {end,button};
+  active = token;
+  button.classList.add('on');
+  button.setAttribute('aria-pressed','true');
+  try {
+    if (!player.src) player.src = D.audio.url;
+    player.currentTime = begin;
+    Promise.resolve(player.play()).catch(() => fail(token));
+  } catch { fail(token); }
+};
+player.addEventListener('playing',check);
+player.addEventListener('timeupdate',check);
+player.addEventListener('ended',stop);
+player.addEventListener('error',() => fail(active));
+document.addEventListener('click',e => {
+  const b = e.target.closest('.say');
+  if (b) play(Object.hasOwn(D.audio.clips,b.dataset.say) ? D.audio.clips[b.dataset.say] : null,b);
+});
+all.addEventListener('click',() => play(D.audio.dialog,all));
+
 }
 </script>
 </body>

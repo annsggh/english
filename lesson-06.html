@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6c900">
-<meta name="claude:search" content="Урок 6 из 13 курса английского с нуля, объяснения на русском: Жильё и отель. Фразы с озвучкой и транскрипцией русскими буквами, грамматика, диалог и тест. Оформлен как посадочный талон и табло аэропорта.">
+<meta name="claude:search" content="Урок 6 из 14 курса английского с нуля, объяснения на русском: Жильё и отель. Фразы с озвучкой и транскрипцией русскими буквами, грамматика, диалог и тест. Оформлен как посадочный талон и табло аэропорта.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +138,7 @@ td b{color:var(--acc)}
 <ol class="route" id="route"></ol>
 </div>
 <div class="stub">
-<div><small>Урок</small><strong style="font-size:28px">6/13</strong></div>
+<div><small>Урок</small><strong style="font-size:28px">6/14</strong></div>
 <div><small>Время</small><strong>25 мин</strong></div>
 <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
@@ -153,7 +153,7 @@ td b{color:var(--acc)}
 <section class="band zone" id="sounds">
 <div class="in">
 <h2>Слова гостиницы и квартиры</h2>
-<p>Русская подсказка в скобках приблизительная: слушай озвучку и копируй её. Если английский голос в браузере не установлен, озвучка может звучать с акцентом.</p>
+<p>Русская подсказка в скобках приблизительная: слушай озвучку и копируй её.</p>
 <div class="snd" id="snd"></div>
 </div>
 </section>
@@ -185,8 +185,10 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Диалог: проблема в номере</h2>
 <p>Прослушай целиком, потом по одной реплике. На второй раз читай вслух за себя (жёлтые реплики).</p>
-<button class="play" id="playAll" type="button">Прослушать весь диалог</button>
+<button class="play" id="playAll" type="button" aria-pressed="false">Прослушать весь диалог</button>
 <div class="dlg" id="dlg"></div>
+<audio id="lessonPlayer" preload="none" hidden></audio>
+<p id="audioStatus" class="note" role="status" style="position:fixed;bottom:1rem;left:1rem;right:1rem;margin:0;text-align:center;pointer-events:none"></p>
 </div>
 </section>
 
@@ -224,10 +226,10 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 6, "route": [[1, "Приветствия и знакомство"], [2, "Цифры, цены, время и даты"], [3, "Рассказ о себе: учёба и работа"], [4, "Аэропорт и дорога"], [5, "На занятии: вопросы преподавателю"], [6, "Жильё и отель"], [7, "Small talk с однокурсниками и коллегами"], [8, "Письма и сообщения по-деловому"], [9, "Кафе, магазин, деньги"], [10, "Помощь, здоровье, проблемы"]], "snd": [["receipt", "Чек. Буква p не читается: «рисит».", "Can I have a receipt?", "(кэн ай хэв э рисит)"], ["towel", "Полотенце. «тауэл».", "a clean towel", "(э клин тауэл)"], ["Wi-Fi", "Читается «уай-фай».", "What's the Wi-Fi password?", "(уотс зэ уайфай пасуёрд)"], ["key", "Ключ. Долгое «ии»: «кии».", "my room key", "(май рум ки)"], ["rent", "Аренда, арендная плата.", "How much is the rent?", "(хау мач из зэ рэнт)"]], "phr": [["Заселение и выезд", [["I have a reservation.", "ай хэв э рэзэвэйшн", "У меня бронь."], ["I'd like to check in.", "айд лайк ту чек ин", "Я бы хотела заселиться."], ["I'd like to check out.", "айд лайк ту чек аут", "Я бы хотела выехать."], ["For three nights.", "фо сри найтс", "На три ночи."], ["Is breakfast included?", "из брэкфэст инклудид", "Завтрак включён?"]]], ["Спросить", [["What's the Wi-Fi password?", "уотс зэ уайфай пасуёрд", "Какой пароль от Wi-Fi?"], ["What time is checkout?", "уот тайм из чекаут", "Во сколько выезд?"], ["Can I leave my luggage here?", "кэн ай лив май лагидж хиэ", "Можно оставить багаж здесь?"], ["Could I have another towel?", "куд ай хэв энаэ тауэл", "Можно ещё одно полотенце?"]]], ["Проблемы", [["The air conditioning doesn't work.", "зи эа кондишнинг дазнт уёрк", "Кондиционер не работает."], ["There is no hot water.", "зэа из ноу хот уотэ", "Нет горячей воды."], ["The room is too noisy.", "зэ рум из ту нойзи", "В номере слишком шумно."], ["Can I change rooms?", "кэн ай чейндж румз", "Можно поменять номер?"]]], ["Аренда квартиры", [["I'm looking for an apartment.", "айм лукинг фор эн эпартмэнт", "Я ищу квартиру."], ["How much is the rent?", "хау мач из зэ рэнт", "Сколько стоит аренда?"], ["Are utilities included?", "а ютилитиз инклудид", "Коммунальные услуги включены?"], ["When can I move in?", "уэн кэн ай мув ин", "Когда можно въехать?"]]]], "dlg": [["b", "Ты", "Hi, this is room three-oh-four.", "Здравствуйте, это номер 304."], ["a", "Ресепшен", "Hello! How can I help you?", "Здравствуйте! Чем могу помочь?"], ["b", "Ты", "The air conditioning doesn't work, and it's very hot.", "Кондиционер не работает, и очень жарко."], ["a", "Ресепшен", "I'm sorry. I'll send someone right away.", "Простите. Сейчас кого-нибудь пришлю."], ["b", "Ты", "Thank you. Could I also have another towel?", "Спасибо. И можно ещё одно полотенце?"], ["a", "Ресепшен", "Of course. Anything else?", "Конечно. Что-нибудь ещё?"], ["b", "Ты", "What time is checkout tomorrow?", "Во сколько завтра выезд?"], ["a", "Ресепшен", "At eleven a.m. You can leave your luggage here after that.", "В 11 утра. После этого можете оставить багаж у нас."], ["b", "Ты", "Perfect, thanks!", "Отлично, спасибо!"]], "qz": [["Вежливо попросить полотенце:", ["I want towel.", "Could I have a towel?", "Give towel."], 1], ["«I'd like» значит…", ["я люблю", "я бы хотела", "мне нравилось"], 1], ["Выбери: I'd like ___ check in.", ["to", "for", "—"], 0], ["Как спросить, включён ли завтрак?", ["Is breakfast included?", "Breakfast is?", "Do breakfast include?"], 0], ["«Не работает»", ["doesn't work", "not working is", "isn't work"], 0], ["«Receipt» читается…", ["рисипт", "рисит", "рецепт"], 1], ["Тебе предлагают: «Would you like some tea?» Ответ:", ["Yes, please.", "Yes, I like.", "I would."], 0], ["Как спросить про коммунальные услуги?", ["Are utilities included?", "Is utility?", "Where utilities?"], 0]], "t": {"listen": "Послушать", "this_lesson": "этот урок", "tr": ["[", "]"], "right": "Верно!", "correct": "Правильно: ", "answered": "Отвечено {d} из {t}.", "v_all": "Отлично, все верно! Можно идти дальше.", "v_good": "Хорошо! Повтори фразы, где ошиблась.", "v_again": "Повтори фразы урока и пройди тест ещё раз."}},T=D.t;
+const D={"n": 6, "route": [[1, "Приветствия и знакомство"], [2, "Цифры, цены, время и даты"], [3, "Рассказ о себе: учёба и работа"], [4, "Аэропорт и дорога"], [5, "На занятии: вопросы преподавателю"], [6, "Жильё и отель"], [7, "Small talk с однокурсниками и коллегами"], [8, "Письма и сообщения по-деловому"], [9, "Кафе, магазин, деньги"], [10, "Помощь, здоровье, проблемы"]], "snd": [["receipt", "Чек. Буква p не читается: «рисит».", "Can I have a receipt?", "(кэн ай хэв э рисит)"], ["towel", "Полотенце. «тауэл».", "a clean towel", "(э клин тауэл)"], ["Wi-Fi", "Читается «уай-фай».", "What's the Wi-Fi password?", "(уотс зэ уайфай пасуёрд)"], ["key", "Ключ. Долгое «ии»: «кии».", "my room key", "(май рум ки)"], ["rent", "Аренда, арендная плата.", "How much is the rent?", "(хау мач из зэ рэнт)"]], "phr": [["Заселение и выезд", [["I have a reservation.", "ай хэв э рэзэвэйшн", "У меня бронь."], ["I'd like to check in.", "айд лайк ту чек ин", "Я бы хотела заселиться."], ["I'd like to check out.", "айд лайк ту чек аут", "Я бы хотела выехать."], ["For three nights.", "фо сри найтс", "На три ночи."], ["Is breakfast included?", "из брэкфэст инклудид", "Завтрак включён?"]]], ["Спросить", [["What's the Wi-Fi password?", "уотс зэ уайфай пасуёрд", "Какой пароль от Wi-Fi?"], ["What time is checkout?", "уот тайм из чекаут", "Во сколько выезд?"], ["Can I leave my luggage here?", "кэн ай лив май лагидж хиэ", "Можно оставить багаж здесь?"], ["Could I have another towel?", "куд ай хэв энаэ тауэл", "Можно ещё одно полотенце?"]]], ["Проблемы", [["The air conditioning doesn't work.", "зи эа кондишнинг дазнт уёрк", "Кондиционер не работает."], ["There is no hot water.", "зэа из ноу хот уотэ", "Нет горячей воды."], ["The room is too noisy.", "зэ рум из ту нойзи", "В номере слишком шумно."], ["Can I change rooms?", "кэн ай чейндж румз", "Можно поменять номер?"]]], ["Аренда квартиры", [["I'm looking for an apartment.", "айм лукинг фор эн эпартмэнт", "Я ищу квартиру."], ["How much is the rent?", "хау мач из зэ рэнт", "Сколько стоит аренда?"], ["Are utilities included?", "а ютилитиз инклудид", "Коммунальные услуги включены?"], ["When can I move in?", "уэн кэн ай мув ин", "Когда можно въехать?"]]]], "dlg": [["b", "Ты", "Hi, this is room three-oh-four.", "Здравствуйте, это номер 304."], ["a", "Ресепшен", "Hello! How can I help you?", "Здравствуйте! Чем могу помочь?"], ["b", "Ты", "The air conditioning doesn't work, and it's very hot.", "Кондиционер не работает, и очень жарко."], ["a", "Ресепшен", "I'm sorry. I'll send someone right away.", "Простите. Сейчас кого-нибудь пришлю."], ["b", "Ты", "Thank you. Could I also have another towel?", "Спасибо. И можно ещё одно полотенце?"], ["a", "Ресепшен", "Of course. Anything else?", "Конечно. Что-нибудь ещё?"], ["b", "Ты", "What time is checkout tomorrow?", "Во сколько завтра выезд?"], ["a", "Ресепшен", "At eleven a.m. You can leave your luggage here after that.", "В 11 утра. После этого можете оставить багаж у нас."], ["b", "Ты", "Perfect, thanks!", "Отлично, спасибо!"]], "qz": [["Вежливо попросить полотенце:", ["I want towel.", "Could I have a towel?", "Give towel."], 1], ["«I'd like» значит…", ["я люблю", "я бы хотела", "мне нравилось"], 1], ["Выбери: I'd like ___ check in.", ["to", "for", "—"], 0], ["Как спросить, включён ли завтрак?", ["Is breakfast included?", "Breakfast is?", "Do breakfast include?"], 0], ["«Не работает»", ["doesn't work", "not working is", "isn't work"], 0], ["«Receipt» читается…", ["рисипт", "рисит", "рецепт"], 1], ["Тебе предлагают: «Would you like some tea?» Ответ:", ["Yes, please.", "Yes, I like.", "I would."], 0], ["Как спросить про коммунальные услуги?", ["Are utilities included?", "Is utility?", "Where utilities?"], 0]], "audio": {"url": "audio/lesson-06-f6f286f5b963.mp3", "clips": {"Can I have a receipt?": [0.0, 1.637], "a clean towel": [1.857, 3.366], "What's the Wi-Fi password?": [3.586, 5.63], "my room key": [5.85, 7.232], "How much is the rent?": [7.452, 9.054], "I have a reservation.": [9.274, 10.969], "I'd like to check in.": [11.189, 12.919], "I'd like to check out.": [13.139, 14.823], "For three nights.": [15.043, 16.645], "Is breakfast included?": [16.865, 18.873], "What time is checkout?": [19.093, 20.812], "Can I leave my luggage here?": [21.032, 23.133], "Could I have another towel?": [23.353, 25.072], "The air conditioning doesn't work.": [25.292, 27.788], "There is no hot water.": [28.008, 29.819], "The room is too noisy.": [30.039, 31.943], "Can I change rooms?": [32.163, 34.125], "I'm looking for an apartment.": [34.345, 36.203], "Are utilities included?": [36.423, 38.409], "When can I move in?": [38.629, 40.196], "Hi, this is room three-oh-four.": [40.416, 43.411], "Hello! How can I help you?": [43.631, 45.675], "The air conditioning doesn't work, and it's very hot.": [45.895, 50.017], "I'm sorry. I'll send someone right away.": [50.237, 53.011], "Thank you. Could I also have another towel?": [53.231, 55.983], "Of course. Anything else?": [56.203, 58.548], "What time is checkout tomorrow?": [58.768, 60.835], "At eleven a.m. You can leave your luggage here after that.": [61.055, 64.817], "Perfect, thanks!": [65.037, 66.581]}, "dialog": [40.416, 66.801], "error": "Не удалось воспроизвести запись. Проверь подключение и попробуй снова."}, "t": {"listen": "Послушать", "this_lesson": "этот урок", "tr": ["[", "]"], "right": "Верно!", "correct": "Правильно: ", "answered": "Отвечено {d} из {t}.", "v_all": "Отлично, все верно! Можно идти дальше.", "v_good": "Хорошо! Повтори фразы, где ошиблась.", "v_again": "Повтори фразы урока и пройди тест ещё раз."}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const btn=t=>`<button class="say" type="button" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
+const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
@@ -246,14 +248,56 @@ $('reset').addEventListener('click',()=>{st={a:{}};draw()});
 window.claude?.hot?.snapshot(()=>st);
 const start=d=>{if(d&&d.a)st=d;draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-let voice=null;
-const pick=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/Google|Samantha|Natural/i.test(x.name))||v.find(x=>/^en-(US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
-if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
-const speak=(t,b,rate=.85)=>new Promise(res=>{
-try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;
-if(b)b.classList.add('on');u.onend=u.onerror=()=>{if(b)b.classList.remove('on');res()};speechSynthesis.speak(u)}catch(e){if(b)b.classList.remove('on');res()}});
-document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;try{speechSynthesis.cancel()}catch(x){}speak(b.dataset.say,b)});
-$('playAll').addEventListener('click',async()=>{try{speechSynthesis.cancel()}catch(x){}for(const b of document.querySelectorAll('#dlg .say')){await speak(b.dataset.say,b,.9)}});
+const player = $('lessonPlayer');
+const audioStatus = $('audioStatus');
+const all = $('playAll');
+let active = null, frame = 0;
+const stop = () => {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  if (active) {
+    active.button.classList.remove('on');
+    active.button.setAttribute('aria-pressed','false');
+  }
+  active = null;
+  player.pause();
+};
+const fail = token => {
+  if (active !== token) return;
+  stop();
+  audioStatus.textContent = D.audio.error;
+};
+const check = () => {
+  if (!active) return;
+  if (player.currentTime >= active.end || player.ended) stop();
+  else if (!player.paused && !frame) frame = requestAnimationFrame(() => { frame = 0; check(); });
+};
+const play = (range, button) => {
+  if (active?.button === button) { stop(); return; }
+  stop();
+  audioStatus.textContent = '';
+  if (!range) { audioStatus.textContent = D.audio.error; return; }
+  const [begin,end] = range;
+  const token = {end,button};
+  active = token;
+  button.classList.add('on');
+  button.setAttribute('aria-pressed','true');
+  try {
+    if (!player.src) player.src = D.audio.url;
+    player.currentTime = begin;
+    Promise.resolve(player.play()).catch(() => fail(token));
+  } catch { fail(token); }
+};
+player.addEventListener('playing',check);
+player.addEventListener('timeupdate',check);
+player.addEventListener('ended',stop);
+player.addEventListener('error',() => fail(active));
+document.addEventListener('click',e => {
+  const b = e.target.closest('.say');
+  if (b) play(Object.hasOwn(D.audio.clips,b.dataset.say) ? D.audio.clips[b.dataset.say] : null,b);
+});
+all.addEventListener('click',() => play(D.audio.dialog,all));
+
 }
 </script>
 </body>

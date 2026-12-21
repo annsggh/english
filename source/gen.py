@@ -128,7 +128,7 @@ JS = r'''<script>
 const D=__DATA__,T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const btn=t=>`<button class="say" type="button" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
+const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
@@ -147,14 +147,7 @@ $('reset').addEventListener('click',()=>{st={a:{}};draw()});
 window.claude?.hot?.snapshot(()=>st);
 const start=d=>{if(d&&d.a)st=d;draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-let voice=null;
-const pick=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/Google|Samantha|Natural/i.test(x.name))||v.find(x=>/^en-(US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
-if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
-const speak=(t,b,rate=.85)=>new Promise(res=>{
-try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;
-if(b)b.classList.add('on');u.onend=u.onerror=()=>{if(b)b.classList.remove('on');res()};speechSynthesis.speak(u)}catch(e){if(b)b.classList.remove('on');res()}});
-document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;try{speechSynthesis.cancel()}catch(x){}speak(b.dataset.say,b)});
-$('playAll').addEventListener('click',async()=>{try{speechSynthesis.cancel()}catch(x){}for(const b of document.querySelectorAll('#dlg .say')){await speak(b.dataset.say,b,.9)}});
+__PLAYER__
 }
 </script>'''
 
@@ -274,6 +267,25 @@ def game_block(lang, n):
 
 '''
 
+AUDIO_ERRORS = {
+    'ru': 'Не удалось воспроизвести запись. Проверь подключение и попробуй снова.',
+    'en': 'Could not play the recording. Check your connection and try again.',
+    'es': 'No se pudo reproducir el audio. Comprueba tu conexión e inténtalo de nuevo.',
+    'fr': 'Impossible de lire l’audio. Vérifie ta connexion et réessaie.',
+    'de': 'Audio konnte nicht abgespielt werden. Prüfe deine Verbindung und versuche es erneut.',
+    'it': 'Impossibile riprodurre l’audio. Controlla la connessione e riprova.',
+    'zh': '无法播放录音。请检查网络连接后重试。',
+}
+PLAYER = open(os.path.join(HERE, 'player.js'), encoding='utf-8').read()
+
+def lesson_audio(lang, d):
+    index = AUDIO[str(d['n'])]
+    phrases = dict.fromkeys([s[2] for s in d['snd']] + [p[0] for _, pp in d['phr'] for p in pp]
+                            + [r[2] for r in d['dlg']])
+    tracks = {t: index['clips'][t] for t in phrases}
+    path = ('../' if lang != 'ru' else '') + 'audio/' + index['file']
+    return dict(url=path, clips=tracks, dialog=index['dialog'][lang], error=AUDIO_ERRORS[lang])
+
 def lesson(lang, d):
     t, Ls = T[lang], LESSONS[lang]
     n, total = d['n'], len(Ls)
@@ -293,7 +305,7 @@ def lesson(lang, d):
 <h2>{t['tomorrow']}</h2>
 <p class="lead">{t['tomorrow_p']}</p>
 <div class="pager">{prev}<a href="index.html">{t['all_lessons']}</a></div>'''
-    data = json.dumps({'n': n, 'route': [[x['n'], x['title']] for x in module_lessons(lang, module_of(n))], 'snd': d['snd'], 'phr': d['phr'], 'dlg': d['dlg'], 'qz': d['qz'],
+    data = json.dumps({'n': n, 'route': [[x['n'], x['title']] for x in module_lessons(lang, module_of(n))], 'snd': d['snd'], 'phr': d['phr'], 'dlg': d['dlg'], 'qz': d['qz'], 'audio': lesson_audio(lang, d),
                        't': {k: t[k] for k in JS_KEYS}}, ensure_ascii=False).replace('</', '<\\/')
     search = t['lesson_search'].format(n=n, total=total, t=d['title'])
     desc = plain(t['lesson_desc'].format(n=n, teaser=d['teaser']))
@@ -363,8 +375,10 @@ def lesson(lang, d):
 <div class="in">
 <h2>{t['dialog_h'].format(t=d['dlg_title'])}</h2>
 <p>{t['dialog_p']}</p>
-<button class="play" id="playAll" type="button">{t['play_all']}</button>
+<button class="play" id="playAll" type="button" aria-pressed="false">{t['play_all']}</button>
 <div class="dlg" id="dlg"></div>
+<audio id="lessonPlayer" preload="none" hidden></audio>
+<p id="audioStatus" class="note" role="status" style="position:fixed;bottom:1rem;left:1rem;right:1rem;margin:0;text-align:center;pointer-events:none"></p>
 </div>
 </section>
 
@@ -397,7 +411,7 @@ def lesson(lang, d):
 </div>
 </section>
 
-''' + JS.replace('__DATA__', data) + '\n</body>\n</html>\n'
+''' + JS.replace('__PLAYER__', PLAYER).replace('__DATA__', data) + '\n</body>\n</html>\n'
 
 def home(lang):
     t, Ls = T[lang], LESSONS[lang]
@@ -467,28 +481,31 @@ def home(lang):
 </html>
 '''
 
-out = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
-files = []
-for lang in ORDER:
-    d_out = os.path.join(out, T[lang]['dir'])
-    os.makedirs(d_out, exist_ok=True)
-    open(os.path.join(d_out, 'index.html'), 'w').write(home(lang))
-    for d in LESSONS[lang]:
-        open(os.path.join(d_out, f'lesson-{d["n"]:02d}.html'), 'w').write(lesson(lang, d))
-pages = ['index.html'] + [f'lesson-{n:02d}.html' for n in range(1, max(len(v) for v in LESSONS.values()) + 1)]
-sm = ''
-for p in pages:
-    alt = alternates(p)
-    links = ''.join(f'<xhtml:link rel="alternate" hreflang="{T[l]['html_lang']}" href="{u}"/>' for l, u in alt) if len(alt) > 1 else ''
-    sm += ''.join(f'<url><loc>{u}</loc>{links}</url>\n' for _, u in alt)
-open(f'{out}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-    + sm + '</urlset>\n')
-open(f'{out}/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n')
-counts = {l: len(LESSONS[l]) for l in ORDER}
-missing = [l for l in ORDER if counts[l] != counts['ru']]
-if missing:
-    # Not 'ok': every lesson must exist in every language before publishing.
-    print(f'ERROR: lesson counts differ: {counts}. Create the missing lesson files for {missing} '
-          f'(source/lessons_en/ and source/lessons_<code>/, see CLAUDE.md), then run gen.py again.')
-    sys.exit(1)
-print('ok', counts['ru'], ' '.join(f'{l} {counts[l]}' for l in ORDER[1:]))
+if __name__ == '__main__':
+    with open(os.path.join(HERE, 'audio_index.json'), encoding='utf-8') as f:
+        AUDIO = json.load(f)
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
+    files = []
+    for lang in ORDER:
+        d_out = os.path.join(out, T[lang]['dir'])
+        os.makedirs(d_out, exist_ok=True)
+        open(os.path.join(d_out, 'index.html'), 'w').write(home(lang))
+        for d in LESSONS[lang]:
+            open(os.path.join(d_out, f'lesson-{d["n"]:02d}.html'), 'w').write(lesson(lang, d))
+    pages = ['index.html'] + [f'lesson-{n:02d}.html' for n in range(1, max(len(v) for v in LESSONS.values()) + 1)]
+    sm = ''
+    for p in pages:
+        alt = alternates(p)
+        links = ''.join(f'<xhtml:link rel="alternate" hreflang="{T[l]['html_lang']}" href="{u}"/>' for l, u in alt) if len(alt) > 1 else ''
+        sm += ''.join(f'<url><loc>{u}</loc>{links}</url>\n' for _, u in alt)
+    open(f'{out}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        + sm + '</urlset>\n')
+    open(f'{out}/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n')
+    counts = {l: len(LESSONS[l]) for l in ORDER}
+    missing = [l for l in ORDER if counts[l] != counts['ru']]
+    if missing:
+        # Not 'ok': every lesson must exist in every language before publishing.
+        print(f'ERROR: lesson counts differ: {counts}. Create the missing lesson files for {missing} '
+              f'(source/lessons_en/ and source/lessons_<code>/, see CLAUDE.md), then run gen.py again.')
+        sys.exit(1)
+    print('ok', counts['ru'], ' '.join(f'{l} {counts[l]}' for l in ORDER[1:]))

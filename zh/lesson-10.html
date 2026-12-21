@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6c900">
-<meta name="claude:search" content="零基础免费英语课（中文讲解）共13课中的第10课：求助、健康和遇到问题。带音频和国际音标的句子、语法、对话和测验。页面设计成登机牌和机场指示牌的样子。">
+<meta name="claude:search" content="零基础免费英语课（中文讲解）共14课中的第10课：求助、健康和遇到问题。带音频和国际音标的句子、语法、对话和测验。页面设计成登机牌和机场指示牌的样子。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +138,7 @@ td b{color:var(--acc)}
 <ol class="route" id="route"></ol>
 </div>
 <div class="stub">
-<div><small>课</small><strong style="font-size:28px">10/13</strong></div>
+<div><small>课</small><strong style="font-size:28px">10/14</strong></div>
 <div><small>时长</small><strong>25 分钟</strong></div>
 <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
@@ -185,8 +185,10 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>对话：在药店</h2>
 <p>先完整听一遍，再一句一句听。第二遍时，大声读出黄色的句子：那是你说的话。</p>
-<button class="play" id="playAll" type="button">播放整段对话</button>
+<button class="play" id="playAll" type="button" aria-pressed="false">播放整段对话</button>
 <div class="dlg" id="dlg"></div>
+<audio id="lessonPlayer" preload="none" hidden></audio>
+<p id="audioStatus" class="note" role="status" style="position:fixed;bottom:1rem;left:1rem;right:1rem;margin:0;text-align:center;pointer-events:none"></p>
 </div>
 </section>
 
@@ -233,10 +235,10 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 10, "route": [[1, "你好，很高兴认识你"], [2, "数字、价格、时间和日期"], [3, "介绍自己：学习和工作"], [4, "在机场和路上"], [5, "课堂上：向老师提问"], [6, "酒店和公寓"], [7, "和同学、同事闲聊（small talk）"], [8, "学习和工作中的邮件与消息"], [9, "咖啡馆、商店和钱"], [10, "求助、健康和遇到问题"]], "snd": [["help", "清楚地说，开头带一点送气。", "Help! Call an ambulance!", "/hɛlp kɔl ən ˈæmbjələns/"], ["pharmacy", "药店。在美国也说 drugstore。", "Where is the pharmacy?", "/wɛr ɪz ðə ˈfɑrməsi/"], ["headache", "头痛。ch 读\"k\"。", "I have a headache.", "/aɪ hæv ə ˈhɛdeɪk/"], ["stomach", "胃、肚子。ch 读\"k\"：\"STUM-uk\"。", "My stomach hurts.", "/maɪ ˈstʌmək hɜrts/"], ["emergency", "紧急情况：危险的、需要马上求助的情况。", "It's an emergency.", "/ɪts ən ɪˈmɜrdʒənsi/"]], "phr": [["紧急", [["Help!", "hɛlp", "救命！"], ["Call an ambulance!", "kɔl ən ˈæmbjələns", "叫救护车！"], ["Call the police!", "kɔl ðə pəˈlis", "报警！"], ["It's an emergency.", "ɪts ən ɪˈmɜrdʒənsi", "这是紧急情况。"]]], ["身体感觉", [["I don't feel well.", "aɪ doʊnt fil wɛl", "我不舒服。"], ["I have a headache.", "aɪ hæv ə ˈhɛdeɪk", "我头痛。"], ["I have a fever.", "aɪ hæv ə ˈfivər", "我发烧了。"], ["My stomach hurts.", "maɪ ˈstʌmək hɜrts", "我肚子疼。"], ["I need a doctor.", "aɪ nid ə ˈdɑktər", "我需要看医生。"], ["I'm allergic to penicillin.", "aɪm əˈlɜrdʒɪk tə ˌpɛnəˈsɪlɪn", "我对青霉素过敏。（换成你的过敏原）"]]], ["在药店", [["Something for a cold, please.", "ˈsʌmθɪŋ fɔr ə koʊld pliz", "请给我治感冒的药。"], ["Do I need a prescription?", "du aɪ nid ə prɪˈskrɪpʃən", "需要处方吗？"], ["How often should I take it?", "haʊ ˈɔfən ʃʊd aɪ teɪk ɪt", "多久吃一次？"], ["Twice a day.", "twaɪs ə deɪ", "一天两次。"]]], ["丢东西和其他问题", [["I lost my passport.", "aɪ lɔst maɪ ˈpæspɔrt", "我的护照丢了。"], ["My bag was stolen.", "maɪ bæɡ wʌz ˈstoʊlən", "我的包被偷了。"], ["I'm lost. Can you help me?", "aɪm lɔst kæn ju hɛlp mi", "我迷路了。您能帮我吗？"], ["Where is the embassy?", "wɛr ɪz ði ˈɛmbəsi", "大使馆在哪里？"]]]], "dlg": [["b", "你", "Hi. I don't feel well. I have a headache and a fever.", "你好。我不舒服，头痛，还发烧。"], ["a", "药剂师", "I see. Are you allergic to anything?", "明白了。您对什么过敏吗？"], ["b", "你", "No, I'm not.", "没有。"], ["a", "药剂师", "You can take this. Two tablets, twice a day, with food.", "您可以吃这个。一次两片，一天两次，饭时服用。"], ["b", "你", "Sorry, could you write it down, please?", "对不起，您能帮我写下来吗？"], ["a", "药剂师", "Sure. And you should rest. If the fever doesn't go down, you must see a doctor.", "当然。您最好多休息。如果还不退烧，一定要去看医生。"], ["b", "你", "Do I need a prescription?", "需要处方吗？"], ["a", "药剂师", "No, you don't. That's eight dollars.", "不需要。一共八美元。"], ["b", "你", "Thank you so much.", "非常感谢。"]], "qz": [["美国的急救电话是……", ["112", "911", "03"], 1], ["\"我头痛\"", ["I have a headache.", "My head is ache.", "I am headache."], 0], ["\"You should rest\" 的意思是……", ["你最好休息一下", "你必须离开", "你休息过了"], 0], ["\"You mustn't…\" 的意思是……", ["不必", "禁止", "可以"], 1], ["你的护照丢了：", ["I lost my passport.", "My passport is lose.", "I losed passport."], 0], ["怎么问需不需要处方？", ["Do I need a prescription?", "Need recipe?", "Where prescription?"], 0], ["\"Twice a day\" 的意思是……", ["一天一次", "一天两次", "隔天一次"], 1], ["你迷路了：", ["I'm lost. Can you help me?", "I am lose.", "Where I am lost?"], 0]], "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。"}},T=D.t;
+const D={"n": 10, "route": [[1, "你好，很高兴认识你"], [2, "数字、价格、时间和日期"], [3, "介绍自己：学习和工作"], [4, "在机场和路上"], [5, "课堂上：向老师提问"], [6, "酒店和公寓"], [7, "和同学、同事闲聊（small talk）"], [8, "学习和工作中的邮件与消息"], [9, "咖啡馆、商店和钱"], [10, "求助、健康和遇到问题"]], "snd": [["help", "清楚地说，开头带一点送气。", "Help! Call an ambulance!", "/hɛlp kɔl ən ˈæmbjələns/"], ["pharmacy", "药店。在美国也说 drugstore。", "Where is the pharmacy?", "/wɛr ɪz ðə ˈfɑrməsi/"], ["headache", "头痛。ch 读\"k\"。", "I have a headache.", "/aɪ hæv ə ˈhɛdeɪk/"], ["stomach", "胃、肚子。ch 读\"k\"：\"STUM-uk\"。", "My stomach hurts.", "/maɪ ˈstʌmək hɜrts/"], ["emergency", "紧急情况：危险的、需要马上求助的情况。", "It's an emergency.", "/ɪts ən ɪˈmɜrdʒənsi/"]], "phr": [["紧急", [["Help!", "hɛlp", "救命！"], ["Call an ambulance!", "kɔl ən ˈæmbjələns", "叫救护车！"], ["Call the police!", "kɔl ðə pəˈlis", "报警！"], ["It's an emergency.", "ɪts ən ɪˈmɜrdʒənsi", "这是紧急情况。"]]], ["身体感觉", [["I don't feel well.", "aɪ doʊnt fil wɛl", "我不舒服。"], ["I have a headache.", "aɪ hæv ə ˈhɛdeɪk", "我头痛。"], ["I have a fever.", "aɪ hæv ə ˈfivər", "我发烧了。"], ["My stomach hurts.", "maɪ ˈstʌmək hɜrts", "我肚子疼。"], ["I need a doctor.", "aɪ nid ə ˈdɑktər", "我需要看医生。"], ["I'm allergic to penicillin.", "aɪm əˈlɜrdʒɪk tə ˌpɛnəˈsɪlɪn", "我对青霉素过敏。（换成你的过敏原）"]]], ["在药店", [["Something for a cold, please.", "ˈsʌmθɪŋ fɔr ə koʊld pliz", "请给我治感冒的药。"], ["Do I need a prescription?", "du aɪ nid ə prɪˈskrɪpʃən", "需要处方吗？"], ["How often should I take it?", "haʊ ˈɔfən ʃʊd aɪ teɪk ɪt", "多久吃一次？"], ["Twice a day.", "twaɪs ə deɪ", "一天两次。"]]], ["丢东西和其他问题", [["I lost my passport.", "aɪ lɔst maɪ ˈpæspɔrt", "我的护照丢了。"], ["My bag was stolen.", "maɪ bæɡ wʌz ˈstoʊlən", "我的包被偷了。"], ["I'm lost. Can you help me?", "aɪm lɔst kæn ju hɛlp mi", "我迷路了。您能帮我吗？"], ["Where is the embassy?", "wɛr ɪz ði ˈɛmbəsi", "大使馆在哪里？"]]]], "dlg": [["b", "你", "Hi. I don't feel well. I have a headache and a fever.", "你好。我不舒服，头痛，还发烧。"], ["a", "药剂师", "I see. Are you allergic to anything?", "明白了。您对什么过敏吗？"], ["b", "你", "No, I'm not.", "没有。"], ["a", "药剂师", "You can take this. Two tablets, twice a day, with food.", "您可以吃这个。一次两片，一天两次，饭时服用。"], ["b", "你", "Sorry, could you write it down, please?", "对不起，您能帮我写下来吗？"], ["a", "药剂师", "Sure. And you should rest. If the fever doesn't go down, you must see a doctor.", "当然。您最好多休息。如果还不退烧，一定要去看医生。"], ["b", "你", "Do I need a prescription?", "需要处方吗？"], ["a", "药剂师", "No, you don't. That's eight dollars.", "不需要。一共八美元。"], ["b", "你", "Thank you so much.", "非常感谢。"]], "qz": [["美国的急救电话是……", ["112", "911", "03"], 1], ["\"我头痛\"", ["I have a headache.", "My head is ache.", "I am headache."], 0], ["\"You should rest\" 的意思是……", ["你最好休息一下", "你必须离开", "你休息过了"], 0], ["\"You mustn't…\" 的意思是……", ["不必", "禁止", "可以"], 1], ["你的护照丢了：", ["I lost my passport.", "My passport is lose.", "I losed passport."], 0], ["怎么问需不需要处方？", ["Do I need a prescription?", "Need recipe?", "Where prescription?"], 0], ["\"Twice a day\" 的意思是……", ["一天一次", "一天两次", "隔天一次"], 1], ["你迷路了：", ["I'm lost. Can you help me?", "I am lose.", "Where I am lost?"], 0]], "audio": {"url": "../audio/lesson-10-36d33830a0c3.mp3", "clips": {"Help! Call an ambulance!": [0.0, 2.229], "Where is the pharmacy?": [2.449, 4.156], "I have a headache.": [4.376, 5.862], "My stomach hurts.": [6.082, 7.766], "It's an emergency.": [7.986, 9.495], "Help!": [9.715, 10.516], "Call an ambulance!": [10.736, 12.629], "Call the police!": [12.849, 14.277], "I don't feel well.": [14.497, 16.111], "I have a fever.": [16.331, 17.84], "I need a doctor.": [18.06, 19.511], "I'm allergic to penicillin.": [19.731, 21.705], "Something for a cold, please.": [21.925, 24.863], "Do I need a prescription?": [25.083, 26.929], "How often should I take it?": [27.149, 29.088], "Twice a day.": [29.308, 30.631], "I lost my passport.": [30.851, 32.86], "My bag was stolen.": [33.08, 34.659], "I'm lost. Can you help me?": [34.879, 37.12], "Where is the embassy?": [37.34, 39.186], "Hi. I don't feel well. I have a headache and a fever.": [39.406, 43.446], "I see. Are you allergic to anything?": [43.666, 46.592], "No, I'm not.": [46.812, 48.078], "You can take this. Two tablets, twice a day, with food.": [48.298, 52.605], "Sorry, could you write it down, please?": [52.825, 56.076], "Sure. And you should rest. If the fever doesn't go down, you must see a doctor.": [56.296, 62.24], "No, you don't. That's eight dollars.": [64.526, 67.383], "Thank you so much.": [67.603, 69.298]}, "dialog": [39.406, 69.518], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。"}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const btn=t=>`<button class="say" type="button" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
+const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
@@ -255,14 +257,56 @@ $('reset').addEventListener('click',()=>{st={a:{}};draw()});
 window.claude?.hot?.snapshot(()=>st);
 const start=d=>{if(d&&d.a)st=d;draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-let voice=null;
-const pick=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/Google|Samantha|Natural/i.test(x.name))||v.find(x=>/^en-(US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
-if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
-const speak=(t,b,rate=.85)=>new Promise(res=>{
-try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;
-if(b)b.classList.add('on');u.onend=u.onerror=()=>{if(b)b.classList.remove('on');res()};speechSynthesis.speak(u)}catch(e){if(b)b.classList.remove('on');res()}});
-document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;try{speechSynthesis.cancel()}catch(x){}speak(b.dataset.say,b)});
-$('playAll').addEventListener('click',async()=>{try{speechSynthesis.cancel()}catch(x){}for(const b of document.querySelectorAll('#dlg .say')){await speak(b.dataset.say,b,.9)}});
+const player = $('lessonPlayer');
+const audioStatus = $('audioStatus');
+const all = $('playAll');
+let active = null, frame = 0;
+const stop = () => {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  if (active) {
+    active.button.classList.remove('on');
+    active.button.setAttribute('aria-pressed','false');
+  }
+  active = null;
+  player.pause();
+};
+const fail = token => {
+  if (active !== token) return;
+  stop();
+  audioStatus.textContent = D.audio.error;
+};
+const check = () => {
+  if (!active) return;
+  if (player.currentTime >= active.end || player.ended) stop();
+  else if (!player.paused && !frame) frame = requestAnimationFrame(() => { frame = 0; check(); });
+};
+const play = (range, button) => {
+  if (active?.button === button) { stop(); return; }
+  stop();
+  audioStatus.textContent = '';
+  if (!range) { audioStatus.textContent = D.audio.error; return; }
+  const [begin,end] = range;
+  const token = {end,button};
+  active = token;
+  button.classList.add('on');
+  button.setAttribute('aria-pressed','true');
+  try {
+    if (!player.src) player.src = D.audio.url;
+    player.currentTime = begin;
+    Promise.resolve(player.play()).catch(() => fail(token));
+  } catch { fail(token); }
+};
+player.addEventListener('playing',check);
+player.addEventListener('timeupdate',check);
+player.addEventListener('ended',stop);
+player.addEventListener('error',() => fail(active));
+document.addEventListener('click',e => {
+  const b = e.target.closest('.say');
+  if (b) play(Object.hasOwn(D.audio.clips,b.dataset.say) ? D.audio.clips[b.dataset.say] : null,b);
+});
+all.addEventListener('click',() => play(D.audio.dialog,all));
+
 }
 </script>
 </body>

@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6c900">
-<meta name="claude:search" content="Урок 13 из 13 курса английского с нуля, объяснения на русском: Планы и договорённости: be going to. Фразы с озвучкой и транскрипцией русскими буквами, грамматика, диалог и тест. Оформлен как посадочный талон и табло аэропорта.">
+<meta name="claude:search" content="Урок 13 из 14 курса английского с нуля, объяснения на русском: Планы и договорённости: be going to. Фразы с озвучкой и транскрипцией русскими буквами, грамматика, диалог и тест. Оформлен как посадочный талон и табло аэропорта.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +138,7 @@ td b{color:var(--acc)}
 <ol class="route" id="route"></ol>
 </div>
 <div class="stub">
-<div><small>Урок</small><strong style="font-size:28px">13/13</strong></div>
+<div><small>Урок</small><strong style="font-size:28px">13/14</strong></div>
 <div><small>Время</small><strong>25 мин</strong></div>
 <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
@@ -185,8 +185,10 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Диалог: после лекции: записаться к профессору</h2>
 <p>Прослушай целиком, потом по одной реплике. На второй раз читай вслух за себя (жёлтые реплики).</p>
-<button class="play" id="playAll" type="button">Прослушать весь диалог</button>
+<button class="play" id="playAll" type="button" aria-pressed="false">Прослушать весь диалог</button>
 <div class="dlg" id="dlg"></div>
+<audio id="lessonPlayer" preload="none" hidden></audio>
+<p id="audioStatus" class="note" role="status" style="position:fixed;bottom:1rem;left:1rem;right:1rem;margin:0;text-align:center;pointer-events:none"></p>
 </div>
 </section>
 
@@ -215,19 +217,19 @@ td b{color:var(--acc)}
 
 <section class="band next" id="next">
 <div class="in">
-<span class="gate">Это самый новый урок</span>
-<h2>Следующий урок появится завтра</h2>
-<p class="lead">Новый урок добавляется каждый день утром. А пока повтори фразы этого урока вслух и пройди тест ещё раз.</p>
-<div class="pager"><a href="lesson-12.html">← Урок 12</a><a href="index.html">Все уроки</a></div>
+<span class="gate">Следующий урок 14</span>
+<h2>Транспорт в городе: такси, метро и дорога</h2>
+<p class="lead">Спрашиваем дорогу, пересаживаемся в метро и просим водителя остановиться.</p>
+<div class="pager"><a href="lesson-12.html">← Урок 12</a><a href="index.html">Все уроки</a><a class="go" href="lesson-14.html">Урок 14 →</a></div>
 </div>
 </section>
 
 <script>
 {
-const D={"n": 13, "route": [[11, "Мой день и привычки"], [12, "Прямо сейчас: звонки и видеосвязь"], [13, "Планы и договорённости: be going to"]], "snd": [["going to → gonna", "В разговоре американцы говорят «ганэ» вместо «гоуин ту». Пишут полностью: going to.", "I'm going to study tonight.", "(айм ганэ стади тэнайт)"], ["office hours", "Часы, когда преподаватель принимает студентов. В hours буква h не читается: «ауэз».", "When are your office hours?", "(уэн а ёр офис ауэз)"], ["Thursday", "Звук th: кончик языка между зубами, выдох. Не путай Thursday (четверг) и Tuesday (вторник, «тьюздэй»).", "I'm free on Thursday.", "(айм фри он сёрздэй)"], ["appointment", "Встреча по записи (к врачу, преподавателю). Ударение на «пойнт».", "I'd like to make an appointment.", "(айд лайк ту мэйк эн эпойнтмэнт)"]], "phr": [["Планы (be going to)", [["I'm going to study tonight.", "айм гоуин ту стади тунайт", "Сегодня вечером я собираюсь заниматься."], ["We're going to visit Boston this weekend.", "уиэ гоуин ту визит бостон зис уикэнд", "В эти выходные мы собираемся съездить в Бостон."], ["What are you going to do this summer?", "уот а ю гоуин ту ду зис самэ", "Что ты собираешься делать этим летом?"], ["I'm not going to take that class.", "айм нот гоуин ту тэйк зэт клэс", "Я не собираюсь брать этот курс."], ["It's going to rain.", "итс гоуин ту рэйн", "Сейчас пойдёт дождь (судя по тучам)."]]], ["Договорённости (Present Continuous)", [["I'm meeting my advisor on Monday.", "айм митин май эдвайзэ он мандэй", "В понедельник я встречаюсь с научным руководителем."], ["What are you doing this weekend?", "уот а ю дуин зис уикэнд", "Что ты делаешь в эти выходные?"], ["I'm flying to London on Friday.", "айм флайин ту ландэн он фрайдэй", "В пятницу я лечу в Лондон."], ["We're having dinner at seven.", "уиэ хэвин динэ эт сэвэн", "Мы ужинаем в семь (договорились)."], ["Are you doing anything tonight?", "а ю дуин эницин тунайт", "У тебя есть планы на вечер?"]]], ["Записаться на office hours", [["When are your office hours?", "уэн а ёр офис ауэз", "Когда у вас приёмные часы?"], ["Could I come to your office hours?", "куд ай кам ту ёр офис ауэз", "Можно прийти к вам в приёмные часы?"], ["I have a question about the assignment.", "ай хэв э куэсчн эбаут зи эсайнмэнт", "У меня вопрос по заданию."], ["Are you free on Thursday afternoon?", "а ю фри он сёрздэй афтэнун", "Вы свободны в четверг днём?"], ["Does 3 p.m. work for you?", "даз сри пи эм уёрк фо ю", "Вам подходит три часа дня?"]]], ["Перенести и подтвердить", [["Can we reschedule?", "кэн уи рискэджул", "Можно перенести встречу?"], ["Something came up.", "самсин кэйм ап", "У меня кое-что случилось (непредвиденное)."], ["Let's meet at the library.", "лэтс мит эт зэ лайбрэри", "Давай встретимся в библиотеке."], ["See you on Thursday!", "си ю он сёрздэй", "До встречи в четверг!"]]]], "dlg": [["b", "Ты", "Excuse me, Professor Lee. Do you have a minute?", "Извините, профессор Ли. У вас есть минутка?"], ["a", "Профессор", "Sure, Anna. What's up?", "Конечно, Анна. Что такое?"], ["b", "Ты", "I have a question about the essay. Could I come to your office hours?", "У меня вопрос по эссе. Можно прийти к вам в приёмные часы?"], ["a", "Профессор", "Of course. My office hours are on Tuesdays and Thursdays, from two to four.", "Конечно. Мои приёмные часы по вторникам и четвергам, с двух до четырёх."], ["b", "Ты", "I'm flying to New York on Tuesday. Are you free on Thursday at three?", "Во вторник я лечу в Нью-Йорк. Вы свободны в четверг в три?"], ["a", "Профессор", "Thursday at three works. What are you going to write about?", "Четверг в три подходит. О чём ты собираешься писать?"], ["b", "Ты", "I'm going to write about language and travel.", "Я собираюсь писать о языке и путешествиях."], ["a", "Профессор", "Sounds interesting. Please bring your outline.", "Звучит интересно. Принеси, пожалуйста, план эссе."], ["b", "Ты", "Great, thank you! See you on Thursday.", "Отлично, спасибо! До встречи в четверг."]], "qz": [["«Сегодня вечером я собираюсь заниматься»", ["I going to study tonight.", "I'm going to study tonight.", "I go to studying tonight."], 1], ["Договорённость в календаре: «В понедельник я встречаюсь с руководителем»", ["I meet my advisor on Monday.", "I'm meeting my advisor on Monday.", "I meeting my advisor on Monday."], 1], ["Look at those clouds! It ___ rain.", ["is going to", "goes to", "going"], 0], ["Как спросить преподавателя о приёмных часах?", ["When are your office hours?", "When is your office time hours?", "What hours you office?"], 0], ["«Can we reschedule?» значит…", ["Можно перенести встречу?", "Можно составить расписание?", "Можно отменить курс?"], 0], ["Как спросить о планах на выходные?", ["What do you do this weekend?", "What are you doing this weekend?", "What you doing this weekend?"], 1], ["«Does 3 p.m. work for you?» Время подходит. Ответ:", ["Yes, 3 p.m. works for me.", "Yes, I work at 3 p.m.", "Yes, it working."], 0], ["Отрицание: She ___ going to take that class.", ["not", "isn't", "doesn't"], 1]], "t": {"listen": "Послушать", "this_lesson": "этот урок", "tr": ["[", "]"], "right": "Верно!", "correct": "Правильно: ", "answered": "Отвечено {d} из {t}.", "v_all": "Отлично, все верно! Можно идти дальше.", "v_good": "Хорошо! Повтори фразы, где ошиблась.", "v_again": "Повтори фразы урока и пройди тест ещё раз."}},T=D.t;
+const D={"n": 13, "route": [[11, "Мой день и привычки"], [12, "Прямо сейчас: звонки и видеосвязь"], [13, "Планы и договорённости: be going to"], [14, "Транспорт в городе: такси, метро и дорога"]], "snd": [["going to → gonna", "В разговоре американцы говорят «ганэ» вместо «гоуин ту». Пишут полностью: going to.", "I'm going to study tonight.", "(айм ганэ стади тэнайт)"], ["office hours", "Часы, когда преподаватель принимает студентов. В hours буква h не читается: «ауэз».", "When are your office hours?", "(уэн а ёр офис ауэз)"], ["Thursday", "Звук th: кончик языка между зубами, выдох. Не путай Thursday (четверг) и Tuesday (вторник, «тьюздэй»).", "I'm free on Thursday.", "(айм фри он сёрздэй)"], ["appointment", "Встреча по записи (к врачу, преподавателю). Ударение на «пойнт».", "I'd like to make an appointment.", "(айд лайк ту мэйк эн эпойнтмэнт)"]], "phr": [["Планы (be going to)", [["I'm going to study tonight.", "айм гоуин ту стади тунайт", "Сегодня вечером я собираюсь заниматься."], ["We're going to visit Boston this weekend.", "уиэ гоуин ту визит бостон зис уикэнд", "В эти выходные мы собираемся съездить в Бостон."], ["What are you going to do this summer?", "уот а ю гоуин ту ду зис самэ", "Что ты собираешься делать этим летом?"], ["I'm not going to take that class.", "айм нот гоуин ту тэйк зэт клэс", "Я не собираюсь брать этот курс."], ["It's going to rain.", "итс гоуин ту рэйн", "Сейчас пойдёт дождь (судя по тучам)."]]], ["Договорённости (Present Continuous)", [["I'm meeting my advisor on Monday.", "айм митин май эдвайзэ он мандэй", "В понедельник я встречаюсь с научным руководителем."], ["What are you doing this weekend?", "уот а ю дуин зис уикэнд", "Что ты делаешь в эти выходные?"], ["I'm flying to London on Friday.", "айм флайин ту ландэн он фрайдэй", "В пятницу я лечу в Лондон."], ["We're having dinner at seven.", "уиэ хэвин динэ эт сэвэн", "Мы ужинаем в семь (договорились)."], ["Are you doing anything tonight?", "а ю дуин эницин тунайт", "У тебя есть планы на вечер?"]]], ["Записаться на office hours", [["When are your office hours?", "уэн а ёр офис ауэз", "Когда у вас приёмные часы?"], ["Could I come to your office hours?", "куд ай кам ту ёр офис ауэз", "Можно прийти к вам в приёмные часы?"], ["I have a question about the assignment.", "ай хэв э куэсчн эбаут зи эсайнмэнт", "У меня вопрос по заданию."], ["Are you free on Thursday afternoon?", "а ю фри он сёрздэй афтэнун", "Вы свободны в четверг днём?"], ["Does 3 p.m. work for you?", "даз сри пи эм уёрк фо ю", "Вам подходит три часа дня?"]]], ["Перенести и подтвердить", [["Can we reschedule?", "кэн уи рискэджул", "Можно перенести встречу?"], ["Something came up.", "самсин кэйм ап", "У меня кое-что случилось (непредвиденное)."], ["Let's meet at the library.", "лэтс мит эт зэ лайбрэри", "Давай встретимся в библиотеке."], ["See you on Thursday!", "си ю он сёрздэй", "До встречи в четверг!"]]]], "dlg": [["b", "Ты", "Excuse me, Professor Lee. Do you have a minute?", "Извините, профессор Ли. У вас есть минутка?"], ["a", "Профессор", "Sure, Anna. What's up?", "Конечно, Анна. Что такое?"], ["b", "Ты", "I have a question about the essay. Could I come to your office hours?", "У меня вопрос по эссе. Можно прийти к вам в приёмные часы?"], ["a", "Профессор", "Of course. My office hours are on Tuesdays and Thursdays, from two to four.", "Конечно. Мои приёмные часы по вторникам и четвергам, с двух до четырёх."], ["b", "Ты", "I'm flying to New York on Tuesday. Are you free on Thursday at three?", "Во вторник я лечу в Нью-Йорк. Вы свободны в четверг в три?"], ["a", "Профессор", "Thursday at three works. What are you going to write about?", "Четверг в три подходит. О чём ты собираешься писать?"], ["b", "Ты", "I'm going to write about language and travel.", "Я собираюсь писать о языке и путешествиях."], ["a", "Профессор", "Sounds interesting. Please bring your outline.", "Звучит интересно. Принеси, пожалуйста, план эссе."], ["b", "Ты", "Great, thank you! See you on Thursday.", "Отлично, спасибо! До встречи в четверг."]], "qz": [["«Сегодня вечером я собираюсь заниматься»", ["I going to study tonight.", "I'm going to study tonight.", "I go to studying tonight."], 1], ["Договорённость в календаре: «В понедельник я встречаюсь с руководителем»", ["I meet my advisor on Monday.", "I'm meeting my advisor on Monday.", "I meeting my advisor on Monday."], 1], ["Look at those clouds! It ___ rain.", ["is going to", "goes to", "going"], 0], ["Как спросить преподавателя о приёмных часах?", ["When are your office hours?", "When is your office time hours?", "What hours you office?"], 0], ["«Can we reschedule?» значит…", ["Можно перенести встречу?", "Можно составить расписание?", "Можно отменить курс?"], 0], ["Как спросить о планах на выходные?", ["What do you do this weekend?", "What are you doing this weekend?", "What you doing this weekend?"], 1], ["«Does 3 p.m. work for you?» Время подходит. Ответ:", ["Yes, 3 p.m. works for me.", "Yes, I work at 3 p.m.", "Yes, it working."], 0], ["Отрицание: She ___ going to take that class.", ["not", "isn't", "doesn't"], 1]], "audio": {"url": "audio/lesson-13-8a21355ff078.mp3", "clips": {"I'm going to study tonight.": [0.0, 2.067], "When are your office hours?": [2.287, 4.272], "I'm free on Thursday.": [4.492, 6.524], "I'd like to make an appointment.": [6.744, 8.718], "We're going to visit Boston this weekend.": [8.938, 12.003], "What are you going to do this summer?": [12.223, 14.58], "I'm not going to take that class.": [14.8, 17.191], "It's going to rain.": [17.411, 18.991], "I'm meeting my advisor on Monday.": [19.211, 21.718], "What are you doing this weekend?": [21.938, 24.063], "I'm flying to London on Friday.": [24.283, 26.64], "We're having dinner at seven.": [26.86, 28.973], "Are you doing anything tonight?": [29.193, 31.353], "Could I come to your office hours?": [31.573, 33.86], "I have a question about the assignment.": [34.08, 36.541], "Are you free on Thursday afternoon?": [36.761, 39.501], "Does 3 p.m. work for you?": [39.721, 42.31], "Can we reschedule?": [42.53, 43.993], "Something came up.": [44.213, 45.653], "Let's meet at the library.": [45.873, 47.917], "See you on Thursday!": [48.137, 49.959], "Excuse me, Professor Lee. Do you have a minute?": [50.179, 53.674], "Sure, Anna. What's up?": [53.894, 55.961], "I have a question about the essay. Could I come to your office hours?": [56.181, 60.581], "Of course. My office hours are on Tuesdays and Thursdays, from two to four.": [60.801, 66.687], "I'm flying to New York on Tuesday. Are you free on Thursday at three?": [66.907, 71.969], "Thursday at three works. What are you going to write about?": [72.189, 76.009], "I'm going to write about language and travel.": [76.229, 78.958], "Sounds interesting. Please bring your outline.": [79.178, 82.614], "Great, thank you! See you on Thursday.": [82.834, 85.714]}, "dialog": [50.179, 85.934], "error": "Не удалось воспроизвести запись. Проверь подключение и попробуй снова."}, "t": {"listen": "Послушать", "this_lesson": "этот урок", "tr": ["[", "]"], "right": "Верно!", "correct": "Правильно: ", "answered": "Отвечено {d} из {t}.", "v_all": "Отлично, все верно! Можно идти дальше.", "v_good": "Хорошо! Повтори фразы, где ошиблась.", "v_again": "Повтори фразы урока и пройди тест ещё раз."}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const btn=t=>`<button class="say" type="button" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
+const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
@@ -246,14 +248,56 @@ $('reset').addEventListener('click',()=>{st={a:{}};draw()});
 window.claude?.hot?.snapshot(()=>st);
 const start=d=>{if(d&&d.a)st=d;draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-let voice=null;
-const pick=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/Google|Samantha|Natural/i.test(x.name))||v.find(x=>/^en-(US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
-if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
-const speak=(t,b,rate=.85)=>new Promise(res=>{
-try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;
-if(b)b.classList.add('on');u.onend=u.onerror=()=>{if(b)b.classList.remove('on');res()};speechSynthesis.speak(u)}catch(e){if(b)b.classList.remove('on');res()}});
-document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;try{speechSynthesis.cancel()}catch(x){}speak(b.dataset.say,b)});
-$('playAll').addEventListener('click',async()=>{try{speechSynthesis.cancel()}catch(x){}for(const b of document.querySelectorAll('#dlg .say')){await speak(b.dataset.say,b,.9)}});
+const player = $('lessonPlayer');
+const audioStatus = $('audioStatus');
+const all = $('playAll');
+let active = null, frame = 0;
+const stop = () => {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  if (active) {
+    active.button.classList.remove('on');
+    active.button.setAttribute('aria-pressed','false');
+  }
+  active = null;
+  player.pause();
+};
+const fail = token => {
+  if (active !== token) return;
+  stop();
+  audioStatus.textContent = D.audio.error;
+};
+const check = () => {
+  if (!active) return;
+  if (player.currentTime >= active.end || player.ended) stop();
+  else if (!player.paused && !frame) frame = requestAnimationFrame(() => { frame = 0; check(); });
+};
+const play = (range, button) => {
+  if (active?.button === button) { stop(); return; }
+  stop();
+  audioStatus.textContent = '';
+  if (!range) { audioStatus.textContent = D.audio.error; return; }
+  const [begin,end] = range;
+  const token = {end,button};
+  active = token;
+  button.classList.add('on');
+  button.setAttribute('aria-pressed','true');
+  try {
+    if (!player.src) player.src = D.audio.url;
+    player.currentTime = begin;
+    Promise.resolve(player.play()).catch(() => fail(token));
+  } catch { fail(token); }
+};
+player.addEventListener('playing',check);
+player.addEventListener('timeupdate',check);
+player.addEventListener('ended',stop);
+player.addEventListener('error',() => fail(active));
+document.addEventListener('click',e => {
+  const b = e.target.closest('.say');
+  if (b) play(Object.hasOwn(D.audio.clips,b.dataset.say) ? D.audio.clips[b.dataset.say] : null,b);
+});
+all.addEventListener('click',() => play(D.audio.dialog,all));
+
 }
 </script>
 </body>

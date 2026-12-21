@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6c900">
-<meta name="claude:search" content="Lección 8 de 13 de un curso gratis de inglés desde cero, con explicaciones en español: Correos y mensajes para estudiar y trabajar. Frases con audio y pronunciación en AFI, gramática, diálogo y test. Diseño de tarjeta de embarque y cartel de aeropuerto.">
+<meta name="claude:search" content="Lección 8 de 14 de un curso gratis de inglés desde cero, con explicaciones en español: Correos y mensajes para estudiar y trabajar. Frases con audio y pronunciación en AFI, gramática, diálogo y test. Diseño de tarjeta de embarque y cartel de aeropuerto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +138,7 @@ td b{color:var(--acc)}
 <ol class="route" id="route"></ol>
 </div>
 <div class="stub">
-<div><small>Lección</small><strong style="font-size:28px">8/13</strong></div>
+<div><small>Lección</small><strong style="font-size:28px">8/14</strong></div>
 <div><small>Tiempo</small><strong>25 min</strong></div>
 <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
@@ -185,8 +185,10 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Diálogo: correos con un profesor</h2>
 <p>Escucha el diálogo completo y luego frase por frase. La segunda vez, lee en voz alta las frases amarillas: son las tuyas.</p>
-<button class="play" id="playAll" type="button">Escuchar todo el diálogo</button>
+<button class="play" id="playAll" type="button" aria-pressed="false">Escuchar todo el diálogo</button>
 <div class="dlg" id="dlg"></div>
+<audio id="lessonPlayer" preload="none" hidden></audio>
+<p id="audioStatus" class="note" role="status" style="position:fixed;bottom:1rem;left:1rem;right:1rem;margin:0;text-align:center;pointer-events:none"></p>
 </div>
 </section>
 
@@ -224,10 +226,10 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 8, "route": [[1, "Saludos y presentaciones"], [2, "Números, precios, hora y fechas"], [3, "Sobre mí: estudios y trabajo"], [4, "En el aeropuerto y de camino"], [5, "En clase: preguntas al profesor"], [6, "Hoteles y pisos"], [7, "Small talk con compañeros de clase y de trabajo"], [8, "Correos y mensajes para estudiar y trabajar"], [9, "Cafeterías, tiendas y dinero"], [10, "Ayuda, salud y problemas"]], "snd": [["1. Saludo", "A un profesor: Dear + título + apellido. A un compañero: Hi + nombre.", "Dear Professor Smith,", "/dɪr prəˈfɛsər smɪθ/"], ["2. Introducción", "Una frase amable y el motivo del correo.", "I hope you are well. I'm writing to ask about the assignment.", "/aɪ hoʊp ju ɑr wɛl. aɪm ˈraɪtɪŋ tə æsk əˈbaʊt ði əˈsaɪnmənt/"], ["3. Petición", "Pide con suavidad, con could o would it be possible.", "Could you please send me the slides?", "/kʊd ju pliz sɛnd mi ðə slaɪdz/"], ["4. Agradecimiento", "Da las gracias de antemano.", "Thank you in advance.", "/ˈθæŋk ju ɪn ədˈvæns/"], ["5. Firma", "Best regards y tu nombre.", "Best regards, Anna", "/bɛst rɪˈɡɑrdz ˈænə/"]], "phr": [["Inicio", [["Dear Professor Smith,", "dɪr prəˈfɛsər smɪθ", "Estimado profesor Smith: (formal)"], ["Hi Tom,", "haɪ tɑm", "Hola, Tom: (a un compañero)"], ["I hope you are well.", "aɪ hoʊp ju ɑr wɛl", "Espero que se encuentre bien."], ["I'm writing to ask about…", "aɪm ˈraɪtɪŋ tə æsk əˈbaʊt", "Le escribo para preguntar sobre…"]]], ["Petición", [["Could you please send me…?", "kʊd ju pliz sɛnd mi", "¿Podría enviarme…?"], ["Would it be possible to meet on Tuesday?", "wʊd ɪt bi ˈpɑsəbəl tə mit ɑn ˈtuzdeɪ", "¿Sería posible reunirnos el martes? (muy educado)"], ["Could I have an extension?", "kʊd aɪ hæv ən ɪkˈstɛnʃən", "¿Podría tener una prórroga? (más tiempo antes de la entrega)"], ["I would appreciate your help.", "aɪ wʊd əˈpriʃiˌeɪt jɔr hɛlp", "Le agradecería su ayuda."]]], ["Adjuntos y respuestas", [["Please find attached my assignment.", "pliz faɪnd əˈtætʃt maɪ əˈsaɪnmənt", "Le adjunto mi tarea."], ["Sorry for the late reply.", "ˈsɑri fɔr ðə leɪt rɪˈplaɪ", "Perdone la tardanza en responder."], ["Thank you for your email.", "ˈθæŋk ju fɔr jɔr ˈimeɪl", "Gracias por su correo."], ["Please let me know.", "pliz lɛt mi noʊ", "Por favor, avíseme."]]], ["Final del correo", [["Thank you in advance.", "ˈθæŋk ju ɪn ədˈvæns", "Gracias de antemano."], ["Looking forward to hearing from you.", "ˈlʊkɪŋ ˈfɔrwərd tə ˈhɪrɪŋ frʌm ju", "Quedo a la espera de su respuesta."], ["Best regards, Anna", "bɛst rɪˈɡɑrdz ˈænə", "Saludos cordiales, Anna"]]], ["Mensajes cortos", [["Sounds good!", "saʊndz ɡʊd", "¡Me parece bien! / ¡Vale!"], ["No problem.", "noʊ ˈprɑbləm", "No hay problema."], ["I'll be five minutes late.", "aɪl bi faɪv ˈmɪnɪts leɪt", "Llegaré cinco minutos tarde."], ["Thanks!", "θæŋks", "¡Gracias!"]]]], "dlg": [["b", "Tú (correo)", "Dear Professor Smith, I hope you are well. I'm writing to ask about the essay.", "Estimado profesor Smith: espero que se encuentre bien. Le escribo por el ensayo."], ["b", "Tú (correo)", "I was sick this week. Could I have an extension until Monday?", "Esta semana estuve enferma. ¿Podría tener una prórroga hasta el lunes?"], ["b", "Tú (correo)", "Thank you in advance. Best regards, Anna", "Gracias de antemano. Saludos cordiales, Anna"], ["a", "Profesor (respuesta)", "Dear Anna, thank you for your email. Yes, Monday is fine.", "Querida Anna: gracias por tu correo. Sí, el lunes está bien."], ["a", "Profesor (respuesta)", "I hope you feel better. Best, John Smith", "Espero que te mejores. Un saludo, John Smith"], ["b", "Tú (correo)", "Thank you very much! Please find attached my essay. Best regards, Anna", "¡Muchas gracias! Le adjunto mi ensayo. Saludos cordiales, Anna"]], "qz": [["¿Cómo empiezas un correo a un profesor?", ["Hey Smith!", "Dear Professor Smith,", "Hello, teacher"], 1], ["\"Please find attached…\" significa…", ["Por favor, encuéntreme", "Le adjunto…", "Adjunte un archivo, por favor"], 1], ["¿Cómo pides más tiempo con educación?", ["Give me more time.", "Could I have an extension?", "I want time."], 1], ["Una despedida formal:", ["Bye!", "Best regards, Anna", "See ya"], 1], ["\"Looking forward to hearing from you\" significa…", ["Quedo a la espera de su respuesta", "Miro hacia delante", "Le escucho"], 0], ["Un compañero escribe: \"Meet at 5?\" Respondes:", ["Sounds good!", "Dear Tom, yes.", "I apologize."], 0], ["Forma formal de \"I want\":", ["I would like", "I wanna", "I need now"], 0], ["Respondes a un correo con mucho retraso:", ["Sorry for the late reply.", "Late, sorry me.", "I reply late."], 0]], "t": {"listen": "Escuchar", "this_lesson": "esta lección", "tr": ["/", "/"], "right": "¡Correcto!", "correct": "Respuesta correcta: ", "answered": "{d} de {t} respondidas.", "v_all": "¡Excelente, todo correcto! Puedes pasar a la siguiente lección.", "v_good": "¡Muy bien! Repasa las frases en las que fallaste.", "v_again": "Repasa las frases de la lección y vuelve a hacer el test."}},T=D.t;
+const D={"n": 8, "route": [[1, "Saludos y presentaciones"], [2, "Números, precios, hora y fechas"], [3, "Sobre mí: estudios y trabajo"], [4, "En el aeropuerto y de camino"], [5, "En clase: preguntas al profesor"], [6, "Hoteles y pisos"], [7, "Small talk con compañeros de clase y de trabajo"], [8, "Correos y mensajes para estudiar y trabajar"], [9, "Cafeterías, tiendas y dinero"], [10, "Ayuda, salud y problemas"]], "snd": [["1. Saludo", "A un profesor: Dear + título + apellido. A un compañero: Hi + nombre.", "Dear Professor Smith,", "/dɪr prəˈfɛsər smɪθ/"], ["2. Introducción", "Una frase amable y el motivo del correo.", "I hope you are well. I'm writing to ask about the assignment.", "/aɪ hoʊp ju ɑr wɛl. aɪm ˈraɪtɪŋ tə æsk əˈbaʊt ði əˈsaɪnmənt/"], ["3. Petición", "Pide con suavidad, con could o would it be possible.", "Could you please send me the slides?", "/kʊd ju pliz sɛnd mi ðə slaɪdz/"], ["4. Agradecimiento", "Da las gracias de antemano.", "Thank you in advance.", "/ˈθæŋk ju ɪn ədˈvæns/"], ["5. Firma", "Best regards y tu nombre.", "Best regards, Anna", "/bɛst rɪˈɡɑrdz ˈænə/"]], "phr": [["Inicio", [["Dear Professor Smith,", "dɪr prəˈfɛsər smɪθ", "Estimado profesor Smith: (formal)"], ["Hi Tom,", "haɪ tɑm", "Hola, Tom: (a un compañero)"], ["I hope you are well.", "aɪ hoʊp ju ɑr wɛl", "Espero que se encuentre bien."], ["I'm writing to ask about…", "aɪm ˈraɪtɪŋ tə æsk əˈbaʊt", "Le escribo para preguntar sobre…"]]], ["Petición", [["Could you please send me…?", "kʊd ju pliz sɛnd mi", "¿Podría enviarme…?"], ["Would it be possible to meet on Tuesday?", "wʊd ɪt bi ˈpɑsəbəl tə mit ɑn ˈtuzdeɪ", "¿Sería posible reunirnos el martes? (muy educado)"], ["Could I have an extension?", "kʊd aɪ hæv ən ɪkˈstɛnʃən", "¿Podría tener una prórroga? (más tiempo antes de la entrega)"], ["I would appreciate your help.", "aɪ wʊd əˈpriʃiˌeɪt jɔr hɛlp", "Le agradecería su ayuda."]]], ["Adjuntos y respuestas", [["Please find attached my assignment.", "pliz faɪnd əˈtætʃt maɪ əˈsaɪnmənt", "Le adjunto mi tarea."], ["Sorry for the late reply.", "ˈsɑri fɔr ðə leɪt rɪˈplaɪ", "Perdone la tardanza en responder."], ["Thank you for your email.", "ˈθæŋk ju fɔr jɔr ˈimeɪl", "Gracias por su correo."], ["Please let me know.", "pliz lɛt mi noʊ", "Por favor, avíseme."]]], ["Final del correo", [["Thank you in advance.", "ˈθæŋk ju ɪn ədˈvæns", "Gracias de antemano."], ["Looking forward to hearing from you.", "ˈlʊkɪŋ ˈfɔrwərd tə ˈhɪrɪŋ frʌm ju", "Quedo a la espera de su respuesta."], ["Best regards, Anna", "bɛst rɪˈɡɑrdz ˈænə", "Saludos cordiales, Anna"]]], ["Mensajes cortos", [["Sounds good!", "saʊndz ɡʊd", "¡Me parece bien! / ¡Vale!"], ["No problem.", "noʊ ˈprɑbləm", "No hay problema."], ["I'll be five minutes late.", "aɪl bi faɪv ˈmɪnɪts leɪt", "Llegaré cinco minutos tarde."], ["Thanks!", "θæŋks", "¡Gracias!"]]]], "dlg": [["b", "Tú (correo)", "Dear Professor Smith, I hope you are well. I'm writing to ask about the essay.", "Estimado profesor Smith: espero que se encuentre bien. Le escribo por el ensayo."], ["b", "Tú (correo)", "I was sick this week. Could I have an extension until Monday?", "Esta semana estuve enferma. ¿Podría tener una prórroga hasta el lunes?"], ["b", "Tú (correo)", "Thank you in advance. Best regards, Anna", "Gracias de antemano. Saludos cordiales, Anna"], ["a", "Profesor (respuesta)", "Dear Anna, thank you for your email. Yes, Monday is fine.", "Querida Anna: gracias por tu correo. Sí, el lunes está bien."], ["a", "Profesor (respuesta)", "I hope you feel better. Best, John Smith", "Espero que te mejores. Un saludo, John Smith"], ["b", "Tú (correo)", "Thank you very much! Please find attached my essay. Best regards, Anna", "¡Muchas gracias! Le adjunto mi ensayo. Saludos cordiales, Anna"]], "qz": [["¿Cómo empiezas un correo a un profesor?", ["Hey Smith!", "Dear Professor Smith,", "Hello, teacher"], 1], ["\"Please find attached…\" significa…", ["Por favor, encuéntreme", "Le adjunto…", "Adjunte un archivo, por favor"], 1], ["¿Cómo pides más tiempo con educación?", ["Give me more time.", "Could I have an extension?", "I want time."], 1], ["Una despedida formal:", ["Bye!", "Best regards, Anna", "See ya"], 1], ["\"Looking forward to hearing from you\" significa…", ["Quedo a la espera de su respuesta", "Miro hacia delante", "Le escucho"], 0], ["Un compañero escribe: \"Meet at 5?\" Respondes:", ["Sounds good!", "Dear Tom, yes.", "I apologize."], 0], ["Forma formal de \"I want\":", ["I would like", "I wanna", "I need now"], 0], ["Respondes a un correo con mucho retraso:", ["Sorry for the late reply.", "Late, sorry me.", "I reply late."], 0]], "audio": {"url": "../audio/lesson-08-62816566cc56.mp3", "clips": {"Dear Professor Smith,": [0.0, 1.742], "I hope you are well. I'm writing to ask about the assignment.": [1.962, 6.106], "Could you please send me the slides?": [6.326, 8.985], "Thank you in advance.": [9.205, 11.063], "Best regards, Anna": [11.283, 13.024], "Hi Tom,": [13.244, 14.464], "I hope you are well.": [14.684, 16.309], "I'm writing to ask about…": [16.529, 18.921], "Could you please send me…?": [19.141, 20.894], "Would it be possible to meet on Tuesday?": [21.114, 23.692], "Could I have an extension?": [23.912, 25.665], "I would appreciate your help.": [25.885, 27.847], "Please find attached my assignment.": [28.067, 30.83], "Sorry for the late reply.": [31.05, 33.047], "Thank you for your email.": [33.267, 35.044], "Please let me know.": [35.264, 37.028], "Looking forward to hearing from you.": [37.248, 39.559], "Sounds good!": [39.779, 41.195], "No problem.": [41.415, 42.681], "I'll be five minutes late.": [42.901, 45.084], "Thanks!": [45.304, 46.279], "Dear Professor Smith, I hope you are well. I'm writing to ask about the essay.": [46.499, 52.13], "I was sick this week. Could I have an extension until Monday?": [52.35, 56.332], "Thank you in advance. Best regards, Anna": [56.552, 59.757], "Dear Anna, thank you for your email. Yes, Monday is fine.": [59.977, 64.273], "I hope you feel better. Best, John Smith": [64.493, 67.639], "Thank you very much! Please find attached my essay. Best regards, Anna": [67.859, 73.153]}, "dialog": [46.499, 73.373], "error": "No se pudo reproducir el audio. Comprueba tu conexión e inténtalo de nuevo."}, "t": {"listen": "Escuchar", "this_lesson": "esta lección", "tr": ["/", "/"], "right": "¡Correcto!", "correct": "Respuesta correcta: ", "answered": "{d} de {t} respondidas.", "v_all": "¡Excelente, todo correcto! Puedes pasar a la siguiente lección.", "v_good": "¡Muy bien! Repasa las frases en las que fallaste.", "v_again": "Repasa las frases de la lección y vuelve a hacer el test."}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const btn=t=>`<button class="say" type="button" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
+const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
@@ -246,14 +248,56 @@ $('reset').addEventListener('click',()=>{st={a:{}};draw()});
 window.claude?.hot?.snapshot(()=>st);
 const start=d=>{if(d&&d.a)st=d;draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-let voice=null;
-const pick=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/Google|Samantha|Natural/i.test(x.name))||v.find(x=>/^en-(US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
-if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
-const speak=(t,b,rate=.85)=>new Promise(res=>{
-try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;
-if(b)b.classList.add('on');u.onend=u.onerror=()=>{if(b)b.classList.remove('on');res()};speechSynthesis.speak(u)}catch(e){if(b)b.classList.remove('on');res()}});
-document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;try{speechSynthesis.cancel()}catch(x){}speak(b.dataset.say,b)});
-$('playAll').addEventListener('click',async()=>{try{speechSynthesis.cancel()}catch(x){}for(const b of document.querySelectorAll('#dlg .say')){await speak(b.dataset.say,b,.9)}});
+const player = $('lessonPlayer');
+const audioStatus = $('audioStatus');
+const all = $('playAll');
+let active = null, frame = 0;
+const stop = () => {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  if (active) {
+    active.button.classList.remove('on');
+    active.button.setAttribute('aria-pressed','false');
+  }
+  active = null;
+  player.pause();
+};
+const fail = token => {
+  if (active !== token) return;
+  stop();
+  audioStatus.textContent = D.audio.error;
+};
+const check = () => {
+  if (!active) return;
+  if (player.currentTime >= active.end || player.ended) stop();
+  else if (!player.paused && !frame) frame = requestAnimationFrame(() => { frame = 0; check(); });
+};
+const play = (range, button) => {
+  if (active?.button === button) { stop(); return; }
+  stop();
+  audioStatus.textContent = '';
+  if (!range) { audioStatus.textContent = D.audio.error; return; }
+  const [begin,end] = range;
+  const token = {end,button};
+  active = token;
+  button.classList.add('on');
+  button.setAttribute('aria-pressed','true');
+  try {
+    if (!player.src) player.src = D.audio.url;
+    player.currentTime = begin;
+    Promise.resolve(player.play()).catch(() => fail(token));
+  } catch { fail(token); }
+};
+player.addEventListener('playing',check);
+player.addEventListener('timeupdate',check);
+player.addEventListener('ended',stop);
+player.addEventListener('error',() => fail(active));
+document.addEventListener('click',e => {
+  const b = e.target.closest('.say');
+  if (b) play(Object.hasOwn(D.audio.clips,b.dataset.say) ? D.audio.clips[b.dataset.say] : null,b);
+});
+all.addEventListener('click',() => play(D.audio.dialog,all));
+
 }
 </script>
 </body>

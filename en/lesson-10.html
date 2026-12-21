@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6c900">
-<meta name="claude:search" content="Lesson 10 of 13 of a free English course for beginners from any country, explained in simple English: Help, health and problems. Phrases with audio and IPA, grammar, a dialogue and a quiz. Designed like a boarding pass and an airport sign.">
+<meta name="claude:search" content="Lesson 10 of 14 of a free English course for beginners from any country, explained in simple English: Help, health and problems. Phrases with audio and IPA, grammar, a dialogue and a quiz. Designed like a boarding pass and an airport sign.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +138,7 @@ td b{color:var(--acc)}
 <ol class="route" id="route"></ol>
 </div>
 <div class="stub">
-<div><small>Lesson</small><strong style="font-size:28px">10/13</strong></div>
+<div><small>Lesson</small><strong style="font-size:28px">10/14</strong></div>
 <div><small>Time</small><strong>25 min</strong></div>
 <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
@@ -185,8 +185,10 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Dialogue: at the pharmacy</h2>
 <p>Listen to the whole dialogue, then line by line. The second time, read the yellow lines out loud: that is you.</p>
-<button class="play" id="playAll" type="button">Play the whole dialogue</button>
+<button class="play" id="playAll" type="button" aria-pressed="false">Play the whole dialogue</button>
 <div class="dlg" id="dlg"></div>
+<audio id="lessonPlayer" preload="none" hidden></audio>
+<p id="audioStatus" class="note" role="status" style="position:fixed;bottom:1rem;left:1rem;right:1rem;margin:0;text-align:center;pointer-events:none"></p>
 </div>
 </section>
 
@@ -233,10 +235,10 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 10, "route": [[1, "Hello and nice to meet you"], [2, "Numbers, prices, time and dates"], [3, "About me: study and work"], [4, "At the airport and on the road"], [5, "In class: questions for the professor"], [6, "Hotels and apartments"], [7, "Small talk with classmates and coworkers"], [8, "Emails and messages for study and work"], [9, "Cafés, shops and money"], [10, "Help, health and problems"]], "snd": [["help", "Clear, with a breath at the start.", "Help! Call an ambulance!", "/hɛlp kɔl ən ˈæmbjələns/"], ["pharmacy", "A shop that sells medicine. In the US people also say drugstore.", "Where is the pharmacy?", "/wɛr ɪz ðə ˈfɑrməsi/"], ["headache", "Pain in your head. The ch sounds like \"k\".", "I have a headache.", "/aɪ hæv ə ˈhɛdeɪk/"], ["stomach", "Your belly. The ch sounds like \"k\": \"STUM-uk\".", "My stomach hurts.", "/maɪ ˈstʌmək hɜrts/"], ["emergency", "A dangerous situation when you need help now.", "It's an emergency.", "/ɪts ən ɪˈmɜrdʒənsi/"]], "phr": [["Urgent", [["Help!", "hɛlp", ""], ["Call an ambulance!", "kɔl ən ˈæmbjələns", "ambulance = a car that takes sick people to hospital"], ["Call the police!", "kɔl ðə pəˈlis", ""], ["It's an emergency.", "ɪts ən ɪˈmɜrdʒənsi", ""]]], ["How you feel", [["I don't feel well.", "aɪ doʊnt fil wɛl", "I feel sick."], ["I have a headache.", "aɪ hæv ə ˈhɛdeɪk", ""], ["I have a fever.", "aɪ hæv ə ˈfivər", "fever = high body temperature"], ["My stomach hurts.", "maɪ ˈstʌmək hɜrts", "hurt = to feel pain"], ["I need a doctor.", "aɪ nid ə ˈdɑktər", ""], ["I'm allergic to penicillin.", "aɪm əˈlɜrdʒɪk tə ˌpɛnəˈsɪlɪn", "Say your own allergy."]]], ["At the pharmacy", [["Something for a cold, please.", "ˈsʌmθɪŋ fɔr ə koʊld pliz", "cold = a common illness: runny nose, sore throat"], ["Do I need a prescription?", "du aɪ nid ə prɪˈskrɪpʃən", "prescription = a paper from a doctor for medicine"], ["How often should I take it?", "haʊ ˈɔfən ʃʊd aɪ teɪk ɪt", ""], ["Twice a day.", "twaɪs ə deɪ", "two times a day"]]], ["Lost things and problems", [["I lost my passport.", "aɪ lɔst maɪ ˈpæspɔrt", ""], ["My bag was stolen.", "maɪ bæɡ wʌz ˈstoʊlən", "Someone took my bag."], ["I'm lost. Can you help me?", "aɪm lɔst kæn ju hɛlp mi", "I don't know where I am."], ["Where is the embassy?", "wɛr ɪz ði ˈɛmbəsi", "embassy = the office of your country in another country"]]]], "dlg": [["b", "You", "Hi. I don't feel well. I have a headache and a fever.", ""], ["a", "Pharmacist", "I see. Are you allergic to anything?", "I see = I understand"], ["b", "You", "No, I'm not.", ""], ["a", "Pharmacist", "You can take this. Two tablets, twice a day, with food.", ""], ["b", "You", "Sorry, could you write it down, please?", "write it down = write it on paper"], ["a", "Pharmacist", "Sure. And you should rest. If the fever doesn't go down, you must see a doctor.", ""], ["b", "You", "Do I need a prescription?", ""], ["a", "Pharmacist", "No, you don't. That's eight dollars.", ""], ["b", "You", "Thank you so much.", ""]], "qz": [["The emergency number in the US is…", ["112", "911", "03"], 1], ["Your head hurts. You say:", ["I have a headache.", "My head is ache.", "I am headache."], 0], ["\"You should rest\" means…", ["It is a good idea to rest", "You must leave", "You rested"], 0], ["\"You mustn't…\" means…", ["you don't have to", "it is not allowed", "you can"], 1], ["You can't find your passport:", ["I lost my passport.", "My passport is lose.", "I losed passport."], 0], ["How do you ask if you need a paper from a doctor?", ["Do I need a prescription?", "Need recipe?", "Where prescription?"], 0], ["\"Twice a day\" means…", ["one time a day", "two times a day", "every other day"], 1], ["You don't know where you are:", ["I'm lost. Can you help me?", "I am lose.", "Where I am lost?"], 0]], "t": {"listen": "Listen", "this_lesson": "this lesson", "tr": ["/", "/"], "right": "Correct!", "correct": "Correct answer: ", "answered": "{d} of {t} answered.", "v_all": "Excellent, all correct! You are ready for the next lesson.", "v_good": "Good job! Repeat the phrases you missed.", "v_again": "Repeat the phrases of this lesson and try the quiz again."}},T=D.t;
+const D={"n": 10, "route": [[1, "Hello and nice to meet you"], [2, "Numbers, prices, time and dates"], [3, "About me: study and work"], [4, "At the airport and on the road"], [5, "In class: questions for the professor"], [6, "Hotels and apartments"], [7, "Small talk with classmates and coworkers"], [8, "Emails and messages for study and work"], [9, "Cafés, shops and money"], [10, "Help, health and problems"]], "snd": [["help", "Clear, with a breath at the start.", "Help! Call an ambulance!", "/hɛlp kɔl ən ˈæmbjələns/"], ["pharmacy", "A shop that sells medicine. In the US people also say drugstore.", "Where is the pharmacy?", "/wɛr ɪz ðə ˈfɑrməsi/"], ["headache", "Pain in your head. The ch sounds like \"k\".", "I have a headache.", "/aɪ hæv ə ˈhɛdeɪk/"], ["stomach", "Your belly. The ch sounds like \"k\": \"STUM-uk\".", "My stomach hurts.", "/maɪ ˈstʌmək hɜrts/"], ["emergency", "A dangerous situation when you need help now.", "It's an emergency.", "/ɪts ən ɪˈmɜrdʒənsi/"]], "phr": [["Urgent", [["Help!", "hɛlp", ""], ["Call an ambulance!", "kɔl ən ˈæmbjələns", "ambulance = a car that takes sick people to hospital"], ["Call the police!", "kɔl ðə pəˈlis", ""], ["It's an emergency.", "ɪts ən ɪˈmɜrdʒənsi", ""]]], ["How you feel", [["I don't feel well.", "aɪ doʊnt fil wɛl", "I feel sick."], ["I have a headache.", "aɪ hæv ə ˈhɛdeɪk", ""], ["I have a fever.", "aɪ hæv ə ˈfivər", "fever = high body temperature"], ["My stomach hurts.", "maɪ ˈstʌmək hɜrts", "hurt = to feel pain"], ["I need a doctor.", "aɪ nid ə ˈdɑktər", ""], ["I'm allergic to penicillin.", "aɪm əˈlɜrdʒɪk tə ˌpɛnəˈsɪlɪn", "Say your own allergy."]]], ["At the pharmacy", [["Something for a cold, please.", "ˈsʌmθɪŋ fɔr ə koʊld pliz", "cold = a common illness: runny nose, sore throat"], ["Do I need a prescription?", "du aɪ nid ə prɪˈskrɪpʃən", "prescription = a paper from a doctor for medicine"], ["How often should I take it?", "haʊ ˈɔfən ʃʊd aɪ teɪk ɪt", ""], ["Twice a day.", "twaɪs ə deɪ", "two times a day"]]], ["Lost things and problems", [["I lost my passport.", "aɪ lɔst maɪ ˈpæspɔrt", ""], ["My bag was stolen.", "maɪ bæɡ wʌz ˈstoʊlən", "Someone took my bag."], ["I'm lost. Can you help me?", "aɪm lɔst kæn ju hɛlp mi", "I don't know where I am."], ["Where is the embassy?", "wɛr ɪz ði ˈɛmbəsi", "embassy = the office of your country in another country"]]]], "dlg": [["b", "You", "Hi. I don't feel well. I have a headache and a fever.", ""], ["a", "Pharmacist", "I see. Are you allergic to anything?", "I see = I understand"], ["b", "You", "No, I'm not.", ""], ["a", "Pharmacist", "You can take this. Two tablets, twice a day, with food.", ""], ["b", "You", "Sorry, could you write it down, please?", "write it down = write it on paper"], ["a", "Pharmacist", "Sure. And you should rest. If the fever doesn't go down, you must see a doctor.", ""], ["b", "You", "Do I need a prescription?", ""], ["a", "Pharmacist", "No, you don't. That's eight dollars.", ""], ["b", "You", "Thank you so much.", ""]], "qz": [["The emergency number in the US is…", ["112", "911", "03"], 1], ["Your head hurts. You say:", ["I have a headache.", "My head is ache.", "I am headache."], 0], ["\"You should rest\" means…", ["It is a good idea to rest", "You must leave", "You rested"], 0], ["\"You mustn't…\" means…", ["you don't have to", "it is not allowed", "you can"], 1], ["You can't find your passport:", ["I lost my passport.", "My passport is lose.", "I losed passport."], 0], ["How do you ask if you need a paper from a doctor?", ["Do I need a prescription?", "Need recipe?", "Where prescription?"], 0], ["\"Twice a day\" means…", ["one time a day", "two times a day", "every other day"], 1], ["You don't know where you are:", ["I'm lost. Can you help me?", "I am lose.", "Where I am lost?"], 0]], "audio": {"url": "../audio/lesson-10-36d33830a0c3.mp3", "clips": {"Help! Call an ambulance!": [0.0, 2.229], "Where is the pharmacy?": [2.449, 4.156], "I have a headache.": [4.376, 5.862], "My stomach hurts.": [6.082, 7.766], "It's an emergency.": [7.986, 9.495], "Help!": [9.715, 10.516], "Call an ambulance!": [10.736, 12.629], "Call the police!": [12.849, 14.277], "I don't feel well.": [14.497, 16.111], "I have a fever.": [16.331, 17.84], "I need a doctor.": [18.06, 19.511], "I'm allergic to penicillin.": [19.731, 21.705], "Something for a cold, please.": [21.925, 24.863], "Do I need a prescription?": [25.083, 26.929], "How often should I take it?": [27.149, 29.088], "Twice a day.": [29.308, 30.631], "I lost my passport.": [30.851, 32.86], "My bag was stolen.": [33.08, 34.659], "I'm lost. Can you help me?": [34.879, 37.12], "Where is the embassy?": [37.34, 39.186], "Hi. I don't feel well. I have a headache and a fever.": [39.406, 43.446], "I see. Are you allergic to anything?": [43.666, 46.592], "No, I'm not.": [46.812, 48.078], "You can take this. Two tablets, twice a day, with food.": [48.298, 52.605], "Sorry, could you write it down, please?": [52.825, 56.076], "Sure. And you should rest. If the fever doesn't go down, you must see a doctor.": [56.296, 62.24], "No, you don't. That's eight dollars.": [64.526, 67.383], "Thank you so much.": [67.603, 69.298]}, "dialog": [39.406, 69.518], "error": "Could not play the recording. Check your connection and try again."}, "t": {"listen": "Listen", "this_lesson": "this lesson", "tr": ["/", "/"], "right": "Correct!", "correct": "Correct answer: ", "answered": "{d} of {t} answered.", "v_all": "Excellent, all correct! You are ready for the next lesson.", "v_good": "Good job! Repeat the phrases you missed.", "v_again": "Repeat the phrases of this lesson and try the quiz again."}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const btn=t=>`<button class="say" type="button" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
+const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
@@ -255,14 +257,56 @@ $('reset').addEventListener('click',()=>{st={a:{}};draw()});
 window.claude?.hot?.snapshot(()=>st);
 const start=d=>{if(d&&d.a)st=d;draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-let voice=null;
-const pick=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/Google|Samantha|Natural/i.test(x.name))||v.find(x=>/^en-(US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
-if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
-const speak=(t,b,rate=.85)=>new Promise(res=>{
-try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;
-if(b)b.classList.add('on');u.onend=u.onerror=()=>{if(b)b.classList.remove('on');res()};speechSynthesis.speak(u)}catch(e){if(b)b.classList.remove('on');res()}});
-document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;try{speechSynthesis.cancel()}catch(x){}speak(b.dataset.say,b)});
-$('playAll').addEventListener('click',async()=>{try{speechSynthesis.cancel()}catch(x){}for(const b of document.querySelectorAll('#dlg .say')){await speak(b.dataset.say,b,.9)}});
+const player = $('lessonPlayer');
+const audioStatus = $('audioStatus');
+const all = $('playAll');
+let active = null, frame = 0;
+const stop = () => {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  if (active) {
+    active.button.classList.remove('on');
+    active.button.setAttribute('aria-pressed','false');
+  }
+  active = null;
+  player.pause();
+};
+const fail = token => {
+  if (active !== token) return;
+  stop();
+  audioStatus.textContent = D.audio.error;
+};
+const check = () => {
+  if (!active) return;
+  if (player.currentTime >= active.end || player.ended) stop();
+  else if (!player.paused && !frame) frame = requestAnimationFrame(() => { frame = 0; check(); });
+};
+const play = (range, button) => {
+  if (active?.button === button) { stop(); return; }
+  stop();
+  audioStatus.textContent = '';
+  if (!range) { audioStatus.textContent = D.audio.error; return; }
+  const [begin,end] = range;
+  const token = {end,button};
+  active = token;
+  button.classList.add('on');
+  button.setAttribute('aria-pressed','true');
+  try {
+    if (!player.src) player.src = D.audio.url;
+    player.currentTime = begin;
+    Promise.resolve(player.play()).catch(() => fail(token));
+  } catch { fail(token); }
+};
+player.addEventListener('playing',check);
+player.addEventListener('timeupdate',check);
+player.addEventListener('ended',stop);
+player.addEventListener('error',() => fail(active));
+document.addEventListener('click',e => {
+  const b = e.target.closest('.say');
+  if (b) play(Object.hasOwn(D.audio.clips,b.dataset.say) ? D.audio.clips[b.dataset.say] : null,b);
+});
+all.addEventListener('click',() => play(D.audio.dialog,all));
+
 }
 </script>
 </body>

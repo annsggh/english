@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6c900">
-<meta name="claude:search" content="Урок 12 из 13 курса английского с нуля, объяснения на русском: Прямо сейчас: звонки и видеосвязь. Фразы с озвучкой и транскрипцией русскими буквами, грамматика, диалог и тест. Оформлен как посадочный талон и табло аэропорта.">
+<meta name="claude:search" content="Урок 12 из 14 курса английского с нуля, объяснения на русском: Прямо сейчас: звонки и видеосвязь. Фразы с озвучкой и транскрипцией русскими буквами, грамматика, диалог и тест. Оформлен как посадочный талон и табло аэропорта.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +138,7 @@ td b{color:var(--acc)}
 <ol class="route" id="route"></ol>
 </div>
 <div class="stub">
-<div><small>Урок</small><strong style="font-size:28px">12/13</strong></div>
+<div><small>Урок</small><strong style="font-size:28px">12/14</strong></div>
 <div><small>Время</small><strong>25 мин</strong></div>
 <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
@@ -185,8 +185,10 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Диалог: онлайн-встреча проектной группы</h2>
 <p>Прослушай целиком, потом по одной реплике. На второй раз читай вслух за себя (жёлтые реплики).</p>
-<button class="play" id="playAll" type="button">Прослушать весь диалог</button>
+<button class="play" id="playAll" type="button" aria-pressed="false">Прослушать весь диалог</button>
 <div class="dlg" id="dlg"></div>
+<audio id="lessonPlayer" preload="none" hidden></audio>
+<p id="audioStatus" class="note" role="status" style="position:fixed;bottom:1rem;left:1rem;right:1rem;margin:0;text-align:center;pointer-events:none"></p>
 </div>
 </section>
 
@@ -224,10 +226,10 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 12, "route": [[11, "Мой день и привычки"], [12, "Прямо сейчас: звонки и видеосвязь"], [13, "Планы и договорённости: be going to"]], "snd": [["-ing", "Носовой звук, как в конце «пинг», но без «г». Не говори «уоркинг» с «г»: звучит «уёркин(г)».", "I'm working.", "(айм уёркин)"], ["mute", "Выключенный микрофон. Звучит «мьют», с долгим «ю».", "You're on mute.", "(ёр он мьют)"], ["hear / here", "Звучат одинаково: hear (слышать) и here (здесь).", "Can you hear me?", "(кэн ю хиэ ми)"], ["breaking up", "Связь прерывается, голос «рассыпается».", "You're breaking up.", "(ёр брэйкин ап)"]], "phr": [["Начать звонок", [["Can you hear me?", "кэн ю хиэ ми", "Ты меня слышишь?"], ["Can you see my screen?", "кэн ю си май скрин", "Тебе виден мой экран?"], ["Sorry, I'm a few minutes late.", "сори, айм э фью минитс лэйт", "Простите, я опоздала на пару минут."], ["Let me share my screen.", "лэт ми шэа май скрин", "Сейчас покажу свой экран."], ["Is everyone here?", "из эвриуан хиэ", "Все на месте?"]]], ["Проблемы со связью", [["You're on mute.", "ёр он мьют", "У тебя выключен микрофон."], ["You're breaking up.", "ёр брэйкин ап", "Тебя плохо слышно, связь прерывается."], ["The connection is bad.", "зэ кэнэкшн из бэд", "Плохая связь."], ["I can't hear you very well.", "ай кэнт хиэ ю вэри уэл", "Я тебя плохо слышу."], ["I'll call you back.", "айл кол ю бэк", "Я тебе перезвоню."]]], ["Что ты делаешь сейчас", [["I'm working from a café.", "айм уёркин фром э кэфэй", "Я работаю из кафе."], ["I'm waiting for my flight.", "айм уэйтин фо май флайт", "Я жду свой рейс."], ["I'm driving. Can I call you later?", "айм драйвин. кэн ай кол ю лэйтэ", "Я за рулём. Можно я перезвоню позже?"], ["We're having a meeting right now.", "уиэ хэвин э митин райт нау", "У нас сейчас встреча."], ["What are you doing?", "уот а ю дуин", "Что ты делаешь (сейчас)?"]]], ["Закончить", [["Can you send me the link?", "кэн ю сэнд ми зэ линк", "Пришлёшь ссылку?"], ["I'll send you a message.", "айл сэнд ю э мэсидж", "Я напишу тебе сообщение."], ["Talk to you soon!", "ток ту ю сун", "Скоро созвонимся!"], ["Thanks, everyone. Bye!", "сэнкс, эвриуан. бай", "Всем спасибо. Пока!"]]]], "dlg": [["a", "Одногруппник", "Hi, Anna! Can you hear me?", "Привет, Анна! Слышишь меня?"], ["b", "Ты", "Hi, Tom! Yes, I can. But I can't see you.", "Привет, Том! Да, слышу. Но не вижу тебя."], ["a", "Одногруппник", "Sorry, my camera isn't working. Where are you? It's very loud.", "Прости, у меня не работает камера. Где ты? Очень шумно."], ["b", "Ты", "I'm sitting in a café at the airport. I'm waiting for my flight.", "Я сижу в кафе в аэропорту. Жду свой рейс."], ["a", "Одногруппник", "Oh, no problem. Is Maria joining us?", "А, ничего страшного. Мария подключится?"], ["b", "Ты", "Yes, she's coming. Wait... Maria, you're on mute!", "Да, она уже подключается. Подожди... Мария, у тебя выключен микрофон!"], ["a", "Одногруппница", "Sorry! Can you hear me now?", "Простите! Теперь слышно?"], ["b", "Ты", "Yes! OK, let me share my screen. Can you see the slides?", "Да! Так, сейчас покажу экран. Видите слайды?"], ["a", "Одногруппник", "Yes, we can. You're breaking up a little, but it's fine.", "Да, видим. Тебя немного прерывает, но нормально."]], "qz": [["«Я сейчас работаю»", ["I work now.", "I'm working now.", "I working now."], 1], ["Выбери: She ___ for the bus right now.", ["waits", "is waiting", "wait"], 1], ["Как сказать коллеге, что у него выключен микрофон?", ["You're on mute.", "You are silent man.", "Your voice is off me."], 0], ["«You're breaking up» значит…", ["ты что-то сломал", "связь прерывается", "ты уходишь"], 1], ["Как спросить, слышат ли тебя?", ["Can you hear me?", "Do you listen me?", "Are you hear me?"], 0], ["Привычка или сейчас? «I usually ___ from home.»", ["work", "am working", "working"], 0], ["Правописание: sit + ing =", ["siting", "sitting", "siteing"], 1], ["Ты за рулём и не можешь говорить:", ["I'm driving. Can I call you later?", "I drive. Call later me.", "I am drive now."], 0]], "t": {"listen": "Послушать", "this_lesson": "этот урок", "tr": ["[", "]"], "right": "Верно!", "correct": "Правильно: ", "answered": "Отвечено {d} из {t}.", "v_all": "Отлично, все верно! Можно идти дальше.", "v_good": "Хорошо! Повтори фразы, где ошиблась.", "v_again": "Повтори фразы урока и пройди тест ещё раз."}},T=D.t;
+const D={"n": 12, "route": [[11, "Мой день и привычки"], [12, "Прямо сейчас: звонки и видеосвязь"], [13, "Планы и договорённости: be going to"], [14, "Транспорт в городе: такси, метро и дорога"]], "snd": [["-ing", "Носовой звук, как в конце «пинг», но без «г». Не говори «уоркинг» с «г»: звучит «уёркин(г)».", "I'm working.", "(айм уёркин)"], ["mute", "Выключенный микрофон. Звучит «мьют», с долгим «ю».", "You're on mute.", "(ёр он мьют)"], ["hear / here", "Звучат одинаково: hear (слышать) и here (здесь).", "Can you hear me?", "(кэн ю хиэ ми)"], ["breaking up", "Связь прерывается, голос «рассыпается».", "You're breaking up.", "(ёр брэйкин ап)"]], "phr": [["Начать звонок", [["Can you hear me?", "кэн ю хиэ ми", "Ты меня слышишь?"], ["Can you see my screen?", "кэн ю си май скрин", "Тебе виден мой экран?"], ["Sorry, I'm a few minutes late.", "сори, айм э фью минитс лэйт", "Простите, я опоздала на пару минут."], ["Let me share my screen.", "лэт ми шэа май скрин", "Сейчас покажу свой экран."], ["Is everyone here?", "из эвриуан хиэ", "Все на месте?"]]], ["Проблемы со связью", [["You're on mute.", "ёр он мьют", "У тебя выключен микрофон."], ["You're breaking up.", "ёр брэйкин ап", "Тебя плохо слышно, связь прерывается."], ["The connection is bad.", "зэ кэнэкшн из бэд", "Плохая связь."], ["I can't hear you very well.", "ай кэнт хиэ ю вэри уэл", "Я тебя плохо слышу."], ["I'll call you back.", "айл кол ю бэк", "Я тебе перезвоню."]]], ["Что ты делаешь сейчас", [["I'm working from a café.", "айм уёркин фром э кэфэй", "Я работаю из кафе."], ["I'm waiting for my flight.", "айм уэйтин фо май флайт", "Я жду свой рейс."], ["I'm driving. Can I call you later?", "айм драйвин. кэн ай кол ю лэйтэ", "Я за рулём. Можно я перезвоню позже?"], ["We're having a meeting right now.", "уиэ хэвин э митин райт нау", "У нас сейчас встреча."], ["What are you doing?", "уот а ю дуин", "Что ты делаешь (сейчас)?"]]], ["Закончить", [["Can you send me the link?", "кэн ю сэнд ми зэ линк", "Пришлёшь ссылку?"], ["I'll send you a message.", "айл сэнд ю э мэсидж", "Я напишу тебе сообщение."], ["Talk to you soon!", "ток ту ю сун", "Скоро созвонимся!"], ["Thanks, everyone. Bye!", "сэнкс, эвриуан. бай", "Всем спасибо. Пока!"]]]], "dlg": [["a", "Одногруппник", "Hi, Anna! Can you hear me?", "Привет, Анна! Слышишь меня?"], ["b", "Ты", "Hi, Tom! Yes, I can. But I can't see you.", "Привет, Том! Да, слышу. Но не вижу тебя."], ["a", "Одногруппник", "Sorry, my camera isn't working. Where are you? It's very loud.", "Прости, у меня не работает камера. Где ты? Очень шумно."], ["b", "Ты", "I'm sitting in a café at the airport. I'm waiting for my flight.", "Я сижу в кафе в аэропорту. Жду свой рейс."], ["a", "Одногруппник", "Oh, no problem. Is Maria joining us?", "А, ничего страшного. Мария подключится?"], ["b", "Ты", "Yes, she's coming. Wait... Maria, you're on mute!", "Да, она уже подключается. Подожди... Мария, у тебя выключен микрофон!"], ["a", "Одногруппница", "Sorry! Can you hear me now?", "Простите! Теперь слышно?"], ["b", "Ты", "Yes! OK, let me share my screen. Can you see the slides?", "Да! Так, сейчас покажу экран. Видите слайды?"], ["a", "Одногруппник", "Yes, we can. You're breaking up a little, but it's fine.", "Да, видим. Тебя немного прерывает, но нормально."]], "qz": [["«Я сейчас работаю»", ["I work now.", "I'm working now.", "I working now."], 1], ["Выбери: She ___ for the bus right now.", ["waits", "is waiting", "wait"], 1], ["Как сказать коллеге, что у него выключен микрофон?", ["You're on mute.", "You are silent man.", "Your voice is off me."], 0], ["«You're breaking up» значит…", ["ты что-то сломал", "связь прерывается", "ты уходишь"], 1], ["Как спросить, слышат ли тебя?", ["Can you hear me?", "Do you listen me?", "Are you hear me?"], 0], ["Привычка или сейчас? «I usually ___ from home.»", ["work", "am working", "working"], 0], ["Правописание: sit + ing =", ["siting", "sitting", "siteing"], 1], ["Ты за рулём и не можешь говорить:", ["I'm driving. Can I call you later?", "I drive. Call later me.", "I am drive now."], 0]], "audio": {"url": "audio/lesson-12-2a447c44e013.mp3", "clips": {"I'm working.": [0.0, 1.149], "You're on mute.": [1.369, 2.763], "Can you hear me?": [2.983, 4.202], "You're breaking up.": [4.422, 5.664], "Can you see my screen?": [5.884, 7.637], "Sorry, I'm a few minutes late.": [7.857, 10.632], "Let me share my screen.": [10.852, 12.931], "Is everyone here?": [13.151, 14.66], "The connection is bad.": [14.88, 16.738], "I can't hear you very well.": [16.958, 19.082], "I'll call you back.": [19.302, 20.963], "I'm working from a café.": [21.183, 22.971], "I'm waiting for my flight.": [23.191, 25.083], "I'm driving. Can I call you later?": [25.303, 27.823], "We're having a meeting right now.": [28.043, 30.295], "What are you doing?": [30.515, 31.758], "Can you send me the link?": [31.978, 33.905], "I'll send you a message.": [34.125, 36.215], "Talk to you soon!": [36.435, 38.072], "Thanks, everyone. Bye!": [38.292, 40.44], "Hi, Anna! Can you hear me?": [40.66, 42.854], "Hi, Tom! Yes, I can. But I can't see you.": [43.074, 46.72], "Sorry, my camera isn't working. Where are you? It's very loud.": [46.94, 51.955], "I'm sitting in a café at the airport. I'm waiting for my flight.": [52.175, 56.518], "Oh, no problem. Is Maria joining us?": [56.738, 60.209], "Yes, she's coming. Wait... Maria, you're on mute!": [60.429, 63.877], "Sorry! Can you hear me now?": [64.097, 66.489], "Yes! OK, let me share my screen. Can you see the slides?": [66.709, 71.783], "Yes, we can. You're breaking up a little, but it's fine.": [72.003, 76.078]}, "dialog": [40.66, 76.298], "error": "Не удалось воспроизвести запись. Проверь подключение и попробуй снова."}, "t": {"listen": "Послушать", "this_lesson": "этот урок", "tr": ["[", "]"], "right": "Верно!", "correct": "Правильно: ", "answered": "Отвечено {d} из {t}.", "v_all": "Отлично, все верно! Можно идти дальше.", "v_good": "Хорошо! Повтори фразы, где ошиблась.", "v_again": "Повтори фразы урока и пройди тест ещё раз."}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const btn=t=>`<button class="say" type="button" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
+const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
@@ -246,14 +248,56 @@ $('reset').addEventListener('click',()=>{st={a:{}};draw()});
 window.claude?.hot?.snapshot(()=>st);
 const start=d=>{if(d&&d.a)st=d;draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-let voice=null;
-const pick=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/Google|Samantha|Natural/i.test(x.name))||v.find(x=>/^en-(US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
-if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
-const speak=(t,b,rate=.85)=>new Promise(res=>{
-try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;
-if(b)b.classList.add('on');u.onend=u.onerror=()=>{if(b)b.classList.remove('on');res()};speechSynthesis.speak(u)}catch(e){if(b)b.classList.remove('on');res()}});
-document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;try{speechSynthesis.cancel()}catch(x){}speak(b.dataset.say,b)});
-$('playAll').addEventListener('click',async()=>{try{speechSynthesis.cancel()}catch(x){}for(const b of document.querySelectorAll('#dlg .say')){await speak(b.dataset.say,b,.9)}});
+const player = $('lessonPlayer');
+const audioStatus = $('audioStatus');
+const all = $('playAll');
+let active = null, frame = 0;
+const stop = () => {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  if (active) {
+    active.button.classList.remove('on');
+    active.button.setAttribute('aria-pressed','false');
+  }
+  active = null;
+  player.pause();
+};
+const fail = token => {
+  if (active !== token) return;
+  stop();
+  audioStatus.textContent = D.audio.error;
+};
+const check = () => {
+  if (!active) return;
+  if (player.currentTime >= active.end || player.ended) stop();
+  else if (!player.paused && !frame) frame = requestAnimationFrame(() => { frame = 0; check(); });
+};
+const play = (range, button) => {
+  if (active?.button === button) { stop(); return; }
+  stop();
+  audioStatus.textContent = '';
+  if (!range) { audioStatus.textContent = D.audio.error; return; }
+  const [begin,end] = range;
+  const token = {end,button};
+  active = token;
+  button.classList.add('on');
+  button.setAttribute('aria-pressed','true');
+  try {
+    if (!player.src) player.src = D.audio.url;
+    player.currentTime = begin;
+    Promise.resolve(player.play()).catch(() => fail(token));
+  } catch { fail(token); }
+};
+player.addEventListener('playing',check);
+player.addEventListener('timeupdate',check);
+player.addEventListener('ended',stop);
+player.addEventListener('error',() => fail(active));
+document.addEventListener('click',e => {
+  const b = e.target.closest('.say');
+  if (b) play(Object.hasOwn(D.audio.clips,b.dataset.say) ? D.audio.clips[b.dataset.say] : null,b);
+});
+all.addEventListener('click',() => play(D.audio.dialog,all));
+
 }
 </script>
 </body>

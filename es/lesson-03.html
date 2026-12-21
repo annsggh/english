@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6c900">
-<meta name="claude:search" content="Lección 3 de 13 de un curso gratis de inglés desde cero, con explicaciones en español: Sobre mí: estudios y trabajo. Frases con audio y pronunciación en AFI, gramática, diálogo y test. Diseño de tarjeta de embarque y cartel de aeropuerto.">
+<meta name="claude:search" content="Lección 3 de 14 de un curso gratis de inglés desde cero, con explicaciones en español: Sobre mí: estudios y trabajo. Frases con audio y pronunciación en AFI, gramática, diálogo y test. Diseño de tarjeta de embarque y cartel de aeropuerto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +138,7 @@ td b{color:var(--acc)}
 <ol class="route" id="route"></ol>
 </div>
 <div class="stub">
-<div><small>Lección</small><strong style="font-size:28px">3/13</strong></div>
+<div><small>Lección</small><strong style="font-size:28px">3/14</strong></div>
 <div><small>Tiempo</small><strong>25 min</strong></div>
 <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
@@ -185,8 +185,10 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Diálogo: conocer a un compañero en la orientación</h2>
 <p>Escucha el diálogo completo y luego frase por frase. La segunda vez, lee en voz alta las frases amarillas: son las tuyas.</p>
-<button class="play" id="playAll" type="button">Escuchar todo el diálogo</button>
+<button class="play" id="playAll" type="button" aria-pressed="false">Escuchar todo el diálogo</button>
 <div class="dlg" id="dlg"></div>
+<audio id="lessonPlayer" preload="none" hidden></audio>
+<p id="audioStatus" class="note" role="status" style="position:fixed;bottom:1rem;left:1rem;right:1rem;margin:0;text-align:center;pointer-events:none"></p>
 </div>
 </section>
 
@@ -233,10 +235,10 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 3, "route": [[1, "Saludos y presentaciones"], [2, "Números, precios, hora y fechas"], [3, "Sobre mí: estudios y trabajo"], [4, "En el aeropuerto y de camino"], [5, "En clase: preguntas al profesor"], [6, "Hoteles y pisos"], [7, "Small talk con compañeros de clase y de trabajo"], [8, "Correos y mensajes para estudiar y trabajar"], [9, "Cafeterías, tiendas y dinero"], [10, "Ayuda, salud y problemas"]], "snd": [["-s en los verbos", "Después de he y she: works termina en \"s\", pero studies y lives terminan en \"z\".", "She works. He lives.", "/ʃi wɜrks. hi lɪvz/"], ["a / an", "Usa \"an\" antes de un sonido vocal: an engineer, an office. Usa \"a\" antes de un sonido consonante: a student.", "an engineer, a student", "/ən ˌɛndʒəˈnɪr, ə ˈstudənt/"], ["the", "Lengua entre los dientes. Antes de un sonido vocal suena como \"zi\".", "the university, the office", "/ðə ˌjunəˈvɜrsəti, ði ˈɔfɪs/"], ["university", "Empieza con el sonido \"iu\", por eso se dice a university, no an university.", "a university", "/ə ˌjunəˈvɜrsəti/"]], "phr": [["Sobre mí", [["I'm from Brazil, but I travel a lot.", "aɪm frʌm brəˈzɪl bʌt aɪ ˈtrævəl ə lɑt", "Soy de Brasil, pero viajo mucho. (di tu país)"], ["I live in Boston now.", "aɪ lɪv ɪn ˈbɔstən naʊ", "Ahora vivo en Boston."], ["I speak Portuguese and a little English.", "aɪ spik ˈpɔrtʃəˌɡiz ænd ə ˈlɪtəl ˈɪŋɡlɪʃ", "Hablo portugués y un poco de inglés. (di tu idioma)"], ["I'm learning English.", "aɪm ˈlɜrnɪŋ ˈɪŋɡlɪʃ", "Estoy aprendiendo inglés."]]], ["Estudios", [["I'm a student at Harvard.", "aɪm ə ˈstudənt æt ˈhɑrvərd", "Soy estudiante en Harvard."], ["I study business.", "aɪ ˈstʌdi ˈbɪznəs", "Estudio empresariales. (di tu carrera)"], ["This is my first year.", "ðɪs ɪz maɪ fɜrst jɪr", "Este es mi primer año."], ["I'm in the master's program.", "aɪm ɪn ðə ˈmæstərz ˈproʊɡræm", "Estoy en el máster."]]], ["Trabajo", [["I work as a manager.", "aɪ wɜrk æz ə ˈmænɪdʒər", "Trabajo como gerente. (work as + profesión)"], ["I work for an international company.", "aɪ wɜrk fɔr ən ˌɪntərˈnæʃənəl ˈkʌmpəni", "Trabajo para una empresa internacional."], ["I work remotely.", "aɪ wɜrk rɪˈmoʊtli", "Trabajo en remoto."], ["I'm responsible for marketing.", "aɪm rɪˈspɑnsəbəl fɔr ˈmɑrkətɪŋ", "Soy responsable de marketing."]]], ["Preguntar a la otra persona", [["What do you do?", "wʌt də ju du", "¿A qué te dedicas?"], ["What do you study?", "wʌt də ju ˈstʌdi", "¿Qué estudias?"], ["Where do you work?", "wɛr də ju wɜrk", "¿Dónde trabajas?"], ["Do you like it?", "du ju laɪk ɪt", "¿Te gusta?"], ["That sounds interesting!", "ðæt saʊndz ˈɪntrəstɪŋ", "¡Suena interesante!"]]]], "dlg": [["a", "Compañero", "Hi! I'm Tom. Are you new here?", "¡Hola! Soy Tom. ¿Eres nueva?"], ["b", "Tú", "Hi, Tom! Yes, I'm Anna. This is my first year.", "¡Hola, Tom! Sí, soy Anna. Es mi primer año."], ["a", "Compañero", "Nice to meet you! What do you study?", "¡Encantado! ¿Qué estudias?"], ["b", "Tú", "I study business. And you?", "Estudio empresariales. ¿Y tú?"], ["a", "Compañero", "Economics. Where are you from?", "Economía. ¿De dónde eres?"], ["b", "Tú", "I'm from Brazil, but I travel a lot. I also work remotely.", "Soy de Brasil, pero viajo mucho. También trabajo en remoto."], ["a", "Compañero", "Cool! What do you do?", "¡Genial! ¿A qué te dedicas?"], ["b", "Tú", "I work in marketing for an international company.", "Trabajo en marketing para una empresa internacional."], ["a", "Compañero", "That sounds interesting!", "¡Suena interesante!"]], "qz": [["Elige: She ___ in a bank.", ["work", "works", "working"], 1], ["¿Cómo preguntas a qué se dedica alguien?", ["What do you do?", "What you do?", "What are you do?"], 0], ["Elige: I am ___ student.", ["a", "an", "the"], 0], ["Elige: She is ___ engineer.", ["a", "an", "—"], 1], ["\"No trabajo los fines de semana\"", ["I not work on weekends.", "I don't work on weekends.", "I doesn't work on weekends."], 1], ["\"¿Ella estudia aquí?\"", ["Do she study here?", "Does she study here?", "Does she studies here?"], 1], ["\"Estudio empresariales\"", ["I study business.", "I studying business.", "I am study business."], 0], ["¿Cómo mantienes la conversación?", ["That sounds interesting!", "I am fine.", "Goodbye."], 0]], "t": {"listen": "Escuchar", "this_lesson": "esta lección", "tr": ["/", "/"], "right": "¡Correcto!", "correct": "Respuesta correcta: ", "answered": "{d} de {t} respondidas.", "v_all": "¡Excelente, todo correcto! Puedes pasar a la siguiente lección.", "v_good": "¡Muy bien! Repasa las frases en las que fallaste.", "v_again": "Repasa las frases de la lección y vuelve a hacer el test."}},T=D.t;
+const D={"n": 3, "route": [[1, "Saludos y presentaciones"], [2, "Números, precios, hora y fechas"], [3, "Sobre mí: estudios y trabajo"], [4, "En el aeropuerto y de camino"], [5, "En clase: preguntas al profesor"], [6, "Hoteles y pisos"], [7, "Small talk con compañeros de clase y de trabajo"], [8, "Correos y mensajes para estudiar y trabajar"], [9, "Cafeterías, tiendas y dinero"], [10, "Ayuda, salud y problemas"]], "snd": [["-s en los verbos", "Después de he y she: works termina en \"s\", pero studies y lives terminan en \"z\".", "She works. He lives.", "/ʃi wɜrks. hi lɪvz/"], ["a / an", "Usa \"an\" antes de un sonido vocal: an engineer, an office. Usa \"a\" antes de un sonido consonante: a student.", "an engineer, a student", "/ən ˌɛndʒəˈnɪr, ə ˈstudənt/"], ["the", "Lengua entre los dientes. Antes de un sonido vocal suena como \"zi\".", "the university, the office", "/ðə ˌjunəˈvɜrsəti, ði ˈɔfɪs/"], ["university", "Empieza con el sonido \"iu\", por eso se dice a university, no an university.", "a university", "/ə ˌjunəˈvɜrsəti/"]], "phr": [["Sobre mí", [["I'm from Brazil, but I travel a lot.", "aɪm frʌm brəˈzɪl bʌt aɪ ˈtrævəl ə lɑt", "Soy de Brasil, pero viajo mucho. (di tu país)"], ["I live in Boston now.", "aɪ lɪv ɪn ˈbɔstən naʊ", "Ahora vivo en Boston."], ["I speak Portuguese and a little English.", "aɪ spik ˈpɔrtʃəˌɡiz ænd ə ˈlɪtəl ˈɪŋɡlɪʃ", "Hablo portugués y un poco de inglés. (di tu idioma)"], ["I'm learning English.", "aɪm ˈlɜrnɪŋ ˈɪŋɡlɪʃ", "Estoy aprendiendo inglés."]]], ["Estudios", [["I'm a student at Harvard.", "aɪm ə ˈstudənt æt ˈhɑrvərd", "Soy estudiante en Harvard."], ["I study business.", "aɪ ˈstʌdi ˈbɪznəs", "Estudio empresariales. (di tu carrera)"], ["This is my first year.", "ðɪs ɪz maɪ fɜrst jɪr", "Este es mi primer año."], ["I'm in the master's program.", "aɪm ɪn ðə ˈmæstərz ˈproʊɡræm", "Estoy en el máster."]]], ["Trabajo", [["I work as a manager.", "aɪ wɜrk æz ə ˈmænɪdʒər", "Trabajo como gerente. (work as + profesión)"], ["I work for an international company.", "aɪ wɜrk fɔr ən ˌɪntərˈnæʃənəl ˈkʌmpəni", "Trabajo para una empresa internacional."], ["I work remotely.", "aɪ wɜrk rɪˈmoʊtli", "Trabajo en remoto."], ["I'm responsible for marketing.", "aɪm rɪˈspɑnsəbəl fɔr ˈmɑrkətɪŋ", "Soy responsable de marketing."]]], ["Preguntar a la otra persona", [["What do you do?", "wʌt də ju du", "¿A qué te dedicas?"], ["What do you study?", "wʌt də ju ˈstʌdi", "¿Qué estudias?"], ["Where do you work?", "wɛr də ju wɜrk", "¿Dónde trabajas?"], ["Do you like it?", "du ju laɪk ɪt", "¿Te gusta?"], ["That sounds interesting!", "ðæt saʊndz ˈɪntrəstɪŋ", "¡Suena interesante!"]]]], "dlg": [["a", "Compañero", "Hi! I'm Tom. Are you new here?", "¡Hola! Soy Tom. ¿Eres nueva?"], ["b", "Tú", "Hi, Tom! Yes, I'm Anna. This is my first year.", "¡Hola, Tom! Sí, soy Anna. Es mi primer año."], ["a", "Compañero", "Nice to meet you! What do you study?", "¡Encantado! ¿Qué estudias?"], ["b", "Tú", "I study business. And you?", "Estudio empresariales. ¿Y tú?"], ["a", "Compañero", "Economics. Where are you from?", "Economía. ¿De dónde eres?"], ["b", "Tú", "I'm from Brazil, but I travel a lot. I also work remotely.", "Soy de Brasil, pero viajo mucho. También trabajo en remoto."], ["a", "Compañero", "Cool! What do you do?", "¡Genial! ¿A qué te dedicas?"], ["b", "Tú", "I work in marketing for an international company.", "Trabajo en marketing para una empresa internacional."], ["a", "Compañero", "That sounds interesting!", "¡Suena interesante!"]], "qz": [["Elige: She ___ in a bank.", ["work", "works", "working"], 1], ["¿Cómo preguntas a qué se dedica alguien?", ["What do you do?", "What you do?", "What are you do?"], 0], ["Elige: I am ___ student.", ["a", "an", "the"], 0], ["Elige: She is ___ engineer.", ["a", "an", "—"], 1], ["\"No trabajo los fines de semana\"", ["I not work on weekends.", "I don't work on weekends.", "I doesn't work on weekends."], 1], ["\"¿Ella estudia aquí?\"", ["Do she study here?", "Does she study here?", "Does she studies here?"], 1], ["\"Estudio empresariales\"", ["I study business.", "I studying business.", "I am study business."], 0], ["¿Cómo mantienes la conversación?", ["That sounds interesting!", "I am fine.", "Goodbye."], 0]], "audio": {"url": "../audio/lesson-03-a1b4c3de35d3.mp3", "clips": {"She works. He lives.": [0.0, 2.287], "an engineer, a student": [2.507, 4.632], "the university, the office": [4.852, 7.302], "a university": [7.522, 8.973], "I'm from Brazil, but I travel a lot.": [46.801, 49.878], "I live in Boston now.": [12.234, 14.208], "I speak Portuguese and a little English.": [50.098, 53.674], "I'm learning English.": [17.864, 19.768], "I'm a student at Harvard.": [19.988, 21.939], "I study business.": [22.159, 23.959], "This is my first year.": [24.179, 26.094], "I'm in the master's program.": [26.314, 28.404], "I work as a manager.": [28.624, 30.459], "I work for an international company.": [30.679, 33.697], "I work remotely.": [33.917, 35.427], "I'm responsible for marketing.": [35.647, 37.934], "What do you do?": [38.154, 39.745], "What do you study?": [39.965, 41.66], "Where do you work?": [41.88, 43.203], "Do you like it?": [43.423, 44.654], "That sounds interesting!": [44.874, 46.581], "Hi! I'm Tom. Are you new here?": [53.894, 56.518], "Hi, Tom! Yes, I'm Anna. This is my first year.": [56.738, 60.557], "Nice to meet you! What do you study?": [60.777, 63.494], "I study business. And you?": [63.714, 66.094], "Economics. Where are you from?": [66.314, 68.636], "I'm from Brazil, but I travel a lot. I also work remotely.": [97.192, 101.859], "Cool! What do you do?": [73.651, 75.752], "I work in marketing for an international company.": [75.972, 80.082]}, "dialog": [82.229, 110.657], "error": "No se pudo reproducir el audio. Comprueba tu conexión e inténtalo de nuevo."}, "t": {"listen": "Escuchar", "this_lesson": "esta lección", "tr": ["/", "/"], "right": "¡Correcto!", "correct": "Respuesta correcta: ", "answered": "{d} de {t} respondidas.", "v_all": "¡Excelente, todo correcto! Puedes pasar a la siguiente lección.", "v_good": "¡Muy bien! Repasa las frases en las que fallaste.", "v_again": "Repasa las frases de la lección y vuelve a hacer el test."}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const btn=t=>`<button class="say" type="button" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
+const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
@@ -255,14 +257,56 @@ $('reset').addEventListener('click',()=>{st={a:{}};draw()});
 window.claude?.hot?.snapshot(()=>st);
 const start=d=>{if(d&&d.a)st=d;draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-let voice=null;
-const pick=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/Google|Samantha|Natural/i.test(x.name))||v.find(x=>/^en-(US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
-if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
-const speak=(t,b,rate=.85)=>new Promise(res=>{
-try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;
-if(b)b.classList.add('on');u.onend=u.onerror=()=>{if(b)b.classList.remove('on');res()};speechSynthesis.speak(u)}catch(e){if(b)b.classList.remove('on');res()}});
-document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;try{speechSynthesis.cancel()}catch(x){}speak(b.dataset.say,b)});
-$('playAll').addEventListener('click',async()=>{try{speechSynthesis.cancel()}catch(x){}for(const b of document.querySelectorAll('#dlg .say')){await speak(b.dataset.say,b,.9)}});
+const player = $('lessonPlayer');
+const audioStatus = $('audioStatus');
+const all = $('playAll');
+let active = null, frame = 0;
+const stop = () => {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  if (active) {
+    active.button.classList.remove('on');
+    active.button.setAttribute('aria-pressed','false');
+  }
+  active = null;
+  player.pause();
+};
+const fail = token => {
+  if (active !== token) return;
+  stop();
+  audioStatus.textContent = D.audio.error;
+};
+const check = () => {
+  if (!active) return;
+  if (player.currentTime >= active.end || player.ended) stop();
+  else if (!player.paused && !frame) frame = requestAnimationFrame(() => { frame = 0; check(); });
+};
+const play = (range, button) => {
+  if (active?.button === button) { stop(); return; }
+  stop();
+  audioStatus.textContent = '';
+  if (!range) { audioStatus.textContent = D.audio.error; return; }
+  const [begin,end] = range;
+  const token = {end,button};
+  active = token;
+  button.classList.add('on');
+  button.setAttribute('aria-pressed','true');
+  try {
+    if (!player.src) player.src = D.audio.url;
+    player.currentTime = begin;
+    Promise.resolve(player.play()).catch(() => fail(token));
+  } catch { fail(token); }
+};
+player.addEventListener('playing',check);
+player.addEventListener('timeupdate',check);
+player.addEventListener('ended',stop);
+player.addEventListener('error',() => fail(active));
+document.addEventListener('click',e => {
+  const b = e.target.closest('.say');
+  if (b) play(Object.hasOwn(D.audio.clips,b.dataset.say) ? D.audio.clips[b.dataset.say] : null,b);
+});
+all.addEventListener('click',() => play(D.audio.dialog,all));
+
 }
 </script>
 </body>
