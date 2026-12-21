@@ -2111,73 +2111,153 @@
   }
  },
  "14": {
-  "file": "lesson-14-243b16e8a916.mp3",
+  "file": "lesson-14-e0dc5ac848fb.mp3",
   "clips": {
    "Which way is the subway?": [
     0.0,
-    1.823
-   ],
-   "Turn left at the light.": [
-    2.043,
-    3.784
-   ],
-   "Where do I change trains?": [
-    4.004,
-    6.094
-   ],
-   "Could you drop me off here?": [
-    6.314,
-    8.218
+    1.834
    ],
    "Go straight ahead.": [
-    8.438,
-    9.948
+    2.054,
+    3.471
+   ],
+   "Could you drop me off here?": [
+    3.691,
+    5.595
    ],
    "The station is across from the bank.": [
-    10.168,
-    12.641
+    5.815,
+    8.335
+   ],
+   "What's the best route?": [
+    8.555,
+    10.285
+   ],
+   "Excuse me, how do I get to the subway?": [
+    10.505,
+    13.279
+   ],
+   "Is it far from here?": [
+    13.499,
+    15.16
+   ],
+   "Can I walk there?": [
+    15.38,
+    16.831
+   ],
+   "It's a five-minute walk.": [
+    17.051,
+    18.955
+   ],
+   "Turn left at the light.": [
+    19.175,
+    20.963
+   ],
+   "Turn right at the corner.": [
+    21.183,
+    22.902
+   ],
+   "It's next to the coffee shop.": [
+    23.122,
+    25.397
+   ],
+   "It's between the hotel and the park.": [
+    25.617,
+    28.102
    ],
    "Which line should I take?": [
-    12.861,
-    14.73
+    28.322,
+    30.052
+   ],
+   "Where do I change trains?": [
+    30.272,
+    32.373
    ],
    "Get off at the next stop.": [
-    14.95,
-    16.843
+    32.593,
+    34.509
+   ],
+   "Does this bus go downtown?": [
+    34.729,
+    37.005
+   ],
+   "How much is a ticket?": [
+    37.225,
+    38.85
+   ],
+   "Can you take me to this address?": [
+    39.07,
+    41.59
+   ],
+   "I'm waiting at the main entrance.": [
+    41.81,
+    44.039
    ],
    "My ride is waiting outside.": [
-    17.063,
-    19.408
+    44.259,
+    46.697
+   ],
+   "Keep the change.": [
+    46.917,
+    48.426
+   ],
+   "Go straight ahead and turn left at the light.": [
+    51.641,
+    54.753
+   ],
+   "No, it's a five-minute walk. The station is across from the bank.": [
+    56.853,
+    61.37
+   ],
+   "Great. Which line should I take to the airport?": [
+    61.59,
+    64.713
+   ],
+   "Take the red line, then change to the blue line.": [
+    64.933,
+    68.66
+   ],
+   "At Central Station. Then get off at the last stop.": [
+    71.201,
+    74.615
+   ],
+   "Thank you so much!": [
+    74.835,
+    76.553
+   ],
+   "No problem. Have a good trip!": [
+    76.773,
+    79.002
    ]
   },
   "dialog": {
    "ru": [
-    19.628,
-    28.055
+    48.646,
+    79.222
    ],
    "en": [
-    19.628,
-    28.055
+    48.646,
+    79.222
    ],
    "es": [
-    19.628,
-    28.055
+    48.646,
+    79.222
    ],
    "fr": [
-    19.628,
-    28.055
+    48.646,
+    79.222
    ],
    "de": [
-    19.628,
-    28.055
+    48.646,
+    79.222
    ],
    "it": [
-    19.628,
-    28.055
+    48.646,
+    79.222
    ],
    "zh": [
-    19.628,
-    28.055
+    48.646,
+    79.222
    ]
   }
  }

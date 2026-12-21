@@ -276,15 +276,24 @@ AUDIO_ERRORS = {
     'it': 'Impossibile riprodurre l’audio. Controlla la connessione e riprova.',
     'zh': '无法播放录音。请检查网络连接后重试。',
 }
+NO_AUDIO = set()
 PLAYER = open(os.path.join(HERE, 'player.js'), encoding='utf-8').read()
 
 def lesson_audio(lang, d):
-    index = AUDIO[str(d['n'])]
+    # No MP3 yet (source/render_audio.py not run): the page falls back to the browser voice.
+    index = AUDIO.get(str(d['n']))
+    if not index:
+        NO_AUDIO.add(d['n'])
+        return dict(url=None, clips={}, dialog=None, error=AUDIO_ERRORS[lang])
     phrases = dict.fromkeys([s[2] for s in d['snd']] + [p[0] for _, pp in d['phr'] for p in pp]
                             + [r[2] for r in d['dlg']])
-    tracks = {t: index['clips'][t] for t in phrases}
+    tracks = {t: index['clips'][t] for t in phrases if t in index['clips']}
+    if len(tracks) < len(phrases) or lang not in index['dialog']:
+        NO_AUDIO.add(d['n'])
     path = ('../' if lang != 'ru' else '') + 'audio/' + index['file']
-    return dict(url=path, clips=tracks, dialog=index['dialog'][lang], error=AUDIO_ERRORS[lang])
+    # A stale recording of the dialogue would not match the page: use the browser voice for it then.
+    dialog = index['dialog'].get(lang) if all(r[2] in index['clips'] for r in d['dlg']) else None
+    return dict(url=path, clips=tracks, dialog=dialog, error=AUDIO_ERRORS[lang])
 
 def lesson(lang, d):
     t, Ls = T[lang], LESSONS[lang]
@@ -509,3 +518,6 @@ if __name__ == '__main__':
               f'(source/lessons_en/ and source/lessons_<code>/, see CLAUDE.md), then run gen.py again.')
         sys.exit(1)
     print('ok', counts['ru'], ' '.join(f'{l} {counts[l]}' for l in ORDER[1:]))
+    if NO_AUDIO:
+        # The pages still work (browser voice), but the MP3 should be made: see CLAUDE.md.
+        print('AUDIO MISSING for lessons', sorted(NO_AUDIO), '- run source/render_audio.py, then gen.py again')

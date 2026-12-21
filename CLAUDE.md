@@ -14,6 +14,7 @@ GitHub Pages публикует корень ветки `main`. HTML-файлы 
 - SEO тоже автоматически: `gen.py` пишет title, meta description, canonical и Open Graph на каждой странице, а также `sitemap.xml` и `robots.txt` со всеми уроками. Отдельно sitemap обновлять не нужно, просто закоммить её вместе с уроком. Коды подтверждения Google/Яндекса задаются в `GOOGLE_VERIFY` / `YANDEX_VERIFY` в `gen.py`.
 - `google116e9e661fc5aecd.html` в корне подтверждает сайт в Google Search Console: не удалять.
 - Кнопка «Закрепи в гонке» в уроке: `GAME_LINKS` в `gen.py` (номер урока → глава игры Curious Fox Racing, названия глав в `GAME_CHAPTERS`). Ссылка `?chapter=N&lang=<язык страницы>`. Новые уроки туда добавляют, только когда игра пришлёт подходящую главу.
+- Озвучка: `audio/lesson-NN-<хэш>.mp3` (все фразы урока подряд) и `source/audio_index.json` (где какая фраза), делает `source/render_audio.py`, играет `source/player.js`. Нет MP3 для фразы → голос браузера.
 - `og-image.png` (картинка для превью ссылок) сделана из `source/og-image.html`.
 
 ## Ежедневный урок (это делает ежедневная задача)
@@ -41,5 +42,13 @@ GitHub Pages публикует корень ветки `main`. HTML-файлы 
    - `title, teaser, lead, ..., g_text, gtable, qz, hw` — полностью на этом языке (английские примеры в таблице и варианты ответов на английском остаются английскими).
    Образец: последний файл в той же папке. Если числа не совпадут, `gen.py` остановится с ошибкой и скажет, в каком уроке.
 6. Отметь тему в `source/PLAN.md` как `[x]`.
-7. `python3 source/gen.py` — должен напечатать `ok N en N es N …` (все числа равны; если какой-то версии не хватает урока, он печатает ERROR и не публикует). Проверь, что `lesson-NN.html` и `<код>/lesson-NN.html` появились, главные страницы их показывают, а `sitemap.xml` содержит все адреса.
-8. Закоммить всё (включая папки `en/`, `es/` и т.д.) и запушь в `main`.
+7. Озвучка (MP3 в `audio/`, одинаковый голос для всех языков). Нужны FFmpeg и модель Piper (хосты huggingface.co и us.aws.cdn.hf.co разрешены в окружении):
+   ```sh
+   pip install -q piper-tts
+   M=https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ljspeech/medium/en_US-ljspeech-medium.onnx
+   curl -sSL -o /tmp/en_US-ljspeech-medium.onnx $M && curl -sSL -o /tmp/en_US-ljspeech-medium.onnx.json $M.json
+   python3 source/render_audio.py /tmp/en_US-ljspeech-medium.onnx
+   ```
+   Скрипт озвучивает только новые или изменённые уроки, обновляет `source/audio_index.json` и удаляет устаревшие MP3. Если озвучку сделать не удалось, урок всё равно публикуй: страница сама говорит голосом браузера, а `gen.py` напишет `AUDIO MISSING`. Скажи об этом в отчёте.
+8. `python3 source/gen.py` — должен напечатать `ok N en N es N …` (все числа равны; если какой-то версии не хватает урока, он печатает ERROR и не публикует). Проверь, что `lesson-NN.html` и `<код>/lesson-NN.html` появились, главные страницы их показывают, а `sitemap.xml` содержит все адреса.
+9. Закоммить всё (включая папки `en/`, `es/` и т.д., `audio/` и `source/audio_index.json`) и запушь в `main`.

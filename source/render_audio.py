@@ -70,6 +70,11 @@ def render(model):
         index[str(n)] = {'file':name,'clips':spans,'dialog':dialogs}
         print(f'{n}: {len(spans)} English clips; {len(seen)} complete dialogues; {dest.stat().st_size} bytes', flush=True)
     manifest_path.write_text(json.dumps(index, ensure_ascii=False, indent=1) + '\n')
+    used = {v['file'] for v in index.values()}
+    for f in audio.glob('lesson-*.mp3'):
+        if f.name not in used:
+            f.unlink()  # an older recording of a lesson that has changed
+            print('removed', f.name)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
