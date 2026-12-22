@@ -2260,5 +2260,160 @@
     79.222
    ]
   }
+ },
+ "15": {
+  "file": "lesson-15-64a2227588bc.mp3",
+  "clips": {
+   "The lecture starts at ten.": [
+    0.0,
+    1.858
+   ],
+   "First of all, let's define the term.": [
+    2.078,
+    5.085
+   ],
+   "In contrast, short-term memory is limited.": [
+    5.305,
+    8.962
+   ],
+   "For example, think about your phone number.": [
+    9.182,
+    12.317
+   ],
+   "To sum up, sleep and practice help memory.": [
+    12.537,
+    15.567
+   ],
+   "Today we're going to talk about memory.": [
+    15.787,
+    18.19
+   ],
+   "There are three main points.": [
+    18.41,
+    20.465
+   ],
+   "Let's start with a simple question.": [
+    20.685,
+    23.1
+   ],
+   "Let's move on to the next point.": [
+    23.32,
+    25.747
+   ],
+   "On the other hand, sleep helps us remember.": [
+    25.967,
+    29.055
+   ],
+   "As a result, we forget a lot.": [
+    29.275,
+    32.259
+   ],
+   "The key point is repetition.": [
+    32.479,
+    34.627
+   ],
+   "This is important to remember.": [
+    34.847,
+    37.053
+   ],
+   "In other words, practice makes a difference.": [
+    37.273,
+    40.129
+   ],
+   "Any questions before we finish?": [
+    40.349,
+    42.892
+   ],
+   "Could you repeat the last point, please?": [
+    43.112,
+    45.771
+   ],
+   "What does this term mean?": [
+    45.991,
+    48.324
+   ],
+   "I missed the second point.": [
+    48.544,
+    50.437
+   ],
+   "Can I borrow your notes?": [
+    50.657,
+    52.631
+   ],
+   "Will the slides be posted online?": [
+    52.851,
+    55.405
+   ],
+   "Hi! Can I borrow your notes? I missed the second point.": [
+    55.625,
+    59.793
+   ],
+   "Sure. What do you have so far?": [
+    60.013,
+    62.335
+   ],
+   "First of all, there are two types of memory: short-term and long-term.": [
+    62.555,
+    67.455
+   ],
+   "Right. Short-term memory is limited. In contrast, long-term memory can last for years.": [
+    67.675,
+    74.734
+   ],
+   "Got it. And what was the second point?": [
+    74.954,
+    77.543
+   ],
+   "Sleep. We remember more when we sleep well.": [
+    77.763,
+    81.072
+   ],
+   "So the key point is sleep and practice, right?": [
+    81.292,
+    84.74
+   ],
+   "Exactly. To sum up, don't study all night before the exam!": [
+    84.96,
+    89.349
+   ],
+   "Good advice! Will the slides be posted online?": [
+    89.569,
+    93.11
+   ],
+   "Yes, the professor posts them every Friday.": [
+    93.33,
+    96.871
+   ]
+  },
+  "dialog": {
+   "ru": [
+    55.625,
+    97.091
+   ],
+   "en": [
+    55.625,
+    97.091
+   ],
+   "es": [
+    55.625,
+    97.091
+   ],
+   "fr": [
+    55.625,
+    97.091
+   ],
+   "de": [
+    55.625,
+    97.091
+   ],
+   "it": [
+    55.625,
+    97.091
+   ],
+   "zh": [
+    55.625,
+    97.091
+   ]
+  }
  }
 }
