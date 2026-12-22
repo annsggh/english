@@ -2415,5 +2415,168 @@
     97.091
    ]
   }
+ },
+ "16": {
+  "file": "lesson-16-caf1357d0257.mp3",
+  "clips": {
+   "I bought a small gift for my sister.": [
+    0.0,
+    2.566
+   ],
+   "We flew to Rome last month.": [
+    2.786,
+    5.131
+   ],
+   "We walked a lot, and then it started to rain.": [
+    5.351,
+    8.59
+   ],
+   "Where did you stay?": [
+    8.81,
+    10.331
+   ],
+   "I didn't sleep on the plane.": [
+    10.551,
+    12.49
+   ],
+   "I left home at five in the morning.": [
+    12.71,
+    14.87
+   ],
+   "My flight got in at noon.": [
+    15.09,
+    16.959
+   ],
+   "The airline lost my suitcase.": [
+    17.179,
+    19.768
+   ],
+   "We took a train to the city center.": [
+    19.988,
+    22.194
+   ],
+   "We saw the Colosseum.": [
+    22.414,
+    24.168
+   ],
+   "I ate pasta every day.": [
+    24.388,
+    26.652
+   ],
+   "I met some nice people.": [
+    26.872,
+    29.02
+   ],
+   "I spent too much money.": [
+    29.24,
+    31.179
+   ],
+   "On the first day, we got lost.": [
+    31.399,
+    34.336
+   ],
+   "Then it started to rain.": [
+    34.556,
+    36.402
+   ],
+   "After that, we found a small café.": [
+    36.622,
+    39.606
+   ],
+   "In the end, everything was fine.": [
+    39.826,
+    42.38
+   ],
+   "It was the best part of the trip.": [
+    42.6,
+    44.586
+   ],
+   "How was your trip?": [
+    44.806,
+    46.199
+   ],
+   "What did you do there?": [
+    46.419,
+    47.951
+   ],
+   "Did you have a good time?": [
+    48.171,
+    49.867
+   ],
+   "We didn't have enough time.": [
+    50.087,
+    51.886
+   ],
+   "Hi! How was your trip to Rome?": [
+    52.106,
+    54.428
+   ],
+   "It was amazing! But my suitcase didn't come with me.": [
+    54.648,
+    58.468
+   ],
+   "Oh no! What happened?": [
+    58.688,
+    60.604
+   ],
+   "The airline lost it. I got it back two days later.": [
+    60.824,
+    64.574
+   ],
+   "What did you do without your clothes?": [
+    64.794,
+    67.186
+   ],
+   "I bought a T-shirt and a toothbrush, and then I went to see the Colosseum!": [
+    67.406,
+    72.352
+   ],
+   "Good for you! Did you try the pasta?": [
+    72.572,
+    75.161
+   ],
+   "Of course! I ate pasta every day, and I met some nice people from Spain.": [
+    75.381,
+    81.395
+   ],
+   "Did you take any pictures?": [
+    81.615,
+    83.461
+   ],
+   "I took about five hundred! Do you want to see them?": [
+    83.681,
+    87.025
+   ]
+  },
+  "dialog": {
+   "ru": [
+    52.106,
+    87.245
+   ],
+   "en": [
+    52.106,
+    87.245
+   ],
+   "es": [
+    52.106,
+    87.245
+   ],
+   "fr": [
+    52.106,
+    87.245
+   ],
+   "de": [
+    52.106,
+    87.245
+   ],
+   "it": [
+    52.106,
+    87.245
+   ],
+   "zh": [
+    52.106,
+    87.245
+   ]
+  }
  }
 }
