@@ -2578,5 +2578,160 @@
     87.245
    ]
   }
+ },
+ "17": {
+  "file": "lesson-17-683019f301d8.mp3",
+  "clips": {
+   "The bus is cheaper than a taxi.": [
+    0.0,
+    2.322
+   ],
+   "It's the biggest room in the hotel.": [
+    2.542,
+    4.992
+   ],
+   "My room isn't as big as yours.": [
+    5.212,
+    7.882
+   ],
+   "This bed is more comfortable.": [
+    8.102,
+    10.331
+   ],
+   "That was the worst night of the trip.": [
+    10.551,
+    12.653
+   ],
+   "This hotel is cheaper than that one.": [
+    12.873,
+    15.195
+   ],
+   "The rooms are bigger here.": [
+    15.415,
+    17.261
+   ],
+   "It's closer to the airport.": [
+    17.481,
+    19.71
+   ],
+   "It's quieter at night.": [
+    19.93,
+    21.927
+   ],
+   "This course is harder, but it's more interesting.": [
+    22.147,
+    25.665
+   ],
+   "The morning class is better for me.": [
+    25.885,
+    28.08
+   ],
+   "Which professor is easier to understand?": [
+    28.3,
+    31.411
+   ],
+   "This class has less homework.": [
+    31.631,
+    33.802
+   ],
+   "I learn faster in a small group.": [
+    34.022,
+    36.542
+   ],
+   "The rent is higher downtown.": [
+    36.762,
+    38.817
+   ],
+   "It's farther from campus.": [
+    39.037,
+    41.162
+   ],
+   "It's the same price as the old one.": [
+    41.382,
+    44.087
+   ],
+   "This neighborhood is much safer.": [
+    44.307,
+    46.42
+   ],
+   "Which one is the cheapest?": [
+    46.64,
+    48.358
+   ],
+   "What's the most important thing for you?": [
+    48.578,
+    51.133
+   ],
+   "It's the best option for me.": [
+    51.353,
+    53.5
+   ],
+   "Did you find an apartment?": [
+    53.72,
+    55.636
+   ],
+   "I found two! The first one is bigger, but it's more expensive.": [
+    55.856,
+    60.674
+   ],
+   "And the second one?": [
+    60.894,
+    62.299
+   ],
+   "It's smaller, but it's closer to campus and much quieter.": [
+    62.519,
+    66.711
+   ],
+   "How far is the big one?": [
+    66.931,
+    68.754
+   ],
+   "It's forty minutes by train. The small one is a ten-minute walk.": [
+    68.974,
+    73.536
+   ],
+   "Sleep! I want the quietest room in the city.": [
+    76.531,
+    79.735
+   ],
+   "Then the small one is better for you.": [
+    79.955,
+    82.73
+   ],
+   "You're right. And it's the cheapest one on my list!": [
+    82.95,
+    86.491
+   ]
+  },
+  "dialog": {
+   "ru": [
+    53.72,
+    86.711
+   ],
+   "en": [
+    53.72,
+    86.711
+   ],
+   "es": [
+    53.72,
+    86.711
+   ],
+   "fr": [
+    53.72,
+    86.711
+   ],
+   "de": [
+    53.72,
+    86.711
+   ],
+   "it": [
+    53.72,
+    86.711
+   ],
+   "zh": [
+    53.72,
+    86.711
+   ]
+  }
  }
 }
