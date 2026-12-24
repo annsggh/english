@@ -2733,5 +2733,160 @@
     86.711
    ]
   }
+ },
+ "18": {
+  "file": "lesson-18-88b1652e1851.mp3",
+  "clips": {
+   "We could split the work.": [
+    0.0,
+    1.567
+   ],
+   "I agree with you.": [
+    1.787,
+    3.355
+   ],
+   "What if we start with a survey?": [
+    3.575,
+    5.816
+   ],
+   "I see your point, but we don't have much time.": [
+    6.036,
+    9.496
+   ],
+   "Let's vote on it.": [
+    9.716,
+    11.248
+   ],
+   "How about meeting on Tuesday?": [
+    11.468,
+    13.523
+   ],
+   "Why don't we make a shared document?": [
+    13.743,
+    16.089
+   ],
+   "Let's keep it simple.": [
+    16.309,
+    18.027
+   ],
+   "That's a great idea.": [
+    18.247,
+    19.977
+   ],
+   "That makes sense.": [
+    20.197,
+    21.66
+   ],
+   "That works for me.": [
+    21.88,
+    23.482
+   ],
+   "I was thinking the same thing.": [
+    23.702,
+    25.757
+   ],
+   "That's true, but it's a lot of work.": [
+    25.977,
+    28.706
+   ],
+   "I'm not sure about that.": [
+    28.926,
+    30.992
+   ],
+   "I see it a little differently.": [
+    31.212,
+    33.325
+   ],
+   "Could we try something else?": [
+    33.545,
+    35.775
+   ],
+   "What do you think?": [
+    35.995,
+    37.423
+   ],
+   "Who wants to do the slides?": [
+    37.643,
+    39.942
+   ],
+   "I can do the introduction.": [
+    40.162,
+    42.24
+   ],
+   "Are we all on the same page?": [
+    42.46,
+    44.875
+   ],
+   "Okay, our presentation is next Friday. Any ideas?": [
+    45.095,
+    49.333
+   ],
+   "What if we start with a short survey?": [
+    49.553,
+    52.06
+   ],
+   "I like it, but we only have one week.": [
+    52.28,
+    55.369
+   ],
+   "I see your point, but five questions are enough.": [
+    55.589,
+    59.327
+   ],
+   "That's true. How about asking students in the library?": [
+    59.547,
+    63.262
+   ],
+   "That makes sense. We could also put it online.": [
+    63.482,
+    66.699
+   ],
+   "I'm not sure about that. A lot of people don't answer online surveys.": [
+    66.919,
+    72.039
+   ],
+   "Okay, that's fair. Let's just go to the library.": [
+    72.259,
+    75.986
+   ],
+   "Great. Who wants to do the slides?": [
+    76.206,
+    78.899
+   ],
+   "I can do them. Could you write the introduction?": [
+    79.119,
+    82.149
+   ]
+  },
+  "dialog": {
+   "ru": [
+    45.095,
+    82.369
+   ],
+   "en": [
+    45.095,
+    82.369
+   ],
+   "es": [
+    45.095,
+    82.369
+   ],
+   "fr": [
+    45.095,
+    82.369
+   ],
+   "de": [
+    45.095,
+    82.369
+   ],
+   "it": [
+    45.095,
+    82.369
+   ],
+   "zh": [
+    45.095,
+    82.369
+   ]
+  }
  }
 }
