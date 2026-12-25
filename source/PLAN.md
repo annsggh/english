@@ -17,7 +17,7 @@
 - [x] 16. Прошлое подробно: Past Simple неправильные глаголы, рассказ о поездке
 - [x] 17. Сравнения: comparatives и superlatives, выбрать отель, курс, квартиру
 - [x] 18. Работа в группе: предложить идею, согласиться и вежливо не согласиться (I see your point, but…)
-- [ ] 19. Опыт: Present Perfect (Have you ever…? I've been to…), ever/never/already/yet
+- [x] 19. Опыт: Present Perfect (Have you ever…? I've been to…), ever/never/already/yet
 - [ ] 20. Повторение модуля 2 и мини-разговор о себе на 2 минуты
 
 ## Модуль 3: к уровню B1+ (уроки 21–30)

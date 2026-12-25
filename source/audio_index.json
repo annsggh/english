@@ -2888,5 +2888,160 @@
     82.369
    ]
   }
+ },
+ "19": {
+  "file": "lesson-19-5a3fc886d27f.mp3",
+  "clips": {
+   "I've been to Italy twice.": [
+    0.0,
+    2.252
+   ],
+   "Have you ever been to Japan?": [
+    2.472,
+    4.539
+   ],
+   "She's never tried sushi.": [
+    4.759,
+    6.721
+   ],
+   "I haven't finished the reading yet.": [
+    6.941,
+    9.612
+   ],
+   "I've already bought the tickets.": [
+    9.832,
+    12.072
+   ],
+   "Have you ever tried sushi?": [
+    12.292,
+    14.394
+   ],
+   "Have you ever lived abroad?": [
+    14.614,
+    16.506
+   ],
+   "Have you ever given a presentation in English?": [
+    16.726,
+    19.884
+   ],
+   "How many times have you been there?": [
+    20.104,
+    22.264
+   ],
+   "I've never been to Asia.": [
+    22.484,
+    24.319
+   ],
+   "I've tried it once.": [
+    24.539,
+    26.28
+   ],
+   "I've met people from all over the world.": [
+    26.5,
+    29.24
+   ],
+   "Have you checked in yet?": [
+    29.46,
+    31.271
+   ],
+   "I've just landed.": [
+    31.491,
+    33.094
+   ],
+   "We've already seen this movie.": [
+    33.314,
+    35.566
+   ],
+   "When did you go?": [
+    35.786,
+    37.156
+   ],
+   "I went there in 2023.": [
+    37.376,
+    40.337
+   ],
+   "What was it like?": [
+    40.557,
+    41.927
+   ],
+   "I've always wanted to go there.": [
+    42.147,
+    44.364
+   ],
+   "It's the best trip I've ever had.": [
+    44.584,
+    46.721
+   ],
+   "You travel a lot, right? Have you ever been to Japan?": [
+    46.941,
+    50.633
+   ],
+   "No, I've never been to Asia. But I've always wanted to go!": [
+    50.853,
+    54.719
+   ],
+   "You should! I went to Tokyo last spring.": [
+    54.939,
+    58.155
+   ],
+   "Wow! What was it like?": [
+    58.375,
+    60.268
+   ],
+   "Amazing. It's the best trip I've ever had. Have you ever tried real sushi?": [
+    60.488,
+    65.178
+   ],
+   "I've tried it once, but at the airport.": [
+    65.398,
+    68.231
+   ],
+   "That doesn't count! Have you made plans for the summer yet?": [
+    68.451,
+    72.248
+   ],
+   "Not yet. I haven't even finished my essay!": [
+    72.468,
+    75.974
+   ],
+   "I've just finished mine. Let's look at flights tonight!": [
+    76.194,
+    80.06
+   ],
+   "Deal! Just give me an hour.": [
+    80.28,
+    82.904
+   ]
+  },
+  "dialog": {
+   "ru": [
+    46.941,
+    83.124
+   ],
+   "en": [
+    46.941,
+    83.124
+   ],
+   "es": [
+    46.941,
+    83.124
+   ],
+   "fr": [
+    46.941,
+    83.124
+   ],
+   "de": [
+    46.941,
+    83.124
+   ],
+   "it": [
+    46.941,
+    83.124
+   ],
+   "zh": [
+    46.941,
+    83.124
+   ]
+  }
  }
 }
