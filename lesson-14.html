@@ -115,6 +115,35 @@ td b{color:var(--acc)}
 .next .lead{color:#c9c9c9}
 .next .gate{display:inline-block;background:var(--sign);color:#121212;font-weight:800;padding:6px 14px;border-radius:8px;margin-bottom:14px}
 .note{font-size:14px;color:var(--soft)}
+a.play{display:inline-flex;align-items:center;text-decoration:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0}
+.stats strong{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.stats span{font-size:15px}
+.slim{padding-block:clamp(18px,2.6vw,36px)}
+.flash{max-width:680px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);min-height:290px;display:flex;flex-direction:column;align-items:flex-start}
+.flash:focus{outline:0}
+.flash .meta{display:flex;justify-content:space-between;gap:12px;width:100%;font-size:14px;color:var(--soft);margin-bottom:18px}
+.flash .meta span:last-child{flex:none}
+.flash .ask{font-size:clamp(22px,4vw,28px);line-height:1.25;font-weight:800;margin-bottom:14px}
+.flash .hear{margin:4px auto 16px}.flash .hear .say{width:88px;height:88px}.flash .hear .say svg{width:40px;height:40px}
+.flash>.play{margin-top:auto;margin-bottom:0}
+.flash .ans{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:20px}
+.flash .ans b{display:block;font-size:clamp(20px,3.6vw,24px);line-height:1.3}
+.flash .ans .tr{color:var(--acc);font-size:16px}.flash .ans .ru{color:var(--soft);font-size:15px}
+.flash .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:auto}
+.flash .acts button{min-height:52px;border-radius:14px;font-weight:800;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.flash .acts .yes{background:var(--sign);border-color:var(--sign);color:#121212}
+.under{max-width:680px;margin:0 auto}.under .stats{justify-content:space-between;gap:10px 16px;margin-bottom:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin:14px 0 18px}
+.pick button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.3}
+.pick .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-weight:800}
+.pick [aria-pressed=true]{border-color:var(--ok)}.pick [aria-pressed=true] .n{background:#0a7a3d;color:#fff}
+.donebar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:24px}
+.donebar .play{margin:0}.donebar .play[aria-pressed=true]{background:#0a7a3d;color:#fff}
+.donebar a{color:var(--ink);font-weight:600;padding:10px 0}
+.route li.done .n{background:#0a7a3d}
+.home .done .num{background:#0a7a3d;color:#fff}
+.home .badge{display:block;color:var(--ok);font-size:14px;font-weight:600;margin-top:4px}
 @media(prefers-reduced-motion:no-preference){.say,.q .opts button{transition:background .15s,border-color .15s}}
 .route a{color:inherit;text-decoration:none}.route a:hover{text-decoration:underline}.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid #555;color:#fff;text-decoration:none}.pager a.go{background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800}.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.home a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--zone);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none}.home a:hover,.home a:focus-visible{outline:2px solid var(--ink)}.home .num{width:48px;height:48px;border-radius:50%;background:var(--sign);color:#121212;display:grid;place-items:center;font-weight:800;font-size:20px}.home b{display:block;font-size:19px;margin-bottom:4px}.home span.d{color:var(--soft);font-size:15px}.langbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:0 auto 12px}.langbar a,.langbar span{font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;border:1.5px solid #121212;color:#121212;text-decoration:none}.langbar span{background:#121212;color:var(--sign)}.langbar a:hover,.langbar a:focus-visible{background:rgba(0,0,0,.08)}</style>
 </head>
@@ -147,7 +176,7 @@ td b{color:var(--acc)}
 </header>
 
 <nav class="scroll" aria-label="Разделы урока">
-<a href="index.html">Все уроки</a><a href="#sounds">Произношение</a><a href="#phrases">Фразы</a><a href="#grammar">Предлоги</a><a href="#dialog">Диалог</a><a href="#quiz">Тест</a><a href="#homework">Задание</a><a href="#next">Дальше</a>
+<a href="index.html">Все уроки</a><a href="#sounds">Произношение</a><a href="#phrases">Фразы</a><a href="#grammar">Предлоги</a><a href="#dialog">Диалог</a><a href="#quiz">Тест</a><a href="#homework">Задание</a><a href="#next">Дальше</a><a href="review.html">Повторение</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -212,6 +241,7 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Задание до следующего урока</h2>
 <ol class="hw"><li><span>Напиши в трёх фразах, как дойти от твоего дома до ближайшей остановки: <b>Go straight ahead… Turn left at… It's next to…</b></span></li><li><span>Опиши, что находится рядом с твоим домом, с предлогами <b>next to, across from, between</b> (3–4 фразы).</span></li><li><span>Представь, что заказала Uber. Напиши водителю сообщение, где ты ждёшь: <b>I'm waiting at the main entrance, across from…</b></span></li><li><span>Скажи вслух весь диалог урока за себя, а потом за прохожего.</span></li></ol>
+<div class="donebar"><button class="play" id="mark" type="button" aria-pressed="false">Отметить урок пройденным</button><a href="review.html">Повторить фразы →</a></div>
 </div>
 </section>
 
@@ -226,13 +256,47 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 14, "route": [[11, "Мой день и привычки"], [12, "Прямо сейчас: звонки и видеосвязь"], [13, "Планы и договорённости: be going to"], [14, "Транспорт в городе: такси, метро и дорога"], [15, "Лекция на слух: как понять структуру и вести конспект"], [16, "Рассказ о поездке: неправильные глаголы в прошедшем времени"], [17, "Сравнения: выбрать отель, курс и квартиру"], [18, "Работа в группе: предложить идею и вежливо поспорить"], [19, "Мой опыт: Have you ever…? и Present Perfect"], [20, "Повторение модуля 2: рассказ о себе на 2 минуты"]], "snd": [["subway", "Метро в США. Ударение на первый слог: «САБ-уэй». В Лондоне метро называют the Underground или the Tube.", "Which way is the subway?", "(уич уэй из зэ сабвэй)"], ["straight", "Прямо. Буквы gh не читаются, слово звучит как «стрэйт». Ahead (вперёд) с ударением на «хэд».", "Go straight ahead.", "(гоу стрэйт эхэд)"], ["drop me off", "Высадить. Три слова сливаются в одно: «драпмиоф». Так говорят водителю такси или Uber.", "Could you drop me off here?", "(куд ю драпмиоф хир)"], ["across from", "Напротив, через дорогу. Ударение на «крос», а from звучит коротко: «фрэм».", "The station is across from the bank.", "(зэ стэйшн из экрос фрэм зэ бэнк)"], ["route", "Маршрут. В Америке говорят и «раут», и «рут», оба варианта правильные.", "What's the best route?", "(уотс зэ бэст раут)"]], "phr": [["Спросить дорогу", [["Excuse me, how do I get to the subway?", "экскьюз ми, хау ду ай гэт ту зэ сабвэй", "Простите, как пройти к метро?"], ["Which way is the subway?", "уич уэй из зэ сабвэй", "В какую сторону метро?"], ["Is it far from here?", "из ит фар фрэм хир", "Это далеко отсюда?"], ["Can I walk there?", "кэн ай уок зэр", "Туда можно дойти пешком?"], ["It's a five-minute walk.", "итс э файв минит уок", "Пять минут пешком."]]], ["Понять ответ", [["Go straight ahead.", "гоу стрэйт эхэд", "Идите прямо."], ["Turn left at the light.", "тёрн лэфт эт зэ лайт", "Поверните налево у светофора."], ["Turn right at the corner.", "тёрн райт эт зэ корнэ", "Поверните направо на углу."], ["The station is across from the bank.", "зэ стэйшн из экрос фрэм зэ бэнк", "Станция напротив банка."], ["It's next to the coffee shop.", "итс нэкст ту зэ кофи шоп", "Это рядом с кофейней."], ["It's between the hotel and the park.", "итс битуин зэ хоутэл энд зэ парк", "Это между отелем и парком."]]], ["Метро и автобус", [["Which line should I take?", "уич лайн шуд ай тэйк", "На какую линию мне сесть?"], ["Where do I change trains?", "уэр ду ай чэйндж трэйнз", "Где мне пересесть?"], ["Get off at the next stop.", "гэт оф эт зэ нэкст стоп", "Выходите на следующей остановке."], ["Does this bus go downtown?", "даз зис бас гоу даунтаун", "Этот автобус идёт в центр?"], ["How much is a ticket?", "хау мач из э тикит", "Сколько стоит билет?"]]], ["Такси и Uber", [["Can you take me to this address?", "кэн ю тэйк ми ту зис эдрэс", "Отвезёте меня по этому адресу? (показываешь телефон)"], ["I'm waiting at the main entrance.", "айм уэйтин эт зэ мэйн энтрэнс", "Я жду у главного входа."], ["My ride is waiting outside.", "май райд из уэйтин аутсайд", "Моя машина ждёт снаружи (ride = заказанная поездка)."], ["Could you drop me off here?", "куд ю драпмиоф хир", "Можете высадить меня здесь?"], ["Keep the change.", "кип зэ чэйндж", "Сдачи не надо."]]]], "dlg": [["b", "Ты", "Excuse me, how do I get to the subway?", "Простите, как пройти к метро?"], ["a", "Прохожий", "Go straight ahead and turn left at the light.", "Идите прямо и поверните налево у светофора."], ["b", "Ты", "Is it far from here?", "Это далеко отсюда?"], ["a", "Прохожий", "No, it's a five-minute walk. The station is across from the bank.", "Нет, пять минут пешком. Станция напротив банка."], ["b", "Ты", "Great. Which line should I take to the airport?", "Отлично. На какую линию сесть до аэропорта?"], ["a", "Прохожий", "Take the red line, then change to the blue line.", "Садитесь на красную линию, потом пересядьте на синюю."], ["b", "Ты", "Where do I change trains?", "Где мне пересесть?"], ["a", "Прохожий", "At Central Station. Then get off at the last stop.", "На Центральной. Потом выходите на конечной."], ["b", "Ты", "Thank you so much!", "Большое спасибо!"], ["a", "Прохожий", "No problem. Have a good trip!", "Не за что. Хорошей поездки!"]], "qz": [["«Простите, как пройти к метро?»", ["Excuse me, how do I get to the subway?", "Excuse me, how I go to subway?", "Excuse me, where is going the subway?"], 0], ["«Поверните налево у светофора»", ["Turn left on the light.", "Turn left at the light.", "Turn left in the light."], 1], ["«Станция напротив банка»", ["The station is across from the bank.", "The station is opposite of the bank.", "The station is front the bank."], 0], ["Ты в автобусе. Водитель говорит: «Выходите на следующей остановке». Это…", ["Get in at the next stop.", "Get off at the next stop.", "Get out at the next stop."], 1], ["Подъехало такси. Как сказать «Садись в такси»?", ["Get on the taxi.", "Get in the taxi.", "Get at the taxi."], 1], ["«It's a five-minute walk» значит…", ["Пять минут пешком.", "Пять минут на машине.", "Прогулка на пять минут."], 0], ["Как попросить водителя Uber высадить тебя здесь?", ["Could you drop me off here?", "Could you drop me here off?", "Could you put me out here?"], 0], ["It's ___ the hotel and the park.", ["next", "between", "across"], 1]], "audio": {"url": "audio/lesson-14-e0dc5ac848fb.mp3", "clips": {"Which way is the subway?": [0.0, 1.834], "Go straight ahead.": [2.054, 3.471], "Could you drop me off here?": [3.691, 5.595], "The station is across from the bank.": [5.815, 8.335], "What's the best route?": [8.555, 10.285], "Excuse me, how do I get to the subway?": [10.505, 13.279], "Is it far from here?": [13.499, 15.16], "Can I walk there?": [15.38, 16.831], "It's a five-minute walk.": [17.051, 18.955], "Turn left at the light.": [19.175, 20.963], "Turn right at the corner.": [21.183, 22.902], "It's next to the coffee shop.": [23.122, 25.397], "It's between the hotel and the park.": [25.617, 28.102], "Which line should I take?": [28.322, 30.052], "Where do I change trains?": [30.272, 32.373], "Get off at the next stop.": [32.593, 34.509], "Does this bus go downtown?": [34.729, 37.005], "How much is a ticket?": [37.225, 38.85], "Can you take me to this address?": [39.07, 41.59], "I'm waiting at the main entrance.": [41.81, 44.039], "My ride is waiting outside.": [44.259, 46.697], "Keep the change.": [46.917, 48.426], "Go straight ahead and turn left at the light.": [51.641, 54.753], "No, it's a five-minute walk. The station is across from the bank.": [56.853, 61.37], "Great. Which line should I take to the airport?": [61.59, 64.713], "Take the red line, then change to the blue line.": [64.933, 68.66], "At Central Station. Then get off at the last stop.": [71.201, 74.615], "Thank you so much!": [74.835, 76.553], "No problem. Have a good trip!": [76.773, 79.002]}, "dialog": [48.646, 79.222], "error": "Не удалось воспроизвести запись. Проверь подключение и попробуй снова."}, "t": {"listen": "Послушать", "this_lesson": "этот урок", "tr": ["[", "]"], "right": "Верно!", "correct": "Правильно: ", "answered": "Отвечено {d} из {t}.", "v_all": "Отлично, все верно! Можно идти дальше.", "v_good": "Хорошо! Повтори фразы, где ошиблась.", "v_again": "Повтори фразы урока и пройди тест ещё раз."}},T=D.t;
+const D={"n": 14, "route": [[11, "Мой день и привычки"], [12, "Прямо сейчас: звонки и видеосвязь"], [13, "Планы и договорённости: be going to"], [14, "Транспорт в городе: такси, метро и дорога"], [15, "Лекция на слух: как понять структуру и вести конспект"], [16, "Рассказ о поездке: неправильные глаголы в прошедшем времени"], [17, "Сравнения: выбрать отель, курс и квартиру"], [18, "Работа в группе: предложить идею и вежливо поспорить"], [19, "Мой опыт: Have you ever…? и Present Perfect"], [20, "Повторение модуля 2: рассказ о себе на 2 минуты"]], "snd": [["subway", "Метро в США. Ударение на первый слог: «САБ-уэй». В Лондоне метро называют the Underground или the Tube.", "Which way is the subway?", "(уич уэй из зэ сабвэй)"], ["straight", "Прямо. Буквы gh не читаются, слово звучит как «стрэйт». Ahead (вперёд) с ударением на «хэд».", "Go straight ahead.", "(гоу стрэйт эхэд)"], ["drop me off", "Высадить. Три слова сливаются в одно: «драпмиоф». Так говорят водителю такси или Uber.", "Could you drop me off here?", "(куд ю драпмиоф хир)"], ["across from", "Напротив, через дорогу. Ударение на «крос», а from звучит коротко: «фрэм».", "The station is across from the bank.", "(зэ стэйшн из экрос фрэм зэ бэнк)"], ["route", "Маршрут. В Америке говорят и «раут», и «рут», оба варианта правильные.", "What's the best route?", "(уотс зэ бэст раут)"]], "phr": [["Спросить дорогу", [["Excuse me, how do I get to the subway?", "экскьюз ми, хау ду ай гэт ту зэ сабвэй", "Простите, как пройти к метро?"], ["Which way is the subway?", "уич уэй из зэ сабвэй", "В какую сторону метро?"], ["Is it far from here?", "из ит фар фрэм хир", "Это далеко отсюда?"], ["Can I walk there?", "кэн ай уок зэр", "Туда можно дойти пешком?"], ["It's a five-minute walk.", "итс э файв минит уок", "Пять минут пешком."]]], ["Понять ответ", [["Go straight ahead.", "гоу стрэйт эхэд", "Идите прямо."], ["Turn left at the light.", "тёрн лэфт эт зэ лайт", "Поверните налево у светофора."], ["Turn right at the corner.", "тёрн райт эт зэ корнэ", "Поверните направо на углу."], ["The station is across from the bank.", "зэ стэйшн из экрос фрэм зэ бэнк", "Станция напротив банка."], ["It's next to the coffee shop.", "итс нэкст ту зэ кофи шоп", "Это рядом с кофейней."], ["It's between the hotel and the park.", "итс битуин зэ хоутэл энд зэ парк", "Это между отелем и парком."]]], ["Метро и автобус", [["Which line should I take?", "уич лайн шуд ай тэйк", "На какую линию мне сесть?"], ["Where do I change trains?", "уэр ду ай чэйндж трэйнз", "Где мне пересесть?"], ["Get off at the next stop.", "гэт оф эт зэ нэкст стоп", "Выходите на следующей остановке."], ["Does this bus go downtown?", "даз зис бас гоу даунтаун", "Этот автобус идёт в центр?"], ["How much is a ticket?", "хау мач из э тикит", "Сколько стоит билет?"]]], ["Такси и Uber", [["Can you take me to this address?", "кэн ю тэйк ми ту зис эдрэс", "Отвезёте меня по этому адресу? (показываешь телефон)"], ["I'm waiting at the main entrance.", "айм уэйтин эт зэ мэйн энтрэнс", "Я жду у главного входа."], ["My ride is waiting outside.", "май райд из уэйтин аутсайд", "Моя машина ждёт снаружи (ride = заказанная поездка)."], ["Could you drop me off here?", "куд ю драпмиоф хир", "Можете высадить меня здесь?"], ["Keep the change.", "кип зэ чэйндж", "Сдачи не надо."]]]], "dlg": [["b", "Ты", "Excuse me, how do I get to the subway?", "Простите, как пройти к метро?"], ["a", "Прохожий", "Go straight ahead and turn left at the light.", "Идите прямо и поверните налево у светофора."], ["b", "Ты", "Is it far from here?", "Это далеко отсюда?"], ["a", "Прохожий", "No, it's a five-minute walk. The station is across from the bank.", "Нет, пять минут пешком. Станция напротив банка."], ["b", "Ты", "Great. Which line should I take to the airport?", "Отлично. На какую линию сесть до аэропорта?"], ["a", "Прохожий", "Take the red line, then change to the blue line.", "Садитесь на красную линию, потом пересядьте на синюю."], ["b", "Ты", "Where do I change trains?", "Где мне пересесть?"], ["a", "Прохожий", "At Central Station. Then get off at the last stop.", "На Центральной. Потом выходите на конечной."], ["b", "Ты", "Thank you so much!", "Большое спасибо!"], ["a", "Прохожий", "No problem. Have a good trip!", "Не за что. Хорошей поездки!"]], "qz": [["«Простите, как пройти к метро?»", ["Excuse me, how do I get to the subway?", "Excuse me, how I go to subway?", "Excuse me, where is going the subway?"], 0], ["«Поверните налево у светофора»", ["Turn left on the light.", "Turn left at the light.", "Turn left in the light."], 1], ["«Станция напротив банка»", ["The station is across from the bank.", "The station is opposite of the bank.", "The station is front the bank."], 0], ["Ты в автобусе. Водитель говорит: «Выходите на следующей остановке». Это…", ["Get in at the next stop.", "Get off at the next stop.", "Get out at the next stop."], 1], ["Подъехало такси. Как сказать «Садись в такси»?", ["Get on the taxi.", "Get in the taxi.", "Get at the taxi."], 1], ["«It's a five-minute walk» значит…", ["Пять минут пешком.", "Пять минут на машине.", "Прогулка на пять минут."], 0], ["Как попросить водителя Uber высадить тебя здесь?", ["Could you drop me off here?", "Could you drop me here off?", "Could you put me out here?"], 0], ["It's ___ the hotel and the park.", ["next", "between", "across"], 1]], "audio": {"url": "audio/lesson-14-e0dc5ac848fb.mp3", "clips": {"Which way is the subway?": [0.0, 1.834], "Go straight ahead.": [2.054, 3.471], "Could you drop me off here?": [3.691, 5.595], "The station is across from the bank.": [5.815, 8.335], "What's the best route?": [8.555, 10.285], "Excuse me, how do I get to the subway?": [10.505, 13.279], "Is it far from here?": [13.499, 15.16], "Can I walk there?": [15.38, 16.831], "It's a five-minute walk.": [17.051, 18.955], "Turn left at the light.": [19.175, 20.963], "Turn right at the corner.": [21.183, 22.902], "It's next to the coffee shop.": [23.122, 25.397], "It's between the hotel and the park.": [25.617, 28.102], "Which line should I take?": [28.322, 30.052], "Where do I change trains?": [30.272, 32.373], "Get off at the next stop.": [32.593, 34.509], "Does this bus go downtown?": [34.729, 37.005], "How much is a ticket?": [37.225, 38.85], "Can you take me to this address?": [39.07, 41.59], "I'm waiting at the main entrance.": [41.81, 44.039], "My ride is waiting outside.": [44.259, 46.697], "Keep the change.": [46.917, 48.426], "Go straight ahead and turn left at the light.": [51.641, 54.753], "No, it's a five-minute walk. The station is across from the bank.": [56.853, 61.37], "Great. Which line should I take to the airport?": [61.59, 64.713], "Take the red line, then change to the blue line.": [64.933, 68.66], "At Central Station. Then get off at the last stop.": [71.201, 74.615], "Thank you so much!": [74.835, 76.553], "No problem. Have a good trip!": [76.773, 79.002]}, "dialog": [48.646, 79.222], "error": "Не удалось воспроизвести запись. Проверь подключение и попробуй снова."}, "t": {"listen": "Послушать", "this_lesson": "этот урок", "tr": ["[", "]"], "right": "Верно!", "correct": "Правильно: ", "answered": "Отвечено {d} из {t}.", "v_all": "Отлично, все верно! Можно идти дальше.", "v_good": "Хорошо! Повтори фразы, где ошиблась.", "v_again": "Повтори фразы урока и пройди тест ещё раз.", "mark": "Отметить урок пройденным", "marked": "✓ Урок пройден"}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
-$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
+// Learner's progress, kept in this browser only (localStorage), shared by all pages and languages.
+// {done:{lesson:day}, cards:{'English phrase':[box,dueDay]}, days:[day,...], today:[day,cardsFinished,newCardsSeen]}; day = local calendar day number.
+const progress = (() => {
+  const KEY = 'english-course-progress';
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  let memory = null; // used when the browser blocks storage
+  const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+  const read = () => {
+    let s = memory;
+    if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    s = obj(s);
+    return {...s, done: obj(s.done), cards: obj(s.cards), days: Array.isArray(s.days) ? s.days : [], today: Array.isArray(s.today) ? s.today : [0, 0, 0]};
+  };
+  const update = change => {
+    const s = read();
+    change(s);
+    try { localStorage.setItem(KEY, JSON.stringify(s)); memory = null; } catch (e) { memory = s; }
+  };
+  const addDay = s => { if (!s.days.includes(today())) s.days.push(today()); };
+  const streak = () => {
+    const days = new Set(read().days);
+    let d = today(), n = 0;
+    if (!days.has(d)) d--; // today is not over yet
+    while (days.has(d)) { n++; d--; }
+    return n;
+  };
+  const isDone = n => n in read().done;
+  // studied: the lesson was done now, so today counts for the streak (not when old lessons are just ticked in the list).
+  const setDone = (n, on, studied) => update(s => {
+    if (on) { s.done[n] ??= today(); if (studied) addDay(s); } else delete s.done[n];
+  });
+  return {today, read, update, addDay, streak, isDone, setDone};
+})();
+
+$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');
 $('phr').innerHTML=D.phr.map(g=>`<div class="grp">${esc(g[0])}</div><div class="grid">${g[1].map(p=>`<div class="ph">${btn(p[0])}<div><b>${esc(p[0])}</b><span class="tr">${esc(T.tr[0]+p[1]+T.tr[1])}</span>${note(p[2])}</div></div>`).join('')}</div>`).join('');
 $('dlg').innerHTML=D.dlg.map(d=>`<div class="line ${d[0]}">${btn(d[2])}<div class="bubble txt"><div class="who">${esc(d[1])}</div><b>${esc(d[2])}</b>${note(d[3])}</div></div>`).join('');
@@ -291,10 +355,11 @@ const claim = button => {
 const play = (range, button) => {
   const token = claim(button);
   if (!token) return;
-  const [begin,end] = range;
+  const [begin,end,file] = range; // file: only on the review page, where clips come from many lessons
   token.end = end;
   try {
-    if (!player.src) player.src = D.audio.url;
+    const src = file || D.audio.url;
+    if (player.getAttribute('src') !== src) player.src = src;
     player.currentTime = begin;
     Promise.resolve(player.play()).catch(() => fail(token));
   } catch { fail(token); }
@@ -323,14 +388,21 @@ document.addEventListener('click',e => {
   const b = e.target.closest('.say');
   if (!b) return;
   const t = b.dataset.say;
-  if (D.audio.url && Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
+  if (Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
   else speak([t],b,.85);
 });
-all.addEventListener('click',() => {
+all?.addEventListener('click',() => {
   if (D.audio.url && D.audio.dialog) play(D.audio.dialog,all);
   else speak([...document.querySelectorAll('#dlg .say')].map(b => b.dataset.say),all,.9);
 });
 
+// Lesson done: automatically after the last quiz question, or by hand with the button.
+const mark=$('mark');
+const showDone=()=>{const on=progress.isDone(D.n);mark.textContent=on?T.marked:T.mark;mark.setAttribute('aria-pressed',on);document.querySelectorAll('#route li').forEach(li=>li.classList.toggle('done',progress.isDone(li.dataset.lesson)))};
+mark.addEventListener('click',()=>{progress.setDone(D.n,!progress.isDone(D.n),true);showDone()});
+qEl.addEventListener('click',e=>{if(e.target.closest('button[data-q]')&&Object.keys(st.a).length===qz.length){progress.setDone(D.n,true,true);showDone()}});
+addEventListener('pageshow',showDone);
+showDone();
 }
 </script>
 </body>

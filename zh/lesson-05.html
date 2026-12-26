@@ -115,6 +115,35 @@ td b{color:var(--acc)}
 .next .lead{color:#c9c9c9}
 .next .gate{display:inline-block;background:var(--sign);color:#121212;font-weight:800;padding:6px 14px;border-radius:8px;margin-bottom:14px}
 .note{font-size:14px;color:var(--soft)}
+a.play{display:inline-flex;align-items:center;text-decoration:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0}
+.stats strong{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.stats span{font-size:15px}
+.slim{padding-block:clamp(18px,2.6vw,36px)}
+.flash{max-width:680px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);min-height:290px;display:flex;flex-direction:column;align-items:flex-start}
+.flash:focus{outline:0}
+.flash .meta{display:flex;justify-content:space-between;gap:12px;width:100%;font-size:14px;color:var(--soft);margin-bottom:18px}
+.flash .meta span:last-child{flex:none}
+.flash .ask{font-size:clamp(22px,4vw,28px);line-height:1.25;font-weight:800;margin-bottom:14px}
+.flash .hear{margin:4px auto 16px}.flash .hear .say{width:88px;height:88px}.flash .hear .say svg{width:40px;height:40px}
+.flash>.play{margin-top:auto;margin-bottom:0}
+.flash .ans{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:20px}
+.flash .ans b{display:block;font-size:clamp(20px,3.6vw,24px);line-height:1.3}
+.flash .ans .tr{color:var(--acc);font-size:16px}.flash .ans .ru{color:var(--soft);font-size:15px}
+.flash .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:auto}
+.flash .acts button{min-height:52px;border-radius:14px;font-weight:800;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.flash .acts .yes{background:var(--sign);border-color:var(--sign);color:#121212}
+.under{max-width:680px;margin:0 auto}.under .stats{justify-content:space-between;gap:10px 16px;margin-bottom:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin:14px 0 18px}
+.pick button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.3}
+.pick .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-weight:800}
+.pick [aria-pressed=true]{border-color:var(--ok)}.pick [aria-pressed=true] .n{background:#0a7a3d;color:#fff}
+.donebar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:24px}
+.donebar .play{margin:0}.donebar .play[aria-pressed=true]{background:#0a7a3d;color:#fff}
+.donebar a{color:var(--ink);font-weight:600;padding:10px 0}
+.route li.done .n{background:#0a7a3d}
+.home .done .num{background:#0a7a3d;color:#fff}
+.home .badge{display:block;color:var(--ok);font-size:14px;font-weight:600;margin-top:4px}
 @media(prefers-reduced-motion:no-preference){.say,.q .opts button{transition:background .15s,border-color .15s}}
 .route a{color:inherit;text-decoration:none}.route a:hover{text-decoration:underline}.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid #555;color:#fff;text-decoration:none}.pager a.go{background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800}.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.home a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--zone);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none}.home a:hover,.home a:focus-visible{outline:2px solid var(--ink)}.home .num{width:48px;height:48px;border-radius:50%;background:var(--sign);color:#121212;display:grid;place-items:center;font-weight:800;font-size:20px}.home b{display:block;font-size:19px;margin-bottom:4px}.home span.d{color:var(--soft);font-size:15px}.langbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:0 auto 12px}.langbar a,.langbar span{font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;border:1.5px solid #121212;color:#121212;text-decoration:none}.langbar span{background:#121212;color:var(--sign)}.langbar a:hover,.langbar a:focus-visible{background:rgba(0,0,0,.08)}</style>
 </head>
@@ -147,7 +176,7 @@ td b{color:var(--acc)}
 </header>
 
 <nav class="scroll" aria-label="本课内容">
-<a href="index.html">全部课程</a><a href="#sounds">发音</a><a href="#phrases">句子</a><a href="#grammar">can / could / may</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a>
+<a href="index.html">全部课程</a><a href="#sounds">发音</a><a href="#phrases">句子</a><a href="#grammar">can / could / may</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a><a href="review.html">复习</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -212,6 +241,7 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>课后作业</h2>
 <ol class="hw"><li><span>把 4 个课堂用句写在卡片上，随身带着。</span></li><li><span>大声说 5 个用 could 的请求：<b>Could you…?</b> 和 <b>Could I…?</b></span></li><li><span>下节课至少用英语问一个问题。再短也算。</span></li><li><span>用英语写下你的课程名称，并为每门课准备一个问题。</span></li></ol>
+<div class="donebar"><button class="play" id="mark" type="button" aria-pressed="false">标记本课为已完成</button><a href="review.html">复习句子 →</a></div>
 </div>
 </section>
 
@@ -226,13 +256,47 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 5, "route": [[1, "你好，很高兴认识你"], [2, "数字、价格、时间和日期"], [3, "介绍自己：学习和工作"], [4, "在机场和路上"], [5, "课堂上：向老师提问"], [6, "酒店和公寓"], [7, "和同学、同事闲聊（small talk）"], [8, "学习和工作中的邮件与消息"], [9, "咖啡馆、商店和钱"], [10, "求助、健康和遇到问题"]], "snd": [["could, would", "字母 l 不发音。", "Could you help me?", "/kʊd ju hɛlp mi/"], ["assignment", "g 不发音。意思是作业、老师布置的任务。", "assignment", "/əˈsaɪnmənt/"], ["schedule", "美式读\"SKE-jool\"，英式读\"SHED-yool\"。意思是时间表、课程表。", "schedule", "/ˈskɛdʒul/"], ["lecture", "大课、讲座。t 读起来像\"ch\"。", "lecture", "/ˈlɛktʃər/"], ["question", "中间的音像\"ch\"。", "I have a question.", "/aɪ hæv ə ˈkwɛstʃən/"]], "phr": [["请对方重复", [["Could you repeat that, please?", "kʊd ju rɪˈpit ðæt pliz", "请您再说一遍好吗？"], ["Could you speak more slowly?", "kʊd ju spik mɔr ˈsloʊli", "您能说慢一点吗？"], ["Could you spell that?", "kʊd ju spɛl ðæt", "您能拼一下吗？"], ["Could you give an example?", "kʊd ju ɡɪv ən ɪɡˈzæmpəl", "您能举个例子吗？"]]], ["提问", [["I have a question.", "aɪ hæv ə ˈkwɛstʃən", "我有一个问题。"], ["What does this word mean?", "wʌt dʌz ðɪs wɜrd min", "这个词是什么意思？"], ["How do you say this in English?", "haʊ də ju seɪ ðɪs ɪn ˈɪŋɡlɪʃ", "这个用英语怎么说？"], ["When is the deadline?", "wɛn ɪz ðə ˈdɛdlaɪn", "截止日期是什么时候？"], ["Will this be on the exam?", "wɪl ðɪs bi ɑn ði ɪɡˈzæm", "这个会考吗？"]]], ["参与讨论", [["I agree.", "aɪ əˈɡri", "我同意。"], ["I disagree, because…", "aɪ ˌdɪsəˈɡri bɪˈkɔz", "我不同意，因为……"], ["In my opinion…", "ɪn maɪ əˈpɪnjən", "我认为……"], ["Can I add something?", "kæn aɪ æd ˈsʌmθɪŋ", "我可以补充一点吗？"], ["Sorry, I'm late.", "ˈsɑri aɪm leɪt", "对不起，我迟到了。"]]], ["约时间", [["Do you have office hours?", "du ju hæv ˈɔfɪs aʊərz", "您有答疑时间吗？（office hours）"], ["Can we meet after class?", "kæn wi mit ˈæftər klæs", "下课后我们能见一面吗？"], ["Can I send it by email?", "kæn aɪ sɛnd ɪt baɪ ˈimeɪl", "我可以用邮件发给您吗？"], ["Could I have more time?", "kʊd aɪ hæv mɔr taɪm", "我能多要一些时间吗？"]]]], "dlg": [["b", "你", "Excuse me, Professor Smith. Do you have a minute?", "打扰一下，Smith 教授。您有一分钟吗？"], ["a", "教授", "Sure. How can I help?", "当然。有什么可以帮你？"], ["b", "你", "I have a question about the assignment. When is the deadline?", "我有一个关于作业的问题。截止日期是什么时候？"], ["a", "教授", "It's due next Friday.", "下周五交。"], ["b", "你", "Sorry, could you repeat that, please?", "对不起，您能再说一遍吗？"], ["a", "教授", "Next Friday, the tenth.", "下周五，十号。"], ["b", "你", "Thank you. Can I send it by email?", "谢谢。我可以用邮件发给您吗？"], ["a", "教授", "Yes, of course. And come to my office hours if you need help.", "可以，当然。需要帮助的话就来我的答疑时间。"], ["b", "你", "Great, thank you very much!", "太好了，非常感谢！"]], "qz": [["对教授最礼貌的说法：", ["Repeat!", "Can you repeat?", "Could you repeat that, please?"], 2], ["怎么问一个词的意思？", ["What does this word mean?", "What this word means?", "What mean this word?"], 0], ["\"Assignment\" 是……", ["时间表", "作业", "考试"], 1], ["怎么礼貌地表示不同意？", ["No!", "I disagree, because…", "You are wrong."], 1], ["选出正确的句子。", ["Could you to help me?", "Could you help me?", "Could you helping me?"], 1], ["\"Office hours\" 是……", ["公司的营业时间", "教授接待学生的答疑时间", "一个工作日"], 1], ["你上课迟到了：", ["Sorry, I'm late.", "Hello, late.", "I am sorry late."], 0], ["怎么开始表达你的观点？", ["In my opinion…", "My opinion is say…", "I opinion…"], 0]], "audio": {"url": "../audio/lesson-05-7ee19c1f09e0.mp3", "clips": {"Could you help me?": [0.0, 1.3], "assignment": [1.52, 2.693], "schedule": [2.913, 3.9], "lecture": [4.12, 5.177], "I have a question.": [5.397, 6.813], "Could you repeat that, please?": [7.033, 9.193], "Could you speak more slowly?": [9.413, 11.421], "Could you spell that?": [11.641, 13.139], "Could you give an example?": [13.359, 14.927], "What does this word mean?": [15.147, 17.387], "How do you say this in English?": [17.607, 20.162], "When is the deadline?": [20.382, 21.937], "Will this be on the exam?": [22.157, 24.062], "I agree.": [24.282, 25.478], "I disagree, because…": [25.698, 27.695], "In my opinion…": [27.915, 29.412], "Can I add something?": [29.632, 31.258], "Sorry, I'm late.": [31.478, 33.533], "Do you have office hours?": [33.753, 35.657], "Can we meet after class?": [35.877, 38.083], "Can I send it by email?": [38.303, 40.358], "Could I have more time?": [40.578, 42.203], "Excuse me, Professor Smith. Do you have a minute?": [42.423, 46.162], "Sure. How can I help?": [46.382, 48.193], "I have a question about the assignment. When is the deadline?": [48.413, 52.256], "It's due next Friday.": [52.476, 54.264], "Sorry, could you repeat that, please?": [54.484, 57.271], "Next Friday, the tenth.": [57.491, 59.534], "Thank you. Can I send it by email?": [59.754, 62.459], "Yes, of course. And come to my office hours if you need help.": [62.679, 66.894], "Great, thank you very much!": [67.114, 69.378]}, "dialog": [42.423, 69.598], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。"}},T=D.t;
+const D={"n": 5, "route": [[1, "你好，很高兴认识你"], [2, "数字、价格、时间和日期"], [3, "介绍自己：学习和工作"], [4, "在机场和路上"], [5, "课堂上：向老师提问"], [6, "酒店和公寓"], [7, "和同学、同事闲聊（small talk）"], [8, "学习和工作中的邮件与消息"], [9, "咖啡馆、商店和钱"], [10, "求助、健康和遇到问题"]], "snd": [["could, would", "字母 l 不发音。", "Could you help me?", "/kʊd ju hɛlp mi/"], ["assignment", "g 不发音。意思是作业、老师布置的任务。", "assignment", "/əˈsaɪnmənt/"], ["schedule", "美式读\"SKE-jool\"，英式读\"SHED-yool\"。意思是时间表、课程表。", "schedule", "/ˈskɛdʒul/"], ["lecture", "大课、讲座。t 读起来像\"ch\"。", "lecture", "/ˈlɛktʃər/"], ["question", "中间的音像\"ch\"。", "I have a question.", "/aɪ hæv ə ˈkwɛstʃən/"]], "phr": [["请对方重复", [["Could you repeat that, please?", "kʊd ju rɪˈpit ðæt pliz", "请您再说一遍好吗？"], ["Could you speak more slowly?", "kʊd ju spik mɔr ˈsloʊli", "您能说慢一点吗？"], ["Could you spell that?", "kʊd ju spɛl ðæt", "您能拼一下吗？"], ["Could you give an example?", "kʊd ju ɡɪv ən ɪɡˈzæmpəl", "您能举个例子吗？"]]], ["提问", [["I have a question.", "aɪ hæv ə ˈkwɛstʃən", "我有一个问题。"], ["What does this word mean?", "wʌt dʌz ðɪs wɜrd min", "这个词是什么意思？"], ["How do you say this in English?", "haʊ də ju seɪ ðɪs ɪn ˈɪŋɡlɪʃ", "这个用英语怎么说？"], ["When is the deadline?", "wɛn ɪz ðə ˈdɛdlaɪn", "截止日期是什么时候？"], ["Will this be on the exam?", "wɪl ðɪs bi ɑn ði ɪɡˈzæm", "这个会考吗？"]]], ["参与讨论", [["I agree.", "aɪ əˈɡri", "我同意。"], ["I disagree, because…", "aɪ ˌdɪsəˈɡri bɪˈkɔz", "我不同意，因为……"], ["In my opinion…", "ɪn maɪ əˈpɪnjən", "我认为……"], ["Can I add something?", "kæn aɪ æd ˈsʌmθɪŋ", "我可以补充一点吗？"], ["Sorry, I'm late.", "ˈsɑri aɪm leɪt", "对不起，我迟到了。"]]], ["约时间", [["Do you have office hours?", "du ju hæv ˈɔfɪs aʊərz", "您有答疑时间吗？（office hours）"], ["Can we meet after class?", "kæn wi mit ˈæftər klæs", "下课后我们能见一面吗？"], ["Can I send it by email?", "kæn aɪ sɛnd ɪt baɪ ˈimeɪl", "我可以用邮件发给您吗？"], ["Could I have more time?", "kʊd aɪ hæv mɔr taɪm", "我能多要一些时间吗？"]]]], "dlg": [["b", "你", "Excuse me, Professor Smith. Do you have a minute?", "打扰一下，Smith 教授。您有一分钟吗？"], ["a", "教授", "Sure. How can I help?", "当然。有什么可以帮你？"], ["b", "你", "I have a question about the assignment. When is the deadline?", "我有一个关于作业的问题。截止日期是什么时候？"], ["a", "教授", "It's due next Friday.", "下周五交。"], ["b", "你", "Sorry, could you repeat that, please?", "对不起，您能再说一遍吗？"], ["a", "教授", "Next Friday, the tenth.", "下周五，十号。"], ["b", "你", "Thank you. Can I send it by email?", "谢谢。我可以用邮件发给您吗？"], ["a", "教授", "Yes, of course. And come to my office hours if you need help.", "可以，当然。需要帮助的话就来我的答疑时间。"], ["b", "你", "Great, thank you very much!", "太好了，非常感谢！"]], "qz": [["对教授最礼貌的说法：", ["Repeat!", "Can you repeat?", "Could you repeat that, please?"], 2], ["怎么问一个词的意思？", ["What does this word mean?", "What this word means?", "What mean this word?"], 0], ["\"Assignment\" 是……", ["时间表", "作业", "考试"], 1], ["怎么礼貌地表示不同意？", ["No!", "I disagree, because…", "You are wrong."], 1], ["选出正确的句子。", ["Could you to help me?", "Could you help me?", "Could you helping me?"], 1], ["\"Office hours\" 是……", ["公司的营业时间", "教授接待学生的答疑时间", "一个工作日"], 1], ["你上课迟到了：", ["Sorry, I'm late.", "Hello, late.", "I am sorry late."], 0], ["怎么开始表达你的观点？", ["In my opinion…", "My opinion is say…", "I opinion…"], 0]], "audio": {"url": "../audio/lesson-05-7ee19c1f09e0.mp3", "clips": {"Could you help me?": [0.0, 1.3], "assignment": [1.52, 2.693], "schedule": [2.913, 3.9], "lecture": [4.12, 5.177], "I have a question.": [5.397, 6.813], "Could you repeat that, please?": [7.033, 9.193], "Could you speak more slowly?": [9.413, 11.421], "Could you spell that?": [11.641, 13.139], "Could you give an example?": [13.359, 14.927], "What does this word mean?": [15.147, 17.387], "How do you say this in English?": [17.607, 20.162], "When is the deadline?": [20.382, 21.937], "Will this be on the exam?": [22.157, 24.062], "I agree.": [24.282, 25.478], "I disagree, because…": [25.698, 27.695], "In my opinion…": [27.915, 29.412], "Can I add something?": [29.632, 31.258], "Sorry, I'm late.": [31.478, 33.533], "Do you have office hours?": [33.753, 35.657], "Can we meet after class?": [35.877, 38.083], "Can I send it by email?": [38.303, 40.358], "Could I have more time?": [40.578, 42.203], "Excuse me, Professor Smith. Do you have a minute?": [42.423, 46.162], "Sure. How can I help?": [46.382, 48.193], "I have a question about the assignment. When is the deadline?": [48.413, 52.256], "It's due next Friday.": [52.476, 54.264], "Sorry, could you repeat that, please?": [54.484, 57.271], "Next Friday, the tenth.": [57.491, 59.534], "Thank you. Can I send it by email?": [59.754, 62.459], "Yes, of course. And come to my office hours if you need help.": [62.679, 66.894], "Great, thank you very much!": [67.114, 69.378]}, "dialog": [42.423, 69.598], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。", "mark": "标记本课为已完成", "marked": "✓ 本课已完成"}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
-$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
+// Learner's progress, kept in this browser only (localStorage), shared by all pages and languages.
+// {done:{lesson:day}, cards:{'English phrase':[box,dueDay]}, days:[day,...], today:[day,cardsFinished,newCardsSeen]}; day = local calendar day number.
+const progress = (() => {
+  const KEY = 'english-course-progress';
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  let memory = null; // used when the browser blocks storage
+  const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+  const read = () => {
+    let s = memory;
+    if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    s = obj(s);
+    return {...s, done: obj(s.done), cards: obj(s.cards), days: Array.isArray(s.days) ? s.days : [], today: Array.isArray(s.today) ? s.today : [0, 0, 0]};
+  };
+  const update = change => {
+    const s = read();
+    change(s);
+    try { localStorage.setItem(KEY, JSON.stringify(s)); memory = null; } catch (e) { memory = s; }
+  };
+  const addDay = s => { if (!s.days.includes(today())) s.days.push(today()); };
+  const streak = () => {
+    const days = new Set(read().days);
+    let d = today(), n = 0;
+    if (!days.has(d)) d--; // today is not over yet
+    while (days.has(d)) { n++; d--; }
+    return n;
+  };
+  const isDone = n => n in read().done;
+  // studied: the lesson was done now, so today counts for the streak (not when old lessons are just ticked in the list).
+  const setDone = (n, on, studied) => update(s => {
+    if (on) { s.done[n] ??= today(); if (studied) addDay(s); } else delete s.done[n];
+  });
+  return {today, read, update, addDay, streak, isDone, setDone};
+})();
+
+$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');
 $('phr').innerHTML=D.phr.map(g=>`<div class="grp">${esc(g[0])}</div><div class="grid">${g[1].map(p=>`<div class="ph">${btn(p[0])}<div><b>${esc(p[0])}</b><span class="tr">${esc(T.tr[0]+p[1]+T.tr[1])}</span>${note(p[2])}</div></div>`).join('')}</div>`).join('');
 $('dlg').innerHTML=D.dlg.map(d=>`<div class="line ${d[0]}">${btn(d[2])}<div class="bubble txt"><div class="who">${esc(d[1])}</div><b>${esc(d[2])}</b>${note(d[3])}</div></div>`).join('');
@@ -291,10 +355,11 @@ const claim = button => {
 const play = (range, button) => {
   const token = claim(button);
   if (!token) return;
-  const [begin,end] = range;
+  const [begin,end,file] = range; // file: only on the review page, where clips come from many lessons
   token.end = end;
   try {
-    if (!player.src) player.src = D.audio.url;
+    const src = file || D.audio.url;
+    if (player.getAttribute('src') !== src) player.src = src;
     player.currentTime = begin;
     Promise.resolve(player.play()).catch(() => fail(token));
   } catch { fail(token); }
@@ -323,14 +388,21 @@ document.addEventListener('click',e => {
   const b = e.target.closest('.say');
   if (!b) return;
   const t = b.dataset.say;
-  if (D.audio.url && Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
+  if (Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
   else speak([t],b,.85);
 });
-all.addEventListener('click',() => {
+all?.addEventListener('click',() => {
   if (D.audio.url && D.audio.dialog) play(D.audio.dialog,all);
   else speak([...document.querySelectorAll('#dlg .say')].map(b => b.dataset.say),all,.9);
 });
 
+// Lesson done: automatically after the last quiz question, or by hand with the button.
+const mark=$('mark');
+const showDone=()=>{const on=progress.isDone(D.n);mark.textContent=on?T.marked:T.mark;mark.setAttribute('aria-pressed',on);document.querySelectorAll('#route li').forEach(li=>li.classList.toggle('done',progress.isDone(li.dataset.lesson)))};
+mark.addEventListener('click',()=>{progress.setDone(D.n,!progress.isDone(D.n),true);showDone()});
+qEl.addEventListener('click',e=>{if(e.target.closest('button[data-q]')&&Object.keys(st.a).length===qz.length){progress.setDone(D.n,true,true);showDone()}});
+addEventListener('pageshow',showDone);
+showDone();
 }
 </script>
 </body>

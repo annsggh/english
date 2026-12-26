@@ -115,6 +115,35 @@ td b{color:var(--acc)}
 .next .lead{color:#c9c9c9}
 .next .gate{display:inline-block;background:var(--sign);color:#121212;font-weight:800;padding:6px 14px;border-radius:8px;margin-bottom:14px}
 .note{font-size:14px;color:var(--soft)}
+a.play{display:inline-flex;align-items:center;text-decoration:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0}
+.stats strong{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.stats span{font-size:15px}
+.slim{padding-block:clamp(18px,2.6vw,36px)}
+.flash{max-width:680px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);min-height:290px;display:flex;flex-direction:column;align-items:flex-start}
+.flash:focus{outline:0}
+.flash .meta{display:flex;justify-content:space-between;gap:12px;width:100%;font-size:14px;color:var(--soft);margin-bottom:18px}
+.flash .meta span:last-child{flex:none}
+.flash .ask{font-size:clamp(22px,4vw,28px);line-height:1.25;font-weight:800;margin-bottom:14px}
+.flash .hear{margin:4px auto 16px}.flash .hear .say{width:88px;height:88px}.flash .hear .say svg{width:40px;height:40px}
+.flash>.play{margin-top:auto;margin-bottom:0}
+.flash .ans{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:20px}
+.flash .ans b{display:block;font-size:clamp(20px,3.6vw,24px);line-height:1.3}
+.flash .ans .tr{color:var(--acc);font-size:16px}.flash .ans .ru{color:var(--soft);font-size:15px}
+.flash .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:auto}
+.flash .acts button{min-height:52px;border-radius:14px;font-weight:800;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.flash .acts .yes{background:var(--sign);border-color:var(--sign);color:#121212}
+.under{max-width:680px;margin:0 auto}.under .stats{justify-content:space-between;gap:10px 16px;margin-bottom:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin:14px 0 18px}
+.pick button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.3}
+.pick .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-weight:800}
+.pick [aria-pressed=true]{border-color:var(--ok)}.pick [aria-pressed=true] .n{background:#0a7a3d;color:#fff}
+.donebar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:24px}
+.donebar .play{margin:0}.donebar .play[aria-pressed=true]{background:#0a7a3d;color:#fff}
+.donebar a{color:var(--ink);font-weight:600;padding:10px 0}
+.route li.done .n{background:#0a7a3d}
+.home .done .num{background:#0a7a3d;color:#fff}
+.home .badge{display:block;color:var(--ok);font-size:14px;font-weight:600;margin-top:4px}
 @media(prefers-reduced-motion:no-preference){.say,.q .opts button{transition:background .15s,border-color .15s}}
 .route a{color:inherit;text-decoration:none}.route a:hover{text-decoration:underline}.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid #555;color:#fff;text-decoration:none}.pager a.go{background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800}.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.home a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--zone);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none}.home a:hover,.home a:focus-visible{outline:2px solid var(--ink)}.home .num{width:48px;height:48px;border-radius:50%;background:var(--sign);color:#121212;display:grid;place-items:center;font-weight:800;font-size:20px}.home b{display:block;font-size:19px;margin-bottom:4px}.home span.d{color:var(--soft);font-size:15px}.langbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:0 auto 12px}.langbar a,.langbar span{font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;border:1.5px solid #121212;color:#121212;text-decoration:none}.langbar span{background:#121212;color:var(--sign)}.langbar a:hover,.langbar a:focus-visible{background:rgba(0,0,0,.08)}</style>
 </head>
@@ -147,7 +176,7 @@ td b{color:var(--acc)}
 </header>
 
 <nav class="scroll" aria-label="本课内容">
-<a href="index.html">全部课程</a><a href="#sounds">发音</a><a href="#phrases">句子</a><a href="#grammar">介词</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a>
+<a href="index.html">全部课程</a><a href="#sounds">发音</a><a href="#phrases">句子</a><a href="#grammar">介词</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a><a href="review.html">复习</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -212,6 +241,7 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>课后作业</h2>
 <ol class="hw"><li><span>写三句话：从你家到最近的公交站或地铁站怎么走？<b>Go straight ahead… Turn left at… It's next to…</b></span></li><li><span>用 <b>next to, across from, between</b> 描述你家附近有什么（3–4 句）。</span></li><li><span>假设你叫了一辆 Uber。给司机发消息说你在哪里：<b>I'm waiting at the main entrance, across from…</b></span></li><li><span>大声说出本课的对话：先说你的部分，再说路人的部分。</span></li></ol>
+<div class="donebar"><button class="play" id="mark" type="button" aria-pressed="false">标记本课为已完成</button><a href="review.html">复习句子 →</a></div>
 </div>
 </section>
 
@@ -226,13 +256,47 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 14, "route": [[11, "我的一天和日常习惯"], [12, "此刻：打电话和视频会议"], [13, "计划和约定：be going to"], [14, "城市出行：出租车、地铁和问路"], [15, "听懂大学课：抓住结构、做好笔记"], [16, "讲述一次旅行：过去时的不规则动词"], [17, "比较和选择：酒店、课程、公寓"], [18, "小组合作：提出想法，礼貌地表示不同意"], [19, "谈谈你的经历：Have you ever…? 和现在完成时"], [20, "第二单元复习：用两分钟介绍自己"]], "snd": [["subway", "美国的地铁。重音在第一部分：SUB-way。在伦敦，人们说 the Underground 或 the Tube。", "Which way is the subway?", "/wɪtʃ weɪ ɪz ðə ˈsʌbweɪ/"], ["straight", "直走。gh 不发音，读起来像 “streit”。ahead 的重音在 “head”。", "Go straight ahead.", "/ɡoʊ streɪt əˈhɛd/"], ["drop me off", "让某人下车。三个词连读成一个：“dropmeoff”。对出租车或 Uber 司机这样说。", "Could you drop me off here?", "/kʊd ju ˈdrɑp mi ˈɔf hɪr/"], ["across from", "在对面，在街道的另一边。重音在 “cross”，from 读得又短又轻。", "The station is across from the bank.", "/ðə ˈsteɪʃən ɪz əˈkrɔs frəm ðə bæŋk/"], ["route", "路线。美国人有两种读法：“raut” 和 “root”，都对。", "What's the best route?", "/wʌts ðə bɛst raʊt/"]], "phr": [["问路", [["Excuse me, how do I get to the subway?", "ɪkˈskjuz mi, haʊ du aɪ ɡɛt tə ðə ˈsʌbweɪ", "打扰一下，请问地铁站怎么走？"], ["Which way is the subway?", "wɪtʃ weɪ ɪz ðə ˈsʌbweɪ", "地铁站在哪个方向？"], ["Is it far from here?", "ɪz ɪt fɑr frəm hɪr", "离这里远吗？"], ["Can I walk there?", "kæn aɪ wɔk ðɛr", "可以走过去吗？"], ["It's a five-minute walk.", "ɪts ə ˈfaɪv ˈmɪnɪt wɔk", "走路五分钟。"]]], ["听懂回答", [["Go straight ahead.", "ɡoʊ streɪt əˈhɛd", "一直往前走。"], ["Turn left at the light.", "tɝn lɛft æt ðə laɪt", "在红绿灯处左转。"], ["Turn right at the corner.", "tɝn raɪt æt ðə ˈkɔrnər", "在拐角处右转。"], ["The station is across from the bank.", "ðə ˈsteɪʃən ɪz əˈkrɔs frəm ðə bæŋk", "车站在银行对面。"], ["It's next to the coffee shop.", "ɪts nɛkst tə ðə ˈkɔfi ʃɑp", "在咖啡店旁边。"], ["It's between the hotel and the park.", "ɪts bɪˈtwin ðə hoʊˈtɛl ənd ðə pɑrk", "在酒店和公园之间。"]]], ["地铁和公交", [["Which line should I take?", "wɪtʃ laɪn ʃʊd aɪ teɪk", "我应该坐哪条线？"], ["Where do I change trains?", "wɛr du aɪ tʃeɪndʒ treɪnz", "我在哪里换乘？"], ["Get off at the next stop.", "ɡɛt ɔf æt ðə nɛkst stɑp", "在下一站下车。"], ["Does this bus go downtown?", "dʌz ðɪs bʌs ɡoʊ ˌdaʊnˈtaʊn", "这辆公交车去市中心吗？"], ["How much is a ticket?", "haʊ mʌtʃ ɪz ə ˈtɪkɪt", "一张票多少钱？"]]], ["出租车和 Uber", [["Can you take me to this address?", "kæn ju teɪk mi tə ðɪs ˈædrɛs", "可以送我到这个地址吗？（给司机看手机）"], ["I'm waiting at the main entrance.", "aɪm ˈweɪtɪŋ æt ðə meɪn ˈɛntrəns", "我在正门等。"], ["My ride is waiting outside.", "maɪ raɪd ɪz ˈweɪtɪŋ ˌaʊtˈsaɪd", "我叫的车在外面等我（ride = 在应用里叫的车）。"], ["Could you drop me off here?", "kʊd ju ˈdrɑp mi ˈɔf hɪr", "可以在这里让我下车吗？"], ["Keep the change.", "kip ðə tʃeɪndʒ", "不用找零了。"]]]], "dlg": [["b", "你", "Excuse me, how do I get to the subway?", "打扰一下，请问地铁站怎么走？"], ["a", "路人", "Go straight ahead and turn left at the light.", "一直往前走，在红绿灯处左转。"], ["b", "你", "Is it far from here?", "离这里远吗？"], ["a", "路人", "No, it's a five-minute walk. The station is across from the bank.", "不远，走路五分钟。车站在银行对面。"], ["b", "你", "Great. Which line should I take to the airport?", "太好了。去机场应该坐哪条线？"], ["a", "路人", "Take the red line, then change to the blue line.", "先坐红线，然后换乘蓝线。"], ["b", "你", "Where do I change trains?", "我在哪里换乘？"], ["a", "路人", "At Central Station. Then get off at the last stop.", "在中央站（Central Station）。然后坐到终点站下车。"], ["b", "你", "Thank you so much!", "非常感谢！"], ["a", "路人", "No problem. Have a good trip!", "不客气。旅途愉快！"]], "qz": [["你要找地铁站。选择正确的问句：", ["Excuse me, how do I get to the subway?", "Excuse me, how I go to subway?", "Excuse me, where is going the subway?"], 0], ["选择正确的句子：", ["Turn left on the light.", "Turn left at the light.", "Turn left in the light."], 1], ["车站在街道另一边，正对着银行。选择：", ["The station is across from the bank.", "The station is opposite of the bank.", "The station is front the bank."], 0], ["你在公交车上。司机让你在下一站下车：", ["Get in at the next stop.", "Get off at the next stop.", "Get out at the next stop."], 1], ["出租车到了。选择正确的句子：", ["Get on the taxi.", "Get in the taxi.", "Get at the taxi."], 1], ["“It's a five-minute walk” 的意思是……", ["走路五分钟。", "开车五分钟。", "休息五分钟。"], 0], ["怎样请 Uber 司机在这里让你下车？", ["Could you drop me off here?", "Could you drop me here off?", "Could you put me out here?"], 0], ["It's ___ the hotel and the park.", ["next", "between", "across"], 1]], "audio": {"url": "../audio/lesson-14-e0dc5ac848fb.mp3", "clips": {"Which way is the subway?": [0.0, 1.834], "Go straight ahead.": [2.054, 3.471], "Could you drop me off here?": [3.691, 5.595], "The station is across from the bank.": [5.815, 8.335], "What's the best route?": [8.555, 10.285], "Excuse me, how do I get to the subway?": [10.505, 13.279], "Is it far from here?": [13.499, 15.16], "Can I walk there?": [15.38, 16.831], "It's a five-minute walk.": [17.051, 18.955], "Turn left at the light.": [19.175, 20.963], "Turn right at the corner.": [21.183, 22.902], "It's next to the coffee shop.": [23.122, 25.397], "It's between the hotel and the park.": [25.617, 28.102], "Which line should I take?": [28.322, 30.052], "Where do I change trains?": [30.272, 32.373], "Get off at the next stop.": [32.593, 34.509], "Does this bus go downtown?": [34.729, 37.005], "How much is a ticket?": [37.225, 38.85], "Can you take me to this address?": [39.07, 41.59], "I'm waiting at the main entrance.": [41.81, 44.039], "My ride is waiting outside.": [44.259, 46.697], "Keep the change.": [46.917, 48.426], "Go straight ahead and turn left at the light.": [51.641, 54.753], "No, it's a five-minute walk. The station is across from the bank.": [56.853, 61.37], "Great. Which line should I take to the airport?": [61.59, 64.713], "Take the red line, then change to the blue line.": [64.933, 68.66], "At Central Station. Then get off at the last stop.": [71.201, 74.615], "Thank you so much!": [74.835, 76.553], "No problem. Have a good trip!": [76.773, 79.002]}, "dialog": [48.646, 79.222], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。"}},T=D.t;
+const D={"n": 14, "route": [[11, "我的一天和日常习惯"], [12, "此刻：打电话和视频会议"], [13, "计划和约定：be going to"], [14, "城市出行：出租车、地铁和问路"], [15, "听懂大学课：抓住结构、做好笔记"], [16, "讲述一次旅行：过去时的不规则动词"], [17, "比较和选择：酒店、课程、公寓"], [18, "小组合作：提出想法，礼貌地表示不同意"], [19, "谈谈你的经历：Have you ever…? 和现在完成时"], [20, "第二单元复习：用两分钟介绍自己"]], "snd": [["subway", "美国的地铁。重音在第一部分：SUB-way。在伦敦，人们说 the Underground 或 the Tube。", "Which way is the subway?", "/wɪtʃ weɪ ɪz ðə ˈsʌbweɪ/"], ["straight", "直走。gh 不发音，读起来像 “streit”。ahead 的重音在 “head”。", "Go straight ahead.", "/ɡoʊ streɪt əˈhɛd/"], ["drop me off", "让某人下车。三个词连读成一个：“dropmeoff”。对出租车或 Uber 司机这样说。", "Could you drop me off here?", "/kʊd ju ˈdrɑp mi ˈɔf hɪr/"], ["across from", "在对面，在街道的另一边。重音在 “cross”，from 读得又短又轻。", "The station is across from the bank.", "/ðə ˈsteɪʃən ɪz əˈkrɔs frəm ðə bæŋk/"], ["route", "路线。美国人有两种读法：“raut” 和 “root”，都对。", "What's the best route?", "/wʌts ðə bɛst raʊt/"]], "phr": [["问路", [["Excuse me, how do I get to the subway?", "ɪkˈskjuz mi, haʊ du aɪ ɡɛt tə ðə ˈsʌbweɪ", "打扰一下，请问地铁站怎么走？"], ["Which way is the subway?", "wɪtʃ weɪ ɪz ðə ˈsʌbweɪ", "地铁站在哪个方向？"], ["Is it far from here?", "ɪz ɪt fɑr frəm hɪr", "离这里远吗？"], ["Can I walk there?", "kæn aɪ wɔk ðɛr", "可以走过去吗？"], ["It's a five-minute walk.", "ɪts ə ˈfaɪv ˈmɪnɪt wɔk", "走路五分钟。"]]], ["听懂回答", [["Go straight ahead.", "ɡoʊ streɪt əˈhɛd", "一直往前走。"], ["Turn left at the light.", "tɝn lɛft æt ðə laɪt", "在红绿灯处左转。"], ["Turn right at the corner.", "tɝn raɪt æt ðə ˈkɔrnər", "在拐角处右转。"], ["The station is across from the bank.", "ðə ˈsteɪʃən ɪz əˈkrɔs frəm ðə bæŋk", "车站在银行对面。"], ["It's next to the coffee shop.", "ɪts nɛkst tə ðə ˈkɔfi ʃɑp", "在咖啡店旁边。"], ["It's between the hotel and the park.", "ɪts bɪˈtwin ðə hoʊˈtɛl ənd ðə pɑrk", "在酒店和公园之间。"]]], ["地铁和公交", [["Which line should I take?", "wɪtʃ laɪn ʃʊd aɪ teɪk", "我应该坐哪条线？"], ["Where do I change trains?", "wɛr du aɪ tʃeɪndʒ treɪnz", "我在哪里换乘？"], ["Get off at the next stop.", "ɡɛt ɔf æt ðə nɛkst stɑp", "在下一站下车。"], ["Does this bus go downtown?", "dʌz ðɪs bʌs ɡoʊ ˌdaʊnˈtaʊn", "这辆公交车去市中心吗？"], ["How much is a ticket?", "haʊ mʌtʃ ɪz ə ˈtɪkɪt", "一张票多少钱？"]]], ["出租车和 Uber", [["Can you take me to this address?", "kæn ju teɪk mi tə ðɪs ˈædrɛs", "可以送我到这个地址吗？（给司机看手机）"], ["I'm waiting at the main entrance.", "aɪm ˈweɪtɪŋ æt ðə meɪn ˈɛntrəns", "我在正门等。"], ["My ride is waiting outside.", "maɪ raɪd ɪz ˈweɪtɪŋ ˌaʊtˈsaɪd", "我叫的车在外面等我（ride = 在应用里叫的车）。"], ["Could you drop me off here?", "kʊd ju ˈdrɑp mi ˈɔf hɪr", "可以在这里让我下车吗？"], ["Keep the change.", "kip ðə tʃeɪndʒ", "不用找零了。"]]]], "dlg": [["b", "你", "Excuse me, how do I get to the subway?", "打扰一下，请问地铁站怎么走？"], ["a", "路人", "Go straight ahead and turn left at the light.", "一直往前走，在红绿灯处左转。"], ["b", "你", "Is it far from here?", "离这里远吗？"], ["a", "路人", "No, it's a five-minute walk. The station is across from the bank.", "不远，走路五分钟。车站在银行对面。"], ["b", "你", "Great. Which line should I take to the airport?", "太好了。去机场应该坐哪条线？"], ["a", "路人", "Take the red line, then change to the blue line.", "先坐红线，然后换乘蓝线。"], ["b", "你", "Where do I change trains?", "我在哪里换乘？"], ["a", "路人", "At Central Station. Then get off at the last stop.", "在中央站（Central Station）。然后坐到终点站下车。"], ["b", "你", "Thank you so much!", "非常感谢！"], ["a", "路人", "No problem. Have a good trip!", "不客气。旅途愉快！"]], "qz": [["你要找地铁站。选择正确的问句：", ["Excuse me, how do I get to the subway?", "Excuse me, how I go to subway?", "Excuse me, where is going the subway?"], 0], ["选择正确的句子：", ["Turn left on the light.", "Turn left at the light.", "Turn left in the light."], 1], ["车站在街道另一边，正对着银行。选择：", ["The station is across from the bank.", "The station is opposite of the bank.", "The station is front the bank."], 0], ["你在公交车上。司机让你在下一站下车：", ["Get in at the next stop.", "Get off at the next stop.", "Get out at the next stop."], 1], ["出租车到了。选择正确的句子：", ["Get on the taxi.", "Get in the taxi.", "Get at the taxi."], 1], ["“It's a five-minute walk” 的意思是……", ["走路五分钟。", "开车五分钟。", "休息五分钟。"], 0], ["怎样请 Uber 司机在这里让你下车？", ["Could you drop me off here?", "Could you drop me here off?", "Could you put me out here?"], 0], ["It's ___ the hotel and the park.", ["next", "between", "across"], 1]], "audio": {"url": "../audio/lesson-14-e0dc5ac848fb.mp3", "clips": {"Which way is the subway?": [0.0, 1.834], "Go straight ahead.": [2.054, 3.471], "Could you drop me off here?": [3.691, 5.595], "The station is across from the bank.": [5.815, 8.335], "What's the best route?": [8.555, 10.285], "Excuse me, how do I get to the subway?": [10.505, 13.279], "Is it far from here?": [13.499, 15.16], "Can I walk there?": [15.38, 16.831], "It's a five-minute walk.": [17.051, 18.955], "Turn left at the light.": [19.175, 20.963], "Turn right at the corner.": [21.183, 22.902], "It's next to the coffee shop.": [23.122, 25.397], "It's between the hotel and the park.": [25.617, 28.102], "Which line should I take?": [28.322, 30.052], "Where do I change trains?": [30.272, 32.373], "Get off at the next stop.": [32.593, 34.509], "Does this bus go downtown?": [34.729, 37.005], "How much is a ticket?": [37.225, 38.85], "Can you take me to this address?": [39.07, 41.59], "I'm waiting at the main entrance.": [41.81, 44.039], "My ride is waiting outside.": [44.259, 46.697], "Keep the change.": [46.917, 48.426], "Go straight ahead and turn left at the light.": [51.641, 54.753], "No, it's a five-minute walk. The station is across from the bank.": [56.853, 61.37], "Great. Which line should I take to the airport?": [61.59, 64.713], "Take the red line, then change to the blue line.": [64.933, 68.66], "At Central Station. Then get off at the last stop.": [71.201, 74.615], "Thank you so much!": [74.835, 76.553], "No problem. Have a good trip!": [76.773, 79.002]}, "dialog": [48.646, 79.222], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。", "mark": "标记本课为已完成", "marked": "✓ 本课已完成"}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
-$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
+// Learner's progress, kept in this browser only (localStorage), shared by all pages and languages.
+// {done:{lesson:day}, cards:{'English phrase':[box,dueDay]}, days:[day,...], today:[day,cardsFinished,newCardsSeen]}; day = local calendar day number.
+const progress = (() => {
+  const KEY = 'english-course-progress';
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  let memory = null; // used when the browser blocks storage
+  const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+  const read = () => {
+    let s = memory;
+    if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    s = obj(s);
+    return {...s, done: obj(s.done), cards: obj(s.cards), days: Array.isArray(s.days) ? s.days : [], today: Array.isArray(s.today) ? s.today : [0, 0, 0]};
+  };
+  const update = change => {
+    const s = read();
+    change(s);
+    try { localStorage.setItem(KEY, JSON.stringify(s)); memory = null; } catch (e) { memory = s; }
+  };
+  const addDay = s => { if (!s.days.includes(today())) s.days.push(today()); };
+  const streak = () => {
+    const days = new Set(read().days);
+    let d = today(), n = 0;
+    if (!days.has(d)) d--; // today is not over yet
+    while (days.has(d)) { n++; d--; }
+    return n;
+  };
+  const isDone = n => n in read().done;
+  // studied: the lesson was done now, so today counts for the streak (not when old lessons are just ticked in the list).
+  const setDone = (n, on, studied) => update(s => {
+    if (on) { s.done[n] ??= today(); if (studied) addDay(s); } else delete s.done[n];
+  });
+  return {today, read, update, addDay, streak, isDone, setDone};
+})();
+
+$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');
 $('phr').innerHTML=D.phr.map(g=>`<div class="grp">${esc(g[0])}</div><div class="grid">${g[1].map(p=>`<div class="ph">${btn(p[0])}<div><b>${esc(p[0])}</b><span class="tr">${esc(T.tr[0]+p[1]+T.tr[1])}</span>${note(p[2])}</div></div>`).join('')}</div>`).join('');
 $('dlg').innerHTML=D.dlg.map(d=>`<div class="line ${d[0]}">${btn(d[2])}<div class="bubble txt"><div class="who">${esc(d[1])}</div><b>${esc(d[2])}</b>${note(d[3])}</div></div>`).join('');
@@ -291,10 +355,11 @@ const claim = button => {
 const play = (range, button) => {
   const token = claim(button);
   if (!token) return;
-  const [begin,end] = range;
+  const [begin,end,file] = range; // file: only on the review page, where clips come from many lessons
   token.end = end;
   try {
-    if (!player.src) player.src = D.audio.url;
+    const src = file || D.audio.url;
+    if (player.getAttribute('src') !== src) player.src = src;
     player.currentTime = begin;
     Promise.resolve(player.play()).catch(() => fail(token));
   } catch { fail(token); }
@@ -323,14 +388,21 @@ document.addEventListener('click',e => {
   const b = e.target.closest('.say');
   if (!b) return;
   const t = b.dataset.say;
-  if (D.audio.url && Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
+  if (Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
   else speak([t],b,.85);
 });
-all.addEventListener('click',() => {
+all?.addEventListener('click',() => {
   if (D.audio.url && D.audio.dialog) play(D.audio.dialog,all);
   else speak([...document.querySelectorAll('#dlg .say')].map(b => b.dataset.say),all,.9);
 });
 
+// Lesson done: automatically after the last quiz question, or by hand with the button.
+const mark=$('mark');
+const showDone=()=>{const on=progress.isDone(D.n);mark.textContent=on?T.marked:T.mark;mark.setAttribute('aria-pressed',on);document.querySelectorAll('#route li').forEach(li=>li.classList.toggle('done',progress.isDone(li.dataset.lesson)))};
+mark.addEventListener('click',()=>{progress.setDone(D.n,!progress.isDone(D.n),true);showDone()});
+qEl.addEventListener('click',e=>{if(e.target.closest('button[data-q]')&&Object.keys(st.a).length===qz.length){progress.setDone(D.n,true,true);showDone()}});
+addEventListener('pageshow',showDone);
+showDone();
 }
 </script>
 </body>

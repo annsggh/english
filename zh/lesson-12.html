@@ -115,6 +115,35 @@ td b{color:var(--acc)}
 .next .lead{color:#c9c9c9}
 .next .gate{display:inline-block;background:var(--sign);color:#121212;font-weight:800;padding:6px 14px;border-radius:8px;margin-bottom:14px}
 .note{font-size:14px;color:var(--soft)}
+a.play{display:inline-flex;align-items:center;text-decoration:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0}
+.stats strong{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.stats span{font-size:15px}
+.slim{padding-block:clamp(18px,2.6vw,36px)}
+.flash{max-width:680px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);min-height:290px;display:flex;flex-direction:column;align-items:flex-start}
+.flash:focus{outline:0}
+.flash .meta{display:flex;justify-content:space-between;gap:12px;width:100%;font-size:14px;color:var(--soft);margin-bottom:18px}
+.flash .meta span:last-child{flex:none}
+.flash .ask{font-size:clamp(22px,4vw,28px);line-height:1.25;font-weight:800;margin-bottom:14px}
+.flash .hear{margin:4px auto 16px}.flash .hear .say{width:88px;height:88px}.flash .hear .say svg{width:40px;height:40px}
+.flash>.play{margin-top:auto;margin-bottom:0}
+.flash .ans{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:20px}
+.flash .ans b{display:block;font-size:clamp(20px,3.6vw,24px);line-height:1.3}
+.flash .ans .tr{color:var(--acc);font-size:16px}.flash .ans .ru{color:var(--soft);font-size:15px}
+.flash .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:auto}
+.flash .acts button{min-height:52px;border-radius:14px;font-weight:800;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.flash .acts .yes{background:var(--sign);border-color:var(--sign);color:#121212}
+.under{max-width:680px;margin:0 auto}.under .stats{justify-content:space-between;gap:10px 16px;margin-bottom:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin:14px 0 18px}
+.pick button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.3}
+.pick .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-weight:800}
+.pick [aria-pressed=true]{border-color:var(--ok)}.pick [aria-pressed=true] .n{background:#0a7a3d;color:#fff}
+.donebar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:24px}
+.donebar .play{margin:0}.donebar .play[aria-pressed=true]{background:#0a7a3d;color:#fff}
+.donebar a{color:var(--ink);font-weight:600;padding:10px 0}
+.route li.done .n{background:#0a7a3d}
+.home .done .num{background:#0a7a3d;color:#fff}
+.home .badge{display:block;color:var(--ok);font-size:14px;font-weight:600;margin-top:4px}
 @media(prefers-reduced-motion:no-preference){.say,.q .opts button{transition:background .15s,border-color .15s}}
 .route a{color:inherit;text-decoration:none}.route a:hover{text-decoration:underline}.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid #555;color:#fff;text-decoration:none}.pager a.go{background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800}.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.home a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--zone);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none}.home a:hover,.home a:focus-visible{outline:2px solid var(--ink)}.home .num{width:48px;height:48px;border-radius:50%;background:var(--sign);color:#121212;display:grid;place-items:center;font-weight:800;font-size:20px}.home b{display:block;font-size:19px;margin-bottom:4px}.home span.d{color:var(--soft);font-size:15px}.langbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:0 auto 12px}.langbar a,.langbar span{font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;border:1.5px solid #121212;color:#121212;text-decoration:none}.langbar span{background:#121212;color:var(--sign)}.langbar a:hover,.langbar a:focus-visible{background:rgba(0,0,0,.08)}</style>
 </head>
@@ -147,7 +176,7 @@ td b{color:var(--acc)}
 </header>
 
 <nav class="scroll" aria-label="本课内容">
-<a href="index.html">全部课程</a><a href="#sounds">发音</a><a href="#phrases">句子</a><a href="#grammar">Present Continuous</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a>
+<a href="index.html">全部课程</a><a href="#sounds">发音</a><a href="#phrases">句子</a><a href="#grammar">Present Continuous</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a><a href="review.html">复习</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -212,6 +241,7 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>课后作业</h2>
 <ol class="hw"><li><span>现在就大声说 5 句话，描述你周围正在发生的事：<b>I'm sitting…, My friend is…, People are…</b></span></li><li><span>下节网课之前，复习"开始通话"和"网络问题"两组句子。</span></li><li><span>写 3 组句子：平时和现在（<b>I usually…, but today I'm…</b>）。</span></li><li><span>用现在进行时写 3 句话，说说你此刻在做什么。</span></li></ol>
+<div class="donebar"><button class="play" id="mark" type="button" aria-pressed="false">标记本课为已完成</button><a href="review.html">复习句子 →</a></div>
 </div>
 </section>
 
@@ -226,13 +256,47 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 12, "route": [[11, "我的一天和日常习惯"], [12, "此刻：打电话和视频会议"], [13, "计划和约定：be going to"], [14, "城市出行：出租车、地铁和问路"], [15, "听懂大学课：抓住结构、做好笔记"], [16, "讲述一次旅行：过去时的不规则动词"], [17, "比较和选择：酒店、课程、公寓"], [18, "小组合作：提出想法，礼貌地表示不同意"], [19, "谈谈你的经历：Have you ever…? 和现在完成时"], [20, "第二单元复习：用两分钟介绍自己"]], "snd": [["-ing", "鼻音，像\"英\"的韵尾。后面不要加重重的\"g\"。", "I'm working.", "/aɪm ˈwɜrkɪŋ/"], ["mute", "静音、麦克风关闭。读作\"myoot\"，长音\"oo\"。", "You're on mute.", "/jʊr ɑn mjut/"], ["hear / here", "读音完全一样：hear（听见）和 here（这里）。", "Can you hear me?", "/kæn ju hɪr mi/"], ["breaking up", "信号不好，声音断断续续。", "You're breaking up.", "/jʊr ˈbreɪkɪŋ ʌp/"]], "phr": [["开始通话", [["Can you hear me?", "kæn ju hɪr mi", "你能听到我吗？"], ["Can you see my screen?", "kæn ju si maɪ skrin", "你能看到我的屏幕吗？"], ["Sorry, I'm a few minutes late.", "ˈsɑri aɪm ə fju ˈmɪnɪts leɪt", "抱歉，我迟到了几分钟。"], ["Let me share my screen.", "lɛt mi ʃɛr maɪ skrin", "我来共享一下屏幕。"], ["Is everyone here?", "ɪz ˈɛvriwʌn hɪr", "大家都到了吗？"]]], ["网络问题", [["You're on mute.", "jʊr ɑn mjut", "你静音了。"], ["You're breaking up.", "jʊr ˈbreɪkɪŋ ʌp", "你的声音断断续续的。"], ["The connection is bad.", "ðə kəˈnɛkʃən ɪz bæd", "网络不好。"], ["I can't hear you very well.", "aɪ kænt hɪr ju ˈvɛri wɛl", "我听不太清你说话。"], ["I'll call you back.", "aɪl kɔl ju bæk", "我待会儿给你回电话。"]]], ["你现在在做什么", [["I'm working from a café.", "aɪm ˈwɜrkɪŋ frʌm ə kæˈfeɪ", "我在咖啡馆办公。"], ["I'm waiting for my flight.", "aɪm ˈweɪtɪŋ fɔr maɪ flaɪt", "我在等航班。"], ["I'm driving. Can I call you later?", "aɪm ˈdraɪvɪŋ. kæn aɪ kɔl ju ˈleɪtər", "我在开车。待会儿给你打过去行吗？"], ["We're having a meeting right now.", "wɪr ˈhævɪŋ ə ˈmitɪŋ raɪt naʊ", "我们现在正在开会。"], ["What are you doing?", "wʌt ər ju ˈduɪŋ", "你在做什么？"]]], ["结束通话", [["Can you send me the link?", "kæn ju sɛnd mi ðə lɪŋk", "你能把链接发给我吗？"], ["I'll send you a message.", "aɪl sɛnd ju ə ˈmɛsɪdʒ", "我给你发消息。"], ["Talk to you soon!", "tɔk tə ju sun", "回头聊！"], ["Thanks, everyone. Bye!", "θæŋks ˈɛvriwʌn. baɪ", "谢谢大家。再见！"]]]], "dlg": [["a", "同学", "Hi, Anna! Can you hear me?", "嗨，Anna！你能听到我吗？"], ["b", "你", "Hi, Tom! Yes, I can. But I can't see you.", "嗨，Tom！能听到。但是看不到你。"], ["a", "同学", "Sorry, my camera isn't working. Where are you? It's very loud.", "抱歉，我的摄像头坏了。你在哪儿？好吵啊。"], ["b", "你", "I'm sitting in a café at the airport. I'm waiting for my flight.", "我坐在机场的咖啡馆里，在等航班。"], ["a", "同学", "Oh, no problem. Is Maria joining us?", "哦，没关系。Maria 会加入吗？"], ["b", "你", "Yes, she's coming. Wait... Maria, you're on mute!", "会，她马上来。等等……Maria，你静音了！"], ["a", "同学", "Sorry! Can you hear me now?", "抱歉！现在能听到了吗？"], ["b", "你", "Yes! OK, let me share my screen. Can you see the slides?", "能！好，我来共享屏幕。你们能看到幻灯片吗？"], ["a", "同学", "Yes, we can. You're breaking up a little, but it's fine.", "能看到。你的声音有点断断续续，不过没关系。"]], "qz": [["\"我现在正在工作\"", ["I work now.", "I'm working now.", "I working now."], 1], ["选择：She ___ for the bus right now.", ["waits", "is waiting", "wait"], 1], ["同事的麦克风关着，你说：", ["You're on mute.", "You are silent man.", "Your voice is off me."], 0], ["\"You're breaking up\" 的意思是……", ["你弄坏了东西", "信号断断续续", "你要走了"], 1], ["怎么问别人能不能听到你？", ["Can you hear me?", "Do you listen me?", "Are you hear me?"], 0], ["习惯还是现在？\"I usually ___ from home.\"", ["work", "am working", "working"], 0], ["拼写：sit + ing =", ["siting", "sitting", "siteing"], 1], ["你在开车，不能说话：", ["I'm driving. Can I call you later?", "I drive. Call later me.", "I am drive now."], 0]], "audio": {"url": "../audio/lesson-12-2a447c44e013.mp3", "clips": {"I'm working.": [0.0, 1.149], "You're on mute.": [1.369, 2.763], "Can you hear me?": [2.983, 4.202], "You're breaking up.": [4.422, 5.664], "Can you see my screen?": [5.884, 7.637], "Sorry, I'm a few minutes late.": [7.857, 10.632], "Let me share my screen.": [10.852, 12.931], "Is everyone here?": [13.151, 14.66], "The connection is bad.": [14.88, 16.738], "I can't hear you very well.": [16.958, 19.082], "I'll call you back.": [19.302, 20.963], "I'm working from a café.": [21.183, 22.971], "I'm waiting for my flight.": [23.191, 25.083], "I'm driving. Can I call you later?": [25.303, 27.823], "We're having a meeting right now.": [28.043, 30.295], "What are you doing?": [30.515, 31.758], "Can you send me the link?": [31.978, 33.905], "I'll send you a message.": [34.125, 36.215], "Talk to you soon!": [36.435, 38.072], "Thanks, everyone. Bye!": [38.292, 40.44], "Hi, Anna! Can you hear me?": [40.66, 42.854], "Hi, Tom! Yes, I can. But I can't see you.": [43.074, 46.72], "Sorry, my camera isn't working. Where are you? It's very loud.": [46.94, 51.955], "I'm sitting in a café at the airport. I'm waiting for my flight.": [52.175, 56.518], "Oh, no problem. Is Maria joining us?": [56.738, 60.209], "Yes, she's coming. Wait... Maria, you're on mute!": [60.429, 63.877], "Sorry! Can you hear me now?": [64.097, 66.489], "Yes! OK, let me share my screen. Can you see the slides?": [66.709, 71.783], "Yes, we can. You're breaking up a little, but it's fine.": [72.003, 76.078]}, "dialog": [40.66, 76.298], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。"}},T=D.t;
+const D={"n": 12, "route": [[11, "我的一天和日常习惯"], [12, "此刻：打电话和视频会议"], [13, "计划和约定：be going to"], [14, "城市出行：出租车、地铁和问路"], [15, "听懂大学课：抓住结构、做好笔记"], [16, "讲述一次旅行：过去时的不规则动词"], [17, "比较和选择：酒店、课程、公寓"], [18, "小组合作：提出想法，礼貌地表示不同意"], [19, "谈谈你的经历：Have you ever…? 和现在完成时"], [20, "第二单元复习：用两分钟介绍自己"]], "snd": [["-ing", "鼻音，像\"英\"的韵尾。后面不要加重重的\"g\"。", "I'm working.", "/aɪm ˈwɜrkɪŋ/"], ["mute", "静音、麦克风关闭。读作\"myoot\"，长音\"oo\"。", "You're on mute.", "/jʊr ɑn mjut/"], ["hear / here", "读音完全一样：hear（听见）和 here（这里）。", "Can you hear me?", "/kæn ju hɪr mi/"], ["breaking up", "信号不好，声音断断续续。", "You're breaking up.", "/jʊr ˈbreɪkɪŋ ʌp/"]], "phr": [["开始通话", [["Can you hear me?", "kæn ju hɪr mi", "你能听到我吗？"], ["Can you see my screen?", "kæn ju si maɪ skrin", "你能看到我的屏幕吗？"], ["Sorry, I'm a few minutes late.", "ˈsɑri aɪm ə fju ˈmɪnɪts leɪt", "抱歉，我迟到了几分钟。"], ["Let me share my screen.", "lɛt mi ʃɛr maɪ skrin", "我来共享一下屏幕。"], ["Is everyone here?", "ɪz ˈɛvriwʌn hɪr", "大家都到了吗？"]]], ["网络问题", [["You're on mute.", "jʊr ɑn mjut", "你静音了。"], ["You're breaking up.", "jʊr ˈbreɪkɪŋ ʌp", "你的声音断断续续的。"], ["The connection is bad.", "ðə kəˈnɛkʃən ɪz bæd", "网络不好。"], ["I can't hear you very well.", "aɪ kænt hɪr ju ˈvɛri wɛl", "我听不太清你说话。"], ["I'll call you back.", "aɪl kɔl ju bæk", "我待会儿给你回电话。"]]], ["你现在在做什么", [["I'm working from a café.", "aɪm ˈwɜrkɪŋ frʌm ə kæˈfeɪ", "我在咖啡馆办公。"], ["I'm waiting for my flight.", "aɪm ˈweɪtɪŋ fɔr maɪ flaɪt", "我在等航班。"], ["I'm driving. Can I call you later?", "aɪm ˈdraɪvɪŋ. kæn aɪ kɔl ju ˈleɪtər", "我在开车。待会儿给你打过去行吗？"], ["We're having a meeting right now.", "wɪr ˈhævɪŋ ə ˈmitɪŋ raɪt naʊ", "我们现在正在开会。"], ["What are you doing?", "wʌt ər ju ˈduɪŋ", "你在做什么？"]]], ["结束通话", [["Can you send me the link?", "kæn ju sɛnd mi ðə lɪŋk", "你能把链接发给我吗？"], ["I'll send you a message.", "aɪl sɛnd ju ə ˈmɛsɪdʒ", "我给你发消息。"], ["Talk to you soon!", "tɔk tə ju sun", "回头聊！"], ["Thanks, everyone. Bye!", "θæŋks ˈɛvriwʌn. baɪ", "谢谢大家。再见！"]]]], "dlg": [["a", "同学", "Hi, Anna! Can you hear me?", "嗨，Anna！你能听到我吗？"], ["b", "你", "Hi, Tom! Yes, I can. But I can't see you.", "嗨，Tom！能听到。但是看不到你。"], ["a", "同学", "Sorry, my camera isn't working. Where are you? It's very loud.", "抱歉，我的摄像头坏了。你在哪儿？好吵啊。"], ["b", "你", "I'm sitting in a café at the airport. I'm waiting for my flight.", "我坐在机场的咖啡馆里，在等航班。"], ["a", "同学", "Oh, no problem. Is Maria joining us?", "哦，没关系。Maria 会加入吗？"], ["b", "你", "Yes, she's coming. Wait... Maria, you're on mute!", "会，她马上来。等等……Maria，你静音了！"], ["a", "同学", "Sorry! Can you hear me now?", "抱歉！现在能听到了吗？"], ["b", "你", "Yes! OK, let me share my screen. Can you see the slides?", "能！好，我来共享屏幕。你们能看到幻灯片吗？"], ["a", "同学", "Yes, we can. You're breaking up a little, but it's fine.", "能看到。你的声音有点断断续续，不过没关系。"]], "qz": [["\"我现在正在工作\"", ["I work now.", "I'm working now.", "I working now."], 1], ["选择：She ___ for the bus right now.", ["waits", "is waiting", "wait"], 1], ["同事的麦克风关着，你说：", ["You're on mute.", "You are silent man.", "Your voice is off me."], 0], ["\"You're breaking up\" 的意思是……", ["你弄坏了东西", "信号断断续续", "你要走了"], 1], ["怎么问别人能不能听到你？", ["Can you hear me?", "Do you listen me?", "Are you hear me?"], 0], ["习惯还是现在？\"I usually ___ from home.\"", ["work", "am working", "working"], 0], ["拼写：sit + ing =", ["siting", "sitting", "siteing"], 1], ["你在开车，不能说话：", ["I'm driving. Can I call you later?", "I drive. Call later me.", "I am drive now."], 0]], "audio": {"url": "../audio/lesson-12-2a447c44e013.mp3", "clips": {"I'm working.": [0.0, 1.149], "You're on mute.": [1.369, 2.763], "Can you hear me?": [2.983, 4.202], "You're breaking up.": [4.422, 5.664], "Can you see my screen?": [5.884, 7.637], "Sorry, I'm a few minutes late.": [7.857, 10.632], "Let me share my screen.": [10.852, 12.931], "Is everyone here?": [13.151, 14.66], "The connection is bad.": [14.88, 16.738], "I can't hear you very well.": [16.958, 19.082], "I'll call you back.": [19.302, 20.963], "I'm working from a café.": [21.183, 22.971], "I'm waiting for my flight.": [23.191, 25.083], "I'm driving. Can I call you later?": [25.303, 27.823], "We're having a meeting right now.": [28.043, 30.295], "What are you doing?": [30.515, 31.758], "Can you send me the link?": [31.978, 33.905], "I'll send you a message.": [34.125, 36.215], "Talk to you soon!": [36.435, 38.072], "Thanks, everyone. Bye!": [38.292, 40.44], "Hi, Anna! Can you hear me?": [40.66, 42.854], "Hi, Tom! Yes, I can. But I can't see you.": [43.074, 46.72], "Sorry, my camera isn't working. Where are you? It's very loud.": [46.94, 51.955], "I'm sitting in a café at the airport. I'm waiting for my flight.": [52.175, 56.518], "Oh, no problem. Is Maria joining us?": [56.738, 60.209], "Yes, she's coming. Wait... Maria, you're on mute!": [60.429, 63.877], "Sorry! Can you hear me now?": [64.097, 66.489], "Yes! OK, let me share my screen. Can you see the slides?": [66.709, 71.783], "Yes, we can. You're breaking up a little, but it's fine.": [72.003, 76.078]}, "dialog": [40.66, 76.298], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。", "mark": "标记本课为已完成", "marked": "✓ 本课已完成"}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
-$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
+// Learner's progress, kept in this browser only (localStorage), shared by all pages and languages.
+// {done:{lesson:day}, cards:{'English phrase':[box,dueDay]}, days:[day,...], today:[day,cardsFinished,newCardsSeen]}; day = local calendar day number.
+const progress = (() => {
+  const KEY = 'english-course-progress';
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  let memory = null; // used when the browser blocks storage
+  const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+  const read = () => {
+    let s = memory;
+    if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    s = obj(s);
+    return {...s, done: obj(s.done), cards: obj(s.cards), days: Array.isArray(s.days) ? s.days : [], today: Array.isArray(s.today) ? s.today : [0, 0, 0]};
+  };
+  const update = change => {
+    const s = read();
+    change(s);
+    try { localStorage.setItem(KEY, JSON.stringify(s)); memory = null; } catch (e) { memory = s; }
+  };
+  const addDay = s => { if (!s.days.includes(today())) s.days.push(today()); };
+  const streak = () => {
+    const days = new Set(read().days);
+    let d = today(), n = 0;
+    if (!days.has(d)) d--; // today is not over yet
+    while (days.has(d)) { n++; d--; }
+    return n;
+  };
+  const isDone = n => n in read().done;
+  // studied: the lesson was done now, so today counts for the streak (not when old lessons are just ticked in the list).
+  const setDone = (n, on, studied) => update(s => {
+    if (on) { s.done[n] ??= today(); if (studied) addDay(s); } else delete s.done[n];
+  });
+  return {today, read, update, addDay, streak, isDone, setDone};
+})();
+
+$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');
 $('phr').innerHTML=D.phr.map(g=>`<div class="grp">${esc(g[0])}</div><div class="grid">${g[1].map(p=>`<div class="ph">${btn(p[0])}<div><b>${esc(p[0])}</b><span class="tr">${esc(T.tr[0]+p[1]+T.tr[1])}</span>${note(p[2])}</div></div>`).join('')}</div>`).join('');
 $('dlg').innerHTML=D.dlg.map(d=>`<div class="line ${d[0]}">${btn(d[2])}<div class="bubble txt"><div class="who">${esc(d[1])}</div><b>${esc(d[2])}</b>${note(d[3])}</div></div>`).join('');
@@ -291,10 +355,11 @@ const claim = button => {
 const play = (range, button) => {
   const token = claim(button);
   if (!token) return;
-  const [begin,end] = range;
+  const [begin,end,file] = range; // file: only on the review page, where clips come from many lessons
   token.end = end;
   try {
-    if (!player.src) player.src = D.audio.url;
+    const src = file || D.audio.url;
+    if (player.getAttribute('src') !== src) player.src = src;
     player.currentTime = begin;
     Promise.resolve(player.play()).catch(() => fail(token));
   } catch { fail(token); }
@@ -323,14 +388,21 @@ document.addEventListener('click',e => {
   const b = e.target.closest('.say');
   if (!b) return;
   const t = b.dataset.say;
-  if (D.audio.url && Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
+  if (Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
   else speak([t],b,.85);
 });
-all.addEventListener('click',() => {
+all?.addEventListener('click',() => {
   if (D.audio.url && D.audio.dialog) play(D.audio.dialog,all);
   else speak([...document.querySelectorAll('#dlg .say')].map(b => b.dataset.say),all,.9);
 });
 
+// Lesson done: automatically after the last quiz question, or by hand with the button.
+const mark=$('mark');
+const showDone=()=>{const on=progress.isDone(D.n);mark.textContent=on?T.marked:T.mark;mark.setAttribute('aria-pressed',on);document.querySelectorAll('#route li').forEach(li=>li.classList.toggle('done',progress.isDone(li.dataset.lesson)))};
+mark.addEventListener('click',()=>{progress.setDone(D.n,!progress.isDone(D.n),true);showDone()});
+qEl.addEventListener('click',e=>{if(e.target.closest('button[data-q]')&&Object.keys(st.a).length===qz.length){progress.setDone(D.n,true,true);showDone()}});
+addEventListener('pageshow',showDone);
+showDone();
 }
 </script>
 </body>

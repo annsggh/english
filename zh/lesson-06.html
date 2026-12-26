@@ -115,6 +115,35 @@ td b{color:var(--acc)}
 .next .lead{color:#c9c9c9}
 .next .gate{display:inline-block;background:var(--sign);color:#121212;font-weight:800;padding:6px 14px;border-radius:8px;margin-bottom:14px}
 .note{font-size:14px;color:var(--soft)}
+a.play{display:inline-flex;align-items:center;text-decoration:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0}
+.stats strong{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.stats span{font-size:15px}
+.slim{padding-block:clamp(18px,2.6vw,36px)}
+.flash{max-width:680px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);min-height:290px;display:flex;flex-direction:column;align-items:flex-start}
+.flash:focus{outline:0}
+.flash .meta{display:flex;justify-content:space-between;gap:12px;width:100%;font-size:14px;color:var(--soft);margin-bottom:18px}
+.flash .meta span:last-child{flex:none}
+.flash .ask{font-size:clamp(22px,4vw,28px);line-height:1.25;font-weight:800;margin-bottom:14px}
+.flash .hear{margin:4px auto 16px}.flash .hear .say{width:88px;height:88px}.flash .hear .say svg{width:40px;height:40px}
+.flash>.play{margin-top:auto;margin-bottom:0}
+.flash .ans{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:20px}
+.flash .ans b{display:block;font-size:clamp(20px,3.6vw,24px);line-height:1.3}
+.flash .ans .tr{color:var(--acc);font-size:16px}.flash .ans .ru{color:var(--soft);font-size:15px}
+.flash .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:auto}
+.flash .acts button{min-height:52px;border-radius:14px;font-weight:800;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.flash .acts .yes{background:var(--sign);border-color:var(--sign);color:#121212}
+.under{max-width:680px;margin:0 auto}.under .stats{justify-content:space-between;gap:10px 16px;margin-bottom:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin:14px 0 18px}
+.pick button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.3}
+.pick .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-weight:800}
+.pick [aria-pressed=true]{border-color:var(--ok)}.pick [aria-pressed=true] .n{background:#0a7a3d;color:#fff}
+.donebar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:24px}
+.donebar .play{margin:0}.donebar .play[aria-pressed=true]{background:#0a7a3d;color:#fff}
+.donebar a{color:var(--ink);font-weight:600;padding:10px 0}
+.route li.done .n{background:#0a7a3d}
+.home .done .num{background:#0a7a3d;color:#fff}
+.home .badge{display:block;color:var(--ok);font-size:14px;font-weight:600;margin-top:4px}
 @media(prefers-reduced-motion:no-preference){.say,.q .opts button{transition:background .15s,border-color .15s}}
 .route a{color:inherit;text-decoration:none}.route a:hover{text-decoration:underline}.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid #555;color:#fff;text-decoration:none}.pager a.go{background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800}.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.home a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--zone);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none}.home a:hover,.home a:focus-visible{outline:2px solid var(--ink)}.home .num{width:48px;height:48px;border-radius:50%;background:var(--sign);color:#121212;display:grid;place-items:center;font-weight:800;font-size:20px}.home b{display:block;font-size:19px;margin-bottom:4px}.home span.d{color:var(--soft);font-size:15px}.langbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:0 auto 12px}.langbar a,.langbar span{font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;border:1.5px solid #121212;color:#121212;text-decoration:none}.langbar span{background:#121212;color:var(--sign)}.langbar a:hover,.langbar a:focus-visible{background:rgba(0,0,0,.08)}</style>
 </head>
@@ -147,7 +176,7 @@ td b{color:var(--acc)}
 </header>
 
 <nav class="scroll" aria-label="本课内容">
-<a href="index.html">全部课程</a><a href="#sounds">发音</a><a href="#phrases">句子</a><a href="#grammar">I'd like</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a>
+<a href="index.html">全部课程</a><a href="#sounds">发音</a><a href="#phrases">句子</a><a href="#grammar">I'd like</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a><a href="review.html">复习</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -212,6 +241,7 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>课后作业</h2>
 <ol class="hw"><li><span>把所有 "I want" 换成 "I'd like"。大声说 5 个请求。</span></li><li><span>想象你的酒店房间出了问题。大声说出什么坏了，并请求帮助。</span></li><li><span>写 3 个租公寓前要问的问题。</span></li></ol>
+<div class="donebar"><button class="play" id="mark" type="button" aria-pressed="false">标记本课为已完成</button><a href="review.html">复习句子 →</a></div>
 </div>
 </section>
 
@@ -226,13 +256,47 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 6, "route": [[1, "你好，很高兴认识你"], [2, "数字、价格、时间和日期"], [3, "介绍自己：学习和工作"], [4, "在机场和路上"], [5, "课堂上：向老师提问"], [6, "酒店和公寓"], [7, "和同学、同事闲聊（small talk）"], [8, "学习和工作中的邮件与消息"], [9, "咖啡馆、商店和钱"], [10, "求助、健康和遇到问题"]], "snd": [["receipt", "收据、小票。p 不发音。", "Can I have a receipt?", "/kæn aɪ hæv ə rɪˈsit/"], ["towel", "毛巾。两个短音节：\"TOW-el\"。", "a clean towel", "/ə klin ˈtaʊəl/"], ["Wi-Fi", "读作\"why-fye\"。", "What's the Wi-Fi password?", "/wʌts ðə ˈwaɪfaɪ ˈpæswɜrd/"], ["key", "钥匙。长音\"ee\"。", "my room key", "/maɪ rum ki/"], ["rent", "房租：每个月为住公寓付的钱。", "How much is the rent?", "/haʊ mʌtʃ ɪz ðə rɛnt/"]], "phr": [["入住和退房", [["I have a reservation.", "aɪ hæv ə ˌrɛzərˈveɪʃən", "我有预订。"], ["I'd like to check in.", "aɪd laɪk tə ˈtʃɛk ɪn", "我想办理入住。"], ["I'd like to check out.", "aɪd laɪk tə ˈtʃɛk aʊt", "我想退房。"], ["For three nights.", "fɔr θri naɪts", "住三晚。"], ["Is breakfast included?", "ɪz ˈbrɛkfəst ɪnˈkludɪd", "含早餐吗？"]]], ["询问", [["What's the Wi-Fi password?", "wʌts ðə ˈwaɪfaɪ ˈpæswɜrd", "Wi-Fi 密码是多少？"], ["What time is checkout?", "wʌt taɪm ɪz ˈtʃɛkaʊt", "几点退房？"], ["Can I leave my luggage here?", "kæn aɪ liv maɪ ˈlʌɡɪdʒ hɪr", "我可以把行李放在这里吗？"], ["Could I have another towel?", "kʊd aɪ hæv əˈnʌðər ˈtaʊəl", "能再给我一条毛巾吗？"]]], ["问题", [["The air conditioning doesn't work.", "ði ɛr kənˈdɪʃənɪŋ ˈdʌzənt wɜrk", "空调坏了。"], ["There is no hot water.", "ðɛr ɪz noʊ hɑt ˈwɔtər", "没有热水。"], ["The room is too noisy.", "ðə rum ɪz tu ˈnɔɪzi", "房间太吵了。"], ["Can I change rooms?", "kæn aɪ tʃeɪndʒ rumz", "我可以换个房间吗？"]]], ["租公寓", [["I'm looking for an apartment.", "aɪm ˈlʊkɪŋ fɔr ən əˈpɑrtmənt", "我在找公寓。"], ["How much is the rent?", "haʊ mʌtʃ ɪz ðə rɛnt", "房租多少钱？"], ["Are utilities included?", "ɑr juˈtɪlətiz ɪnˈkludɪd", "包含水电费吗？（水、电、暖气）"], ["When can I move in?", "wɛn kæn aɪ muv ɪn", "我什么时候可以搬进去？"]]]], "dlg": [["b", "你", "Hi, this is room three-oh-four.", "你好，这里是 304 房间。"], ["a", "前台", "Hello! How can I help you?", "您好！有什么可以帮您？"], ["b", "你", "The air conditioning doesn't work, and it's very hot.", "空调坏了，房间里很热。"], ["a", "前台", "I'm sorry. I'll send someone right away.", "很抱歉。我马上派人过去。"], ["b", "你", "Thank you. Could I also have another towel?", "谢谢。能再给我一条毛巾吗？"], ["a", "前台", "Of course. Anything else?", "当然。还需要别的吗？"], ["b", "你", "What time is checkout tomorrow?", "明天几点退房？"], ["a", "前台", "At eleven a.m. You can leave your luggage here after that.", "上午十一点。之后您可以把行李寄存在这里。"], ["b", "你", "Perfect, thanks!", "太好了，谢谢！"]], "qz": [["礼貌地要一条毛巾：", ["I want towel.", "Could I have a towel?", "Give towel."], 1], ["\"I'd like\" 的意思是……", ["我喜欢", "我想要", "我以前喜欢"], 1], ["选择：I'd like ___ check in.", ["to", "for", "—"], 0], ["怎么问是否含早餐？", ["Is breakfast included?", "Breakfast is?", "Do breakfast include?"], 0], ["选择：The TV ___.", ["doesn't work", "not working is", "isn't work"], 0], ["\"receipt\" 中哪个字母不发音？", ["r", "p", "t"], 1], ["别人问你：\"Would you like some tea?\" 你回答：", ["Yes, please.", "Yes, I like.", "I would."], 0], ["怎么问房租是否包含水电费？", ["Are utilities included?", "Is utility?", "Where utilities?"], 0]], "audio": {"url": "../audio/lesson-06-f6f286f5b963.mp3", "clips": {"Can I have a receipt?": [0.0, 1.637], "a clean towel": [1.857, 3.366], "What's the Wi-Fi password?": [3.586, 5.63], "my room key": [5.85, 7.232], "How much is the rent?": [7.452, 9.054], "I have a reservation.": [9.274, 10.969], "I'd like to check in.": [11.189, 12.919], "I'd like to check out.": [13.139, 14.823], "For three nights.": [15.043, 16.645], "Is breakfast included?": [16.865, 18.873], "What time is checkout?": [19.093, 20.812], "Can I leave my luggage here?": [21.032, 23.133], "Could I have another towel?": [23.353, 25.072], "The air conditioning doesn't work.": [25.292, 27.788], "There is no hot water.": [28.008, 29.819], "The room is too noisy.": [30.039, 31.943], "Can I change rooms?": [32.163, 34.125], "I'm looking for an apartment.": [34.345, 36.203], "Are utilities included?": [36.423, 38.409], "When can I move in?": [38.629, 40.196], "Hi, this is room three-oh-four.": [40.416, 43.411], "Hello! How can I help you?": [43.631, 45.675], "The air conditioning doesn't work, and it's very hot.": [45.895, 50.017], "I'm sorry. I'll send someone right away.": [50.237, 53.011], "Thank you. Could I also have another towel?": [53.231, 55.983], "Of course. Anything else?": [56.203, 58.548], "What time is checkout tomorrow?": [58.768, 60.835], "At eleven a.m. You can leave your luggage here after that.": [61.055, 64.817], "Perfect, thanks!": [65.037, 66.581]}, "dialog": [40.416, 66.801], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。"}},T=D.t;
+const D={"n": 6, "route": [[1, "你好，很高兴认识你"], [2, "数字、价格、时间和日期"], [3, "介绍自己：学习和工作"], [4, "在机场和路上"], [5, "课堂上：向老师提问"], [6, "酒店和公寓"], [7, "和同学、同事闲聊（small talk）"], [8, "学习和工作中的邮件与消息"], [9, "咖啡馆、商店和钱"], [10, "求助、健康和遇到问题"]], "snd": [["receipt", "收据、小票。p 不发音。", "Can I have a receipt?", "/kæn aɪ hæv ə rɪˈsit/"], ["towel", "毛巾。两个短音节：\"TOW-el\"。", "a clean towel", "/ə klin ˈtaʊəl/"], ["Wi-Fi", "读作\"why-fye\"。", "What's the Wi-Fi password?", "/wʌts ðə ˈwaɪfaɪ ˈpæswɜrd/"], ["key", "钥匙。长音\"ee\"。", "my room key", "/maɪ rum ki/"], ["rent", "房租：每个月为住公寓付的钱。", "How much is the rent?", "/haʊ mʌtʃ ɪz ðə rɛnt/"]], "phr": [["入住和退房", [["I have a reservation.", "aɪ hæv ə ˌrɛzərˈveɪʃən", "我有预订。"], ["I'd like to check in.", "aɪd laɪk tə ˈtʃɛk ɪn", "我想办理入住。"], ["I'd like to check out.", "aɪd laɪk tə ˈtʃɛk aʊt", "我想退房。"], ["For three nights.", "fɔr θri naɪts", "住三晚。"], ["Is breakfast included?", "ɪz ˈbrɛkfəst ɪnˈkludɪd", "含早餐吗？"]]], ["询问", [["What's the Wi-Fi password?", "wʌts ðə ˈwaɪfaɪ ˈpæswɜrd", "Wi-Fi 密码是多少？"], ["What time is checkout?", "wʌt taɪm ɪz ˈtʃɛkaʊt", "几点退房？"], ["Can I leave my luggage here?", "kæn aɪ liv maɪ ˈlʌɡɪdʒ hɪr", "我可以把行李放在这里吗？"], ["Could I have another towel?", "kʊd aɪ hæv əˈnʌðər ˈtaʊəl", "能再给我一条毛巾吗？"]]], ["问题", [["The air conditioning doesn't work.", "ði ɛr kənˈdɪʃənɪŋ ˈdʌzənt wɜrk", "空调坏了。"], ["There is no hot water.", "ðɛr ɪz noʊ hɑt ˈwɔtər", "没有热水。"], ["The room is too noisy.", "ðə rum ɪz tu ˈnɔɪzi", "房间太吵了。"], ["Can I change rooms?", "kæn aɪ tʃeɪndʒ rumz", "我可以换个房间吗？"]]], ["租公寓", [["I'm looking for an apartment.", "aɪm ˈlʊkɪŋ fɔr ən əˈpɑrtmənt", "我在找公寓。"], ["How much is the rent?", "haʊ mʌtʃ ɪz ðə rɛnt", "房租多少钱？"], ["Are utilities included?", "ɑr juˈtɪlətiz ɪnˈkludɪd", "包含水电费吗？（水、电、暖气）"], ["When can I move in?", "wɛn kæn aɪ muv ɪn", "我什么时候可以搬进去？"]]]], "dlg": [["b", "你", "Hi, this is room three-oh-four.", "你好，这里是 304 房间。"], ["a", "前台", "Hello! How can I help you?", "您好！有什么可以帮您？"], ["b", "你", "The air conditioning doesn't work, and it's very hot.", "空调坏了，房间里很热。"], ["a", "前台", "I'm sorry. I'll send someone right away.", "很抱歉。我马上派人过去。"], ["b", "你", "Thank you. Could I also have another towel?", "谢谢。能再给我一条毛巾吗？"], ["a", "前台", "Of course. Anything else?", "当然。还需要别的吗？"], ["b", "你", "What time is checkout tomorrow?", "明天几点退房？"], ["a", "前台", "At eleven a.m. You can leave your luggage here after that.", "上午十一点。之后您可以把行李寄存在这里。"], ["b", "你", "Perfect, thanks!", "太好了，谢谢！"]], "qz": [["礼貌地要一条毛巾：", ["I want towel.", "Could I have a towel?", "Give towel."], 1], ["\"I'd like\" 的意思是……", ["我喜欢", "我想要", "我以前喜欢"], 1], ["选择：I'd like ___ check in.", ["to", "for", "—"], 0], ["怎么问是否含早餐？", ["Is breakfast included?", "Breakfast is?", "Do breakfast include?"], 0], ["选择：The TV ___.", ["doesn't work", "not working is", "isn't work"], 0], ["\"receipt\" 中哪个字母不发音？", ["r", "p", "t"], 1], ["别人问你：\"Would you like some tea?\" 你回答：", ["Yes, please.", "Yes, I like.", "I would."], 0], ["怎么问房租是否包含水电费？", ["Are utilities included?", "Is utility?", "Where utilities?"], 0]], "audio": {"url": "../audio/lesson-06-f6f286f5b963.mp3", "clips": {"Can I have a receipt?": [0.0, 1.637], "a clean towel": [1.857, 3.366], "What's the Wi-Fi password?": [3.586, 5.63], "my room key": [5.85, 7.232], "How much is the rent?": [7.452, 9.054], "I have a reservation.": [9.274, 10.969], "I'd like to check in.": [11.189, 12.919], "I'd like to check out.": [13.139, 14.823], "For three nights.": [15.043, 16.645], "Is breakfast included?": [16.865, 18.873], "What time is checkout?": [19.093, 20.812], "Can I leave my luggage here?": [21.032, 23.133], "Could I have another towel?": [23.353, 25.072], "The air conditioning doesn't work.": [25.292, 27.788], "There is no hot water.": [28.008, 29.819], "The room is too noisy.": [30.039, 31.943], "Can I change rooms?": [32.163, 34.125], "I'm looking for an apartment.": [34.345, 36.203], "Are utilities included?": [36.423, 38.409], "When can I move in?": [38.629, 40.196], "Hi, this is room three-oh-four.": [40.416, 43.411], "Hello! How can I help you?": [43.631, 45.675], "The air conditioning doesn't work, and it's very hot.": [45.895, 50.017], "I'm sorry. I'll send someone right away.": [50.237, 53.011], "Thank you. Could I also have another towel?": [53.231, 55.983], "Of course. Anything else?": [56.203, 58.548], "What time is checkout tomorrow?": [58.768, 60.835], "At eleven a.m. You can leave your luggage here after that.": [61.055, 64.817], "Perfect, thanks!": [65.037, 66.581]}, "dialog": [40.416, 66.801], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。", "mark": "标记本课为已完成", "marked": "✓ 本课已完成"}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
-$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
+// Learner's progress, kept in this browser only (localStorage), shared by all pages and languages.
+// {done:{lesson:day}, cards:{'English phrase':[box,dueDay]}, days:[day,...], today:[day,cardsFinished,newCardsSeen]}; day = local calendar day number.
+const progress = (() => {
+  const KEY = 'english-course-progress';
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  let memory = null; // used when the browser blocks storage
+  const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+  const read = () => {
+    let s = memory;
+    if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    s = obj(s);
+    return {...s, done: obj(s.done), cards: obj(s.cards), days: Array.isArray(s.days) ? s.days : [], today: Array.isArray(s.today) ? s.today : [0, 0, 0]};
+  };
+  const update = change => {
+    const s = read();
+    change(s);
+    try { localStorage.setItem(KEY, JSON.stringify(s)); memory = null; } catch (e) { memory = s; }
+  };
+  const addDay = s => { if (!s.days.includes(today())) s.days.push(today()); };
+  const streak = () => {
+    const days = new Set(read().days);
+    let d = today(), n = 0;
+    if (!days.has(d)) d--; // today is not over yet
+    while (days.has(d)) { n++; d--; }
+    return n;
+  };
+  const isDone = n => n in read().done;
+  // studied: the lesson was done now, so today counts for the streak (not when old lessons are just ticked in the list).
+  const setDone = (n, on, studied) => update(s => {
+    if (on) { s.done[n] ??= today(); if (studied) addDay(s); } else delete s.done[n];
+  });
+  return {today, read, update, addDay, streak, isDone, setDone};
+})();
+
+$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');
 $('phr').innerHTML=D.phr.map(g=>`<div class="grp">${esc(g[0])}</div><div class="grid">${g[1].map(p=>`<div class="ph">${btn(p[0])}<div><b>${esc(p[0])}</b><span class="tr">${esc(T.tr[0]+p[1]+T.tr[1])}</span>${note(p[2])}</div></div>`).join('')}</div>`).join('');
 $('dlg').innerHTML=D.dlg.map(d=>`<div class="line ${d[0]}">${btn(d[2])}<div class="bubble txt"><div class="who">${esc(d[1])}</div><b>${esc(d[2])}</b>${note(d[3])}</div></div>`).join('');
@@ -291,10 +355,11 @@ const claim = button => {
 const play = (range, button) => {
   const token = claim(button);
   if (!token) return;
-  const [begin,end] = range;
+  const [begin,end,file] = range; // file: only on the review page, where clips come from many lessons
   token.end = end;
   try {
-    if (!player.src) player.src = D.audio.url;
+    const src = file || D.audio.url;
+    if (player.getAttribute('src') !== src) player.src = src;
     player.currentTime = begin;
     Promise.resolve(player.play()).catch(() => fail(token));
   } catch { fail(token); }
@@ -323,14 +388,21 @@ document.addEventListener('click',e => {
   const b = e.target.closest('.say');
   if (!b) return;
   const t = b.dataset.say;
-  if (D.audio.url && Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
+  if (Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
   else speak([t],b,.85);
 });
-all.addEventListener('click',() => {
+all?.addEventListener('click',() => {
   if (D.audio.url && D.audio.dialog) play(D.audio.dialog,all);
   else speak([...document.querySelectorAll('#dlg .say')].map(b => b.dataset.say),all,.9);
 });
 
+// Lesson done: automatically after the last quiz question, or by hand with the button.
+const mark=$('mark');
+const showDone=()=>{const on=progress.isDone(D.n);mark.textContent=on?T.marked:T.mark;mark.setAttribute('aria-pressed',on);document.querySelectorAll('#route li').forEach(li=>li.classList.toggle('done',progress.isDone(li.dataset.lesson)))};
+mark.addEventListener('click',()=>{progress.setDone(D.n,!progress.isDone(D.n),true);showDone()});
+qEl.addEventListener('click',e=>{if(e.target.closest('button[data-q]')&&Object.keys(st.a).length===qz.length){progress.setDone(D.n,true,true);showDone()}});
+addEventListener('pageshow',showDone);
+showDone();
 }
 </script>
 </body>

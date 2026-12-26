@@ -115,6 +115,35 @@ td b{color:var(--acc)}
 .next .lead{color:#c9c9c9}
 .next .gate{display:inline-block;background:var(--sign);color:#121212;font-weight:800;padding:6px 14px;border-radius:8px;margin-bottom:14px}
 .note{font-size:14px;color:var(--soft)}
+a.play{display:inline-flex;align-items:center;text-decoration:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0}
+.stats strong{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.stats span{font-size:15px}
+.slim{padding-block:clamp(18px,2.6vw,36px)}
+.flash{max-width:680px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);min-height:290px;display:flex;flex-direction:column;align-items:flex-start}
+.flash:focus{outline:0}
+.flash .meta{display:flex;justify-content:space-between;gap:12px;width:100%;font-size:14px;color:var(--soft);margin-bottom:18px}
+.flash .meta span:last-child{flex:none}
+.flash .ask{font-size:clamp(22px,4vw,28px);line-height:1.25;font-weight:800;margin-bottom:14px}
+.flash .hear{margin:4px auto 16px}.flash .hear .say{width:88px;height:88px}.flash .hear .say svg{width:40px;height:40px}
+.flash>.play{margin-top:auto;margin-bottom:0}
+.flash .ans{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:20px}
+.flash .ans b{display:block;font-size:clamp(20px,3.6vw,24px);line-height:1.3}
+.flash .ans .tr{color:var(--acc);font-size:16px}.flash .ans .ru{color:var(--soft);font-size:15px}
+.flash .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:auto}
+.flash .acts button{min-height:52px;border-radius:14px;font-weight:800;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.flash .acts .yes{background:var(--sign);border-color:var(--sign);color:#121212}
+.under{max-width:680px;margin:0 auto}.under .stats{justify-content:space-between;gap:10px 16px;margin-bottom:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin:14px 0 18px}
+.pick button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.3}
+.pick .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-weight:800}
+.pick [aria-pressed=true]{border-color:var(--ok)}.pick [aria-pressed=true] .n{background:#0a7a3d;color:#fff}
+.donebar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:24px}
+.donebar .play{margin:0}.donebar .play[aria-pressed=true]{background:#0a7a3d;color:#fff}
+.donebar a{color:var(--ink);font-weight:600;padding:10px 0}
+.route li.done .n{background:#0a7a3d}
+.home .done .num{background:#0a7a3d;color:#fff}
+.home .badge{display:block;color:var(--ok);font-size:14px;font-weight:600;margin-top:4px}
 @media(prefers-reduced-motion:no-preference){.say,.q .opts button{transition:background .15s,border-color .15s}}
 .route a{color:inherit;text-decoration:none}.route a:hover{text-decoration:underline}.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid #555;color:#fff;text-decoration:none}.pager a.go{background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800}.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.home a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--zone);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none}.home a:hover,.home a:focus-visible{outline:2px solid var(--ink)}.home .num{width:48px;height:48px;border-radius:50%;background:var(--sign);color:#121212;display:grid;place-items:center;font-weight:800;font-size:20px}.home b{display:block;font-size:19px;margin-bottom:4px}.home span.d{color:var(--soft);font-size:15px}.langbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:0 auto 12px}.langbar a,.langbar span{font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;border:1.5px solid #121212;color:#121212;text-decoration:none}.langbar span{background:#121212;color:var(--sign)}.langbar a:hover,.langbar a:focus-visible{background:rgba(0,0,0,.08)}</style>
 </head>
@@ -147,7 +176,7 @@ td b{color:var(--acc)}
 </header>
 
 <nav class="scroll" aria-label="本课内容">
-<a href="index.html">全部课程</a><a href="#sounds">发音</a><a href="#phrases">句子</a><a href="#grammar">时态总复习</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a>
+<a href="index.html">全部课程</a><a href="#sounds">发音</a><a href="#phrases">句子</a><a href="#grammar">时态总复习</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a><a href="review.html">复习</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -212,6 +241,7 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>课后作业</h2>
 <ol class="hw"><li><span>把一张纸分成四部分：<b>现在、以前、经历、接下来</b>。每部分写 3 个英语单词，不要写完整的句子。</span></li><li><span>定时 2 分钟，用手机录下你的介绍。用 <b>Let me tell you a little about myself</b> 开头，用 <b>Anyway, that's a little about me</b> 结尾。卡住的时候，说 <b>Let me think for a second</b>，然后继续。</span></li><li><span>听录音，只检查动词：usually 用 <b>I study</b>，last year 用 <b>-ed</b> 或不规则形式，计划用 <b>I'm going to</b>。再录一遍，比较一下。</span></li><li><span>从第二单元（第 11–19 课）里选出你觉得最难的一课，再做一遍它的测验。</span></li></ol>
+<div class="donebar"><button class="play" id="mark" type="button" aria-pressed="false">标记本课为已完成</button><a href="review.html">复习句子 →</a></div>
 </div>
 </section>
 
@@ -226,13 +256,47 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 20, "route": [[11, "我的一天和日常习惯"], [12, "此刻：打电话和视频会议"], [13, "计划和约定：be going to"], [14, "城市出行：出租车、地铁和问路"], [15, "听懂大学课：抓住结构、做好笔记"], [16, "讲述一次旅行：过去时的不规则动词"], [17, "比较和选择：酒店、课程、公寓"], [18, "小组合作：提出想法，礼貌地表示不同意"], [19, "谈谈你的经历：Have you ever…? 和现在完成时"], [20, "第二单元复习：用两分钟介绍自己"]], "snd": [["let me", "说得快时，t 常常消失，听起来像 lemme。要能听懂，自己说的时候仍然可以清楚地说 let me。", "Let me think for a second.", "/lɛt mi θɪŋk fɚ ə ˈsɛkənd/"], ["want to", "口语里常常变成 wanna。写邮件和论文时，一定要写 want to。", "I want to speak without notes.", "/aɪ ˈwɑnt tə spik wɪˈθaʊt noʊts/"], ["Right now, …", "在 Right now、At first、This summer 这类开头后面停顿一下。这样听起来从容，也有时间思考。", "Right now, I'm taking three classes.", "/raɪt naʊ | aɪm ˈteɪkɪŋ θri ˈklæsɪz/"], ["confident", "自信的。重音在第一个音节：CON-fi-dent。", "I'm more confident now than a year ago.", "/aɪm mɔr ˈkɑnfɪdənt naʊ ðən ə jɪr əˈɡoʊ/"], ["little", "美式英语里，tt 听起来像很快的 d：liddle。better 和 water 也一样。", "Anyway, that's a little about me.", "/ˈɛniˌweɪ | ðæts ə ˈlɪɾəl əˈbaʊt mi/"]], "phr": [["你是谁、做什么", [["Let me tell you a little about myself.", "lɛt mi tɛl ju ə ˈlɪɾəl əˈbaʊt maɪˈsɛlf", "我来简单介绍一下自己。"], ["I grew up in a small town, but now I travel a lot.", "aɪ ɡru ʌp ɪn ə smɔl taʊn bət naʊ aɪ ˈtrævəl ə lɑt", "我在一个小城镇长大，不过现在经常旅行。"], ["I usually study in the morning and work in the afternoon.", "aɪ ˈjuʒuəli ˈstʌdi ɪn ðə ˈmɔrnɪŋ ən wɝk ɪn ði ˌæftɚˈnun", "我一般上午学习，下午工作。"], ["Right now, I'm taking three classes.", "raɪt naʊ aɪm ˈteɪkɪŋ θri ˈklæsɪz", "我现在在上三门课。"], ["In my free time, I like to cook.", "ɪn maɪ fri taɪm aɪ laɪk tə kʊk", "空闲时间我喜欢做饭。"]]], ["过去和经历", [["I started learning English last year.", "aɪ ˈstɑrtɪd ˈlɝnɪŋ ˈɪŋɡlɪʃ læst jɪr", "我去年开始学英语。"], ["At first, I was afraid to speak.", "ət fɝst aɪ wəz əˈfreɪd tə spik", "一开始我不敢开口说。"], ["I've lived in three different countries.", "aɪv lɪvd ɪn θri ˈdɪfrənt ˈkʌntriz", "我在三个不同的国家住过。"], ["I've made friends all over the world.", "aɪv meɪd frɛndz ɔl ˈoʊvɚ ðə wɝld", "我在世界各地都交到了朋友。"], ["I'm more confident now than a year ago.", "aɪm mɔr ˈkɑnfɪdənt naʊ ðən ə jɪr əˈɡoʊ", "我现在比一年前更自信了。"]]], ["计划和目标", [["This summer, I'm going to look for an internship.", "ðɪs ˈsʌmɚ aɪm ˈɡoʊɪŋ tə lʊk fɚ ən ˈɪntɝnʃɪp", "今年夏天我打算找一份实习。"], ["I'm moving to a new apartment next month.", "aɪm ˈmuvɪŋ tə ə nu əˈpɑrtmənt nɛkst mʌnθ", "我下个月搬进新公寓。"], ["My goal is to give a talk in English.", "maɪ ɡoʊl ɪz tə ɡɪv ə tɔk ɪn ˈɪŋɡlɪʃ", "我的目标是用英语做一次演讲。"], ["I want to speak without notes.", "aɪ ˈwɑnt tə spik wɪˈθaʊt noʊts", "我想不看稿子说。"], ["After that, we'll see.", "ˈæftɚ ðæt wil si", "之后的事，到时候再看吧。"]]], ["继续说下去，自然地结束", [["Let me think for a second.", "lɛt mi θɪŋk fɚ ə ˈsɛkənd", "让我想一下。"], ["How do I say this?", "haʊ du aɪ seɪ ðɪs", "这个该怎么说呢？"], ["What I mean is, I learn faster with other people.", "wʌt aɪ min ɪz aɪ lɝn ˈfæstɚ wɪð ˈʌðɚ ˈpipəl", "我的意思是，和别人一起我学得更快。"], ["Anyway, that's a little about me.", "ˈɛniˌweɪ ðæts ə ˈlɪɾəl əˈbaʊt mi", "总之，我的情况大概就是这样。"], ["How about you? What's your story?", "haʊ əˈbaʊt ju wʌts jɔr ˈstɔri", "你呢？说说你的故事吧！"]]]], "dlg": [["a", "Sam", "Hi! I don't think we've met. I'm Sam. Tell me about yourself!", "嗨！我们好像还没见过。我是 Sam。介绍一下你自己吧！"], ["b", "你", "Hi, Sam! Sure. I grew up in a small town, but now I travel a lot.", "嗨，Sam！好啊。我在一个小城镇长大，不过现在经常旅行。"], ["a", "Sam", "Nice! So what are you doing here in Boston?", "真好！那你在波士顿做什么呢？"], ["b", "你", "Right now, I'm taking three classes. I usually study in the morning and work in the afternoon.", "我现在在上三门课。一般上午学习，下午工作。"], ["a", "Sam", "That sounds busy! Have you ever lived abroad before?", "听起来很忙！你以前在国外住过吗？"], ["b", "你", "Yes, I've lived in three different countries. Last year, I spent six months in Italy.", "住过，我在三个不同的国家住过。去年我在意大利待了六个月。"], ["a", "Sam", "Wow! Was it hard to learn English?", "哇！学英语难吗？"], ["b", "你", "Let me think for a second. At first, I was afraid to speak. But I'm more confident now than a year ago.", "让我想一下。一开始我不敢开口说。不过我现在比一年前更自信了。"], ["a", "Sam", "I can hear that! What are your plans for the summer?", "听得出来！你夏天有什么计划？"], ["b", "你", "I'm going to look for an internship. Anyway, that's a little about me. How about you?", "我打算找一份实习。总之，我的情况大概就是这样。你呢？"]], "qz": [["请选择：I usually ___ in the morning.", ["study", "am studying", "am study"], 0], ["请选择：Right now, I ___ three classes.", ["took", "am taking", "taking"], 1], ["请选择：I ___ learning English last year.", ["have started", "start", "started"], 2], ["你在谈自己的经历，没有说日期。哪个句子正确？", ["I've lived in three different countries.", "I've live in three different countries.", "I'm lived in three different countries."], 0], ["你有一个夏天的计划。哪个句子正确？", ["This summer, I going to look for an internship.", "This summer, I'm going to look for an internship.", "This summer, I've looked for an internship."], 1], ["请选择：I'm ___ now than a year ago.", ["the most confident", "confident", "more confident"], 2], ["别人问你问题，你需要时间想一想。你说什么？", ["Let me think for a second.", "Keep the change.", "You're on mute."], 0], ["怎样结束自己的介绍，并让对方说话？", ["I am finish. Bye.", "Anyway, that's a little about me. How about you?", "I haven't finished yet."], 1]], "audio": {"url": "../audio/lesson-20-eed1c8b166fa.mp3", "clips": {"Let me think for a second.": [0.0, 2.229], "I want to speak without notes.": [2.449, 4.748], "Right now, I'm taking three classes.": [4.968, 7.975], "I'm more confident now than a year ago.": [8.195, 11.098], "Anyway, that's a little about me.": [11.318, 13.872], "Let me tell you a little about myself.": [14.092, 16.611], "I grew up in a small town, but now I travel a lot.": [16.831, 20.849], "I usually study in the morning and work in the afternoon.": [21.069, 25.016], "In my free time, I like to cook.": [25.236, 28.232], "I started learning English last year.": [28.452, 31.505], "At first, I was afraid to speak.": [31.725, 34.303], "I've lived in three different countries.": [34.523, 37.239], "I've made friends all over the world.": [37.459, 39.944], "This summer, I'm going to look for an internship.": [40.164, 43.252], "I'm moving to a new apartment next month.": [43.472, 46.642], "My goal is to give a talk in English.": [46.862, 49.718], "After that, we'll see.": [49.938, 51.912], "How do I say this?": [52.132, 53.966], "What I mean is, I learn faster with other people.": [54.186, 57.321], "How about you? What's your story?": [57.541, 60.037], "Hi! I don't think we've met. I'm Sam. Tell me about yourself!": [60.257, 65.029], "Hi, Sam! Sure. I grew up in a small town, but now I travel a lot.": [65.249, 70.752], "Nice! So what are you doing here in Boston?": [70.972, 74.038], "Right now, I'm taking three classes. I usually study in the morning and work in the afternoon.": [74.258, 80.782], "That sounds busy! Have you ever lived abroad before?": [81.002, 84.59], "Yes, I've lived in three different countries. Last year, I spent six months in Italy.": [84.81, 91.358], "Wow! Was it hard to learn English?": [91.578, 94.249], "Let me think for a second. At first, I was afraid to speak. But I'm more confident now than a year ago.": [94.469, 101.748], "I can hear that! What are your plans for the summer?": [101.968, 105.173], "I'm going to look for an internship. Anyway, that's a little about me. How about you?": [105.393, 110.814]}, "dialog": [60.257, 111.034], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。"}},T=D.t;
+const D={"n": 20, "route": [[11, "我的一天和日常习惯"], [12, "此刻：打电话和视频会议"], [13, "计划和约定：be going to"], [14, "城市出行：出租车、地铁和问路"], [15, "听懂大学课：抓住结构、做好笔记"], [16, "讲述一次旅行：过去时的不规则动词"], [17, "比较和选择：酒店、课程、公寓"], [18, "小组合作：提出想法，礼貌地表示不同意"], [19, "谈谈你的经历：Have you ever…? 和现在完成时"], [20, "第二单元复习：用两分钟介绍自己"]], "snd": [["let me", "说得快时，t 常常消失，听起来像 lemme。要能听懂，自己说的时候仍然可以清楚地说 let me。", "Let me think for a second.", "/lɛt mi θɪŋk fɚ ə ˈsɛkənd/"], ["want to", "口语里常常变成 wanna。写邮件和论文时，一定要写 want to。", "I want to speak without notes.", "/aɪ ˈwɑnt tə spik wɪˈθaʊt noʊts/"], ["Right now, …", "在 Right now、At first、This summer 这类开头后面停顿一下。这样听起来从容，也有时间思考。", "Right now, I'm taking three classes.", "/raɪt naʊ | aɪm ˈteɪkɪŋ θri ˈklæsɪz/"], ["confident", "自信的。重音在第一个音节：CON-fi-dent。", "I'm more confident now than a year ago.", "/aɪm mɔr ˈkɑnfɪdənt naʊ ðən ə jɪr əˈɡoʊ/"], ["little", "美式英语里，tt 听起来像很快的 d：liddle。better 和 water 也一样。", "Anyway, that's a little about me.", "/ˈɛniˌweɪ | ðæts ə ˈlɪɾəl əˈbaʊt mi/"]], "phr": [["你是谁、做什么", [["Let me tell you a little about myself.", "lɛt mi tɛl ju ə ˈlɪɾəl əˈbaʊt maɪˈsɛlf", "我来简单介绍一下自己。"], ["I grew up in a small town, but now I travel a lot.", "aɪ ɡru ʌp ɪn ə smɔl taʊn bət naʊ aɪ ˈtrævəl ə lɑt", "我在一个小城镇长大，不过现在经常旅行。"], ["I usually study in the morning and work in the afternoon.", "aɪ ˈjuʒuəli ˈstʌdi ɪn ðə ˈmɔrnɪŋ ən wɝk ɪn ði ˌæftɚˈnun", "我一般上午学习，下午工作。"], ["Right now, I'm taking three classes.", "raɪt naʊ aɪm ˈteɪkɪŋ θri ˈklæsɪz", "我现在在上三门课。"], ["In my free time, I like to cook.", "ɪn maɪ fri taɪm aɪ laɪk tə kʊk", "空闲时间我喜欢做饭。"]]], ["过去和经历", [["I started learning English last year.", "aɪ ˈstɑrtɪd ˈlɝnɪŋ ˈɪŋɡlɪʃ læst jɪr", "我去年开始学英语。"], ["At first, I was afraid to speak.", "ət fɝst aɪ wəz əˈfreɪd tə spik", "一开始我不敢开口说。"], ["I've lived in three different countries.", "aɪv lɪvd ɪn θri ˈdɪfrənt ˈkʌntriz", "我在三个不同的国家住过。"], ["I've made friends all over the world.", "aɪv meɪd frɛndz ɔl ˈoʊvɚ ðə wɝld", "我在世界各地都交到了朋友。"], ["I'm more confident now than a year ago.", "aɪm mɔr ˈkɑnfɪdənt naʊ ðən ə jɪr əˈɡoʊ", "我现在比一年前更自信了。"]]], ["计划和目标", [["This summer, I'm going to look for an internship.", "ðɪs ˈsʌmɚ aɪm ˈɡoʊɪŋ tə lʊk fɚ ən ˈɪntɝnʃɪp", "今年夏天我打算找一份实习。"], ["I'm moving to a new apartment next month.", "aɪm ˈmuvɪŋ tə ə nu əˈpɑrtmənt nɛkst mʌnθ", "我下个月搬进新公寓。"], ["My goal is to give a talk in English.", "maɪ ɡoʊl ɪz tə ɡɪv ə tɔk ɪn ˈɪŋɡlɪʃ", "我的目标是用英语做一次演讲。"], ["I want to speak without notes.", "aɪ ˈwɑnt tə spik wɪˈθaʊt noʊts", "我想不看稿子说。"], ["After that, we'll see.", "ˈæftɚ ðæt wil si", "之后的事，到时候再看吧。"]]], ["继续说下去，自然地结束", [["Let me think for a second.", "lɛt mi θɪŋk fɚ ə ˈsɛkənd", "让我想一下。"], ["How do I say this?", "haʊ du aɪ seɪ ðɪs", "这个该怎么说呢？"], ["What I mean is, I learn faster with other people.", "wʌt aɪ min ɪz aɪ lɝn ˈfæstɚ wɪð ˈʌðɚ ˈpipəl", "我的意思是，和别人一起我学得更快。"], ["Anyway, that's a little about me.", "ˈɛniˌweɪ ðæts ə ˈlɪɾəl əˈbaʊt mi", "总之，我的情况大概就是这样。"], ["How about you? What's your story?", "haʊ əˈbaʊt ju wʌts jɔr ˈstɔri", "你呢？说说你的故事吧！"]]]], "dlg": [["a", "Sam", "Hi! I don't think we've met. I'm Sam. Tell me about yourself!", "嗨！我们好像还没见过。我是 Sam。介绍一下你自己吧！"], ["b", "你", "Hi, Sam! Sure. I grew up in a small town, but now I travel a lot.", "嗨，Sam！好啊。我在一个小城镇长大，不过现在经常旅行。"], ["a", "Sam", "Nice! So what are you doing here in Boston?", "真好！那你在波士顿做什么呢？"], ["b", "你", "Right now, I'm taking three classes. I usually study in the morning and work in the afternoon.", "我现在在上三门课。一般上午学习，下午工作。"], ["a", "Sam", "That sounds busy! Have you ever lived abroad before?", "听起来很忙！你以前在国外住过吗？"], ["b", "你", "Yes, I've lived in three different countries. Last year, I spent six months in Italy.", "住过，我在三个不同的国家住过。去年我在意大利待了六个月。"], ["a", "Sam", "Wow! Was it hard to learn English?", "哇！学英语难吗？"], ["b", "你", "Let me think for a second. At first, I was afraid to speak. But I'm more confident now than a year ago.", "让我想一下。一开始我不敢开口说。不过我现在比一年前更自信了。"], ["a", "Sam", "I can hear that! What are your plans for the summer?", "听得出来！你夏天有什么计划？"], ["b", "你", "I'm going to look for an internship. Anyway, that's a little about me. How about you?", "我打算找一份实习。总之，我的情况大概就是这样。你呢？"]], "qz": [["请选择：I usually ___ in the morning.", ["study", "am studying", "am study"], 0], ["请选择：Right now, I ___ three classes.", ["took", "am taking", "taking"], 1], ["请选择：I ___ learning English last year.", ["have started", "start", "started"], 2], ["你在谈自己的经历，没有说日期。哪个句子正确？", ["I've lived in three different countries.", "I've live in three different countries.", "I'm lived in three different countries."], 0], ["你有一个夏天的计划。哪个句子正确？", ["This summer, I going to look for an internship.", "This summer, I'm going to look for an internship.", "This summer, I've looked for an internship."], 1], ["请选择：I'm ___ now than a year ago.", ["the most confident", "confident", "more confident"], 2], ["别人问你问题，你需要时间想一想。你说什么？", ["Let me think for a second.", "Keep the change.", "You're on mute."], 0], ["怎样结束自己的介绍，并让对方说话？", ["I am finish. Bye.", "Anyway, that's a little about me. How about you?", "I haven't finished yet."], 1]], "audio": {"url": "../audio/lesson-20-eed1c8b166fa.mp3", "clips": {"Let me think for a second.": [0.0, 2.229], "I want to speak without notes.": [2.449, 4.748], "Right now, I'm taking three classes.": [4.968, 7.975], "I'm more confident now than a year ago.": [8.195, 11.098], "Anyway, that's a little about me.": [11.318, 13.872], "Let me tell you a little about myself.": [14.092, 16.611], "I grew up in a small town, but now I travel a lot.": [16.831, 20.849], "I usually study in the morning and work in the afternoon.": [21.069, 25.016], "In my free time, I like to cook.": [25.236, 28.232], "I started learning English last year.": [28.452, 31.505], "At first, I was afraid to speak.": [31.725, 34.303], "I've lived in three different countries.": [34.523, 37.239], "I've made friends all over the world.": [37.459, 39.944], "This summer, I'm going to look for an internship.": [40.164, 43.252], "I'm moving to a new apartment next month.": [43.472, 46.642], "My goal is to give a talk in English.": [46.862, 49.718], "After that, we'll see.": [49.938, 51.912], "How do I say this?": [52.132, 53.966], "What I mean is, I learn faster with other people.": [54.186, 57.321], "How about you? What's your story?": [57.541, 60.037], "Hi! I don't think we've met. I'm Sam. Tell me about yourself!": [60.257, 65.029], "Hi, Sam! Sure. I grew up in a small town, but now I travel a lot.": [65.249, 70.752], "Nice! So what are you doing here in Boston?": [70.972, 74.038], "Right now, I'm taking three classes. I usually study in the morning and work in the afternoon.": [74.258, 80.782], "That sounds busy! Have you ever lived abroad before?": [81.002, 84.59], "Yes, I've lived in three different countries. Last year, I spent six months in Italy.": [84.81, 91.358], "Wow! Was it hard to learn English?": [91.578, 94.249], "Let me think for a second. At first, I was afraid to speak. But I'm more confident now than a year ago.": [94.469, 101.748], "I can hear that! What are your plans for the summer?": [101.968, 105.173], "I'm going to look for an internship. Anyway, that's a little about me. How about you?": [105.393, 110.814]}, "dialog": [60.257, 111.034], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。", "mark": "标记本课为已完成", "marked": "✓ 本课已完成"}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
-$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
+// Learner's progress, kept in this browser only (localStorage), shared by all pages and languages.
+// {done:{lesson:day}, cards:{'English phrase':[box,dueDay]}, days:[day,...], today:[day,cardsFinished,newCardsSeen]}; day = local calendar day number.
+const progress = (() => {
+  const KEY = 'english-course-progress';
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  let memory = null; // used when the browser blocks storage
+  const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+  const read = () => {
+    let s = memory;
+    if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    s = obj(s);
+    return {...s, done: obj(s.done), cards: obj(s.cards), days: Array.isArray(s.days) ? s.days : [], today: Array.isArray(s.today) ? s.today : [0, 0, 0]};
+  };
+  const update = change => {
+    const s = read();
+    change(s);
+    try { localStorage.setItem(KEY, JSON.stringify(s)); memory = null; } catch (e) { memory = s; }
+  };
+  const addDay = s => { if (!s.days.includes(today())) s.days.push(today()); };
+  const streak = () => {
+    const days = new Set(read().days);
+    let d = today(), n = 0;
+    if (!days.has(d)) d--; // today is not over yet
+    while (days.has(d)) { n++; d--; }
+    return n;
+  };
+  const isDone = n => n in read().done;
+  // studied: the lesson was done now, so today counts for the streak (not when old lessons are just ticked in the list).
+  const setDone = (n, on, studied) => update(s => {
+    if (on) { s.done[n] ??= today(); if (studied) addDay(s); } else delete s.done[n];
+  });
+  return {today, read, update, addDay, streak, isDone, setDone};
+})();
+
+$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');
 $('phr').innerHTML=D.phr.map(g=>`<div class="grp">${esc(g[0])}</div><div class="grid">${g[1].map(p=>`<div class="ph">${btn(p[0])}<div><b>${esc(p[0])}</b><span class="tr">${esc(T.tr[0]+p[1]+T.tr[1])}</span>${note(p[2])}</div></div>`).join('')}</div>`).join('');
 $('dlg').innerHTML=D.dlg.map(d=>`<div class="line ${d[0]}">${btn(d[2])}<div class="bubble txt"><div class="who">${esc(d[1])}</div><b>${esc(d[2])}</b>${note(d[3])}</div></div>`).join('');
@@ -291,10 +355,11 @@ const claim = button => {
 const play = (range, button) => {
   const token = claim(button);
   if (!token) return;
-  const [begin,end] = range;
+  const [begin,end,file] = range; // file: only on the review page, where clips come from many lessons
   token.end = end;
   try {
-    if (!player.src) player.src = D.audio.url;
+    const src = file || D.audio.url;
+    if (player.getAttribute('src') !== src) player.src = src;
     player.currentTime = begin;
     Promise.resolve(player.play()).catch(() => fail(token));
   } catch { fail(token); }
@@ -323,14 +388,21 @@ document.addEventListener('click',e => {
   const b = e.target.closest('.say');
   if (!b) return;
   const t = b.dataset.say;
-  if (D.audio.url && Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
+  if (Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
   else speak([t],b,.85);
 });
-all.addEventListener('click',() => {
+all?.addEventListener('click',() => {
   if (D.audio.url && D.audio.dialog) play(D.audio.dialog,all);
   else speak([...document.querySelectorAll('#dlg .say')].map(b => b.dataset.say),all,.9);
 });
 
+// Lesson done: automatically after the last quiz question, or by hand with the button.
+const mark=$('mark');
+const showDone=()=>{const on=progress.isDone(D.n);mark.textContent=on?T.marked:T.mark;mark.setAttribute('aria-pressed',on);document.querySelectorAll('#route li').forEach(li=>li.classList.toggle('done',progress.isDone(li.dataset.lesson)))};
+mark.addEventListener('click',()=>{progress.setDone(D.n,!progress.isDone(D.n),true);showDone()});
+qEl.addEventListener('click',e=>{if(e.target.closest('button[data-q]')&&Object.keys(st.a).length===qz.length){progress.setDone(D.n,true,true);showDone()}});
+addEventListener('pageshow',showDone);
+showDone();
 }
 </script>
 </body>

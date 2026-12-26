@@ -122,16 +122,22 @@ T = {
 }
 from ui import T_MORE
 T.update(T_MORE)
+from review_ui import REVIEW
 
-JS = r'''<script>
-{
-const D=__DATA__,T=D.t;
-const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+# Helpers and saved progress, used by the scripts of lesson, review and home pages.
+PROGRESS = open(os.path.join(HERE, 'progress.js'), encoding='utf-8').read()
+SHARED = r'''const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
-$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
+''' + PROGRESS
+
+JS = r'''<script>
+{
+const D=__DATA__,T=D.t;
+__SHARED__
+$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');
 $('phr').innerHTML=D.phr.map(g=>`<div class="grp">${esc(g[0])}</div><div class="grid">${g[1].map(p=>`<div class="ph">${btn(p[0])}<div><b>${esc(p[0])}</b><span class="tr">${esc(T.tr[0]+p[1]+T.tr[1])}</span>${note(p[2])}</div></div>`).join('')}</div>`).join('');
 $('dlg').innerHTML=D.dlg.map(d=>`<div class="line ${d[0]}">${btn(d[2])}<div class="bubble txt"><div class="who">${esc(d[1])}</div><b>${esc(d[2])}</b>${note(d[3])}</div></div>`).join('');
@@ -148,6 +154,13 @@ window.claude?.hot?.snapshot(()=>st);
 const start=d=>{if(d&&d.a)st=d;draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 __PLAYER__
+// Lesson done: automatically after the last quiz question, or by hand with the button.
+const mark=$('mark');
+const showDone=()=>{const on=progress.isDone(D.n);mark.textContent=on?T.marked:T.mark;mark.setAttribute('aria-pressed',on);document.querySelectorAll('#route li').forEach(li=>li.classList.toggle('done',progress.isDone(li.dataset.lesson)))};
+mark.addEventListener('click',()=>{progress.setDone(D.n,!progress.isDone(D.n),true);showDone()});
+qEl.addEventListener('click',e=>{if(e.target.closest('button[data-q]')&&Object.keys(st.a).length===qz.length){progress.setDone(D.n,true,true);showDone()}});
+addEventListener('pageshow',showDone);
+showDone();
 }
 </script>'''
 
@@ -180,8 +193,8 @@ def plain(s, limit=160):
     return s
 
 def has_page(lang, file):
-    """Does this page exist in that language? file is 'index.html' or 'lesson-NN.html'."""
-    if file == 'index.html':
+    """Does this page exist in that language? file is 'index.html', 'review.html' or 'lesson-NN.html'."""
+    if file in ('index.html', 'review.html'):
         return True
     return int(file[7:9]) <= len(LESSONS[lang])
 
@@ -315,7 +328,7 @@ def lesson(lang, d):
 <p class="lead">{t['tomorrow_p']}</p>
 <div class="pager">{prev}<a href="index.html">{t['all_lessons']}</a></div>'''
     data = json.dumps({'n': n, 'route': [[x['n'], x['title']] for x in module_lessons(lang, module_of(n))], 'snd': d['snd'], 'phr': d['phr'], 'dlg': d['dlg'], 'qz': d['qz'], 'audio': lesson_audio(lang, d),
-                       't': {k: t[k] for k in JS_KEYS}}, ensure_ascii=False).replace('</', '<\\/')
+                       't': {k: t[k] for k in JS_KEYS} | {k: REVIEW[lang][k] for k in ('mark', 'marked')}}, ensure_ascii=False).replace('</', '<\\/')
     search = t['lesson_search'].format(n=n, total=total, t=d['title'])
     desc = plain(t['lesson_desc'].format(n=n, teaser=d['teaser']))
     return head(lang, t['lesson_title'].format(n=n, t=d['title']), search, desc, file) + f'''
@@ -346,7 +359,7 @@ def lesson(lang, d):
 </header>
 
 <nav class="scroll" aria-label="{t['sections']}">
-<a href="index.html">{t['all_lessons']}</a><a href="#sounds">{d['snd_nav']}</a><a href="#phrases">{t['phrases']}</a><a href="#grammar">{d['g_nav']}</a><a href="#dialog">{t['dialog']}</a><a href="#quiz">{t['quiz']}</a><a href="#homework">{t['hw']}</a><a href="#next">{t['nxt']}</a>
+<a href="index.html">{t['all_lessons']}</a><a href="#sounds">{d['snd_nav']}</a><a href="#phrases">{t['phrases']}</a><a href="#grammar">{d['g_nav']}</a><a href="#dialog">{t['dialog']}</a><a href="#quiz">{t['quiz']}</a><a href="#homework">{t['hw']}</a><a href="#next">{t['nxt']}</a><a href="review.html">{REVIEW[lang]['nav']}</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -411,6 +424,7 @@ def lesson(lang, d):
 <div class="in">
 <h2>{t['hw_h']}</h2>
 <ol class="hw">{hw}</ol>
+<div class="donebar"><button class="play" id="mark" type="button" aria-pressed="false">{REVIEW[lang]['mark']}</button><a href="review.html">{REVIEW[lang]['go']}</a></div>
 </div>
 </section>
 
@@ -420,12 +434,99 @@ def lesson(lang, d):
 </div>
 </section>
 
-''' + JS.replace('__PLAYER__', PLAYER).replace('__DATA__', data) + '\n</body>\n</html>\n'
+''' + JS.replace('__SHARED__', SHARED).replace('__PLAYER__', PLAYER).replace('__DATA__', data) + '\n</body>\n</html>\n'
+
+REVIEW_JS = r'''<script>
+{
+const D=__DATA__,T=D.t;
+__SHARED__
+__PLAYER__
+__REVIEW__
+}
+</script>'''
+
+HOME_JS = r'''<script>
+{
+__PROGRESS__
+const show = () => {
+  const cards = [...document.querySelectorAll('.home a[data-lesson]')];
+  let done = 0;
+  for (const a of cards) {
+    const on = progress.isDone(a.dataset.lesson);
+    if (on) done++;
+    a.classList.toggle('done', on);
+    a.querySelector('.badge')?.remove();
+    if (on) a.lastElementChild.insertAdjacentHTML('beforeend', '<span class="badge"></span>'), a.querySelector('.badge').textContent = __BADGE__;
+  }
+  document.getElementById('stStreak').textContent = progress.streak();
+  document.getElementById('stDone').textContent = done + '/' + cards.length;
+  document.getElementById('todayDone').hidden = !progress.read().days.includes(progress.today());
+};
+addEventListener('pageshow', show);
+show();
+}
+</script>'''
+
+def stat_row(lang, keys):
+    r = REVIEW[lang]
+    total = len(LESSONS[lang])
+    return '<div class="stats">' + ''.join(
+        f'<div><strong id="st{k.title()}">{f"0/{total}" if k == "done" else 0}</strong><span>{r[k]}</span></div>' for k in keys) + '</div>'
+
+def review(lang):
+    """Phrase cards from all lessons; the page itself shows only those from lessons marked as done."""
+    t, r, Ls = T[lang], REVIEW[lang], LESSONS[lang]
+    cards, clips = [], {}
+    for d in Ls:
+        audio = lesson_audio(lang, d)
+        for group, phrases in d['phr']:
+            for en, ipa, tr in phrases:
+                cards.append(dict(n=d['n'], g=group, en=en, ipa=ipa, tr=tr))
+                if en in audio['clips']:
+                    clips[en] = [*audio['clips'][en], audio['url']]
+    # listen: the English version has no translation to ask from, so its cards start from the sound.
+    data = json.dumps({'cards': cards, 'lessons': [[d['n'], d['title']] for d in Ls], 'listen': lang == 'en',
+                       'audio': dict(url=None, clips=clips, dialog=None, error=AUDIO_ERRORS[lang]),
+                       't': r | {k: t[k] for k in ('listen', 'tr', 'lesson')}}, ensure_ascii=False).replace('</', '<\\/')
+    return head(lang, r['title'], r['desc'], r['desc'], 'review.html') + f'''
+<header class="band top slim">
+{langbar(lang, 'review.html')}
+<div class="in">
+<h1>{r['h1']}</h1>
+<p class="lead">{r['lead']}</p>
+</div>
+</header>
+
+<nav class="scroll" aria-label="{r['nav']}">
+<a href="index.html">{t['all_lessons']}</a><a href="#lessons">{r['pick_h']}</a>
+</nav>
+
+<section class="band zone slim">
+<div class="in">
+<div class="flash" id="card" tabindex="-1" aria-live="polite"></div>
+<audio id="lessonPlayer" preload="none" hidden></audio>
+<p id="audioStatus" class="note" role="status"></p>
+<div class="under">{stat_row(lang, ('streak', 'done', 'learned'))}</div>
+</div>
+</section>
+
+<section class="band" id="lessons">
+<div class="in">
+<h2>{r['pick_h']}</h2>
+<p>{r['pick_p']}</p>
+<div class="pick" id="pick"></div>
+<p class="note">{r['saved']}</p>
+</div>
+</section>
+
+''' + (REVIEW_JS.replace('__SHARED__', SHARED).replace('__PLAYER__', PLAYER)
+           .replace('__REVIEW__', open(os.path.join(HERE, 'review.js'), encoding='utf-8').read())
+           .replace('__DATA__', data)) + '\n</body>\n</html>\n'
 
 def home(lang):
-    t, Ls = T[lang], LESSONS[lang]
+    t, r, Ls = T[lang], REVIEW[lang], LESSONS[lang]
     total = len(Ls)
-    card = lambda d: f'<a href="lesson-{d["n"]:02d}.html"><span class="num">{d["n"]}</span><span><b>{d["title"]}</b><span class="d">{d["teaser"]}</span></span></a>'
+    card = lambda d: f'<a href="lesson-{d["n"]:02d}.html" data-lesson="{d["n"]}"><span class="num">{d["n"]}</span><span><b>{d["title"]}</b><span class="d">{d["teaser"]}</span></span></a>'
     cards = ''.join(f'<h3 style="margin:22px 0 10px">{module_name(lang, m)}</h3><div class="home">' + ''.join(card(d) for d in module_lessons(lang, m)) + '</div>'
                     for m in range(1, module_of(total) + 1))
     last = Ls[-1]
@@ -463,6 +564,15 @@ def home(lang):
 </div>
 </div>
 </header>
+<section class="band zone" id="review">
+<div class="in">
+<h2>{r['h1']}</h2>
+<p class="lead">{r['home_p']}</p>
+{stat_row(lang, ('streak', 'done'))}
+<p id="todayDone" hidden>{r['home_today']}</p>
+<a class="play" href="review.html">{r['home_btn']}</a>
+</div>
+</section>
 <section class="band next" id="game">
 <div class="in">
 <span class="gate">{t['game_gate']}</span>
@@ -486,9 +596,7 @@ def home(lang):
 <div class="pager"><a class="go" href="lesson-{last['n']:02d}.html">{t['open_l'].format(n=last['n'])}</a></div>
 </div>
 </section>
-</body>
-</html>
-'''
+''' + HOME_JS.replace('__PROGRESS__', PROGRESS).replace('__BADGE__', json.dumps(r['badge'], ensure_ascii=False)) + '\n</body>\n</html>\n'
 
 if __name__ == '__main__':
     with open(os.path.join(HERE, 'audio_index.json'), encoding='utf-8') as f:
@@ -499,9 +607,10 @@ if __name__ == '__main__':
         d_out = os.path.join(out, T[lang]['dir'])
         os.makedirs(d_out, exist_ok=True)
         open(os.path.join(d_out, 'index.html'), 'w').write(home(lang))
+        open(os.path.join(d_out, 'review.html'), 'w').write(review(lang))
         for d in LESSONS[lang]:
             open(os.path.join(d_out, f'lesson-{d["n"]:02d}.html'), 'w').write(lesson(lang, d))
-    pages = ['index.html'] + [f'lesson-{n:02d}.html' for n in range(1, max(len(v) for v in LESSONS.values()) + 1)]
+    pages = ['index.html', 'review.html'] + [f'lesson-{n:02d}.html' for n in range(1, max(len(v) for v in LESSONS.values()) + 1)]
     sm = ''
     for p in pages:
         alt = alternates(p)

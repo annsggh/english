@@ -115,6 +115,35 @@ td b{color:var(--acc)}
 .next .lead{color:#c9c9c9}
 .next .gate{display:inline-block;background:var(--sign);color:#121212;font-weight:800;padding:6px 14px;border-radius:8px;margin-bottom:14px}
 .note{font-size:14px;color:var(--soft)}
+a.play{display:inline-flex;align-items:center;text-decoration:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0}
+.stats strong{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.stats span{font-size:15px}
+.slim{padding-block:clamp(18px,2.6vw,36px)}
+.flash{max-width:680px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);min-height:290px;display:flex;flex-direction:column;align-items:flex-start}
+.flash:focus{outline:0}
+.flash .meta{display:flex;justify-content:space-between;gap:12px;width:100%;font-size:14px;color:var(--soft);margin-bottom:18px}
+.flash .meta span:last-child{flex:none}
+.flash .ask{font-size:clamp(22px,4vw,28px);line-height:1.25;font-weight:800;margin-bottom:14px}
+.flash .hear{margin:4px auto 16px}.flash .hear .say{width:88px;height:88px}.flash .hear .say svg{width:40px;height:40px}
+.flash>.play{margin-top:auto;margin-bottom:0}
+.flash .ans{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:20px}
+.flash .ans b{display:block;font-size:clamp(20px,3.6vw,24px);line-height:1.3}
+.flash .ans .tr{color:var(--acc);font-size:16px}.flash .ans .ru{color:var(--soft);font-size:15px}
+.flash .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:auto}
+.flash .acts button{min-height:52px;border-radius:14px;font-weight:800;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.flash .acts .yes{background:var(--sign);border-color:var(--sign);color:#121212}
+.under{max-width:680px;margin:0 auto}.under .stats{justify-content:space-between;gap:10px 16px;margin-bottom:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin:14px 0 18px}
+.pick button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.3}
+.pick .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-weight:800}
+.pick [aria-pressed=true]{border-color:var(--ok)}.pick [aria-pressed=true] .n{background:#0a7a3d;color:#fff}
+.donebar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:24px}
+.donebar .play{margin:0}.donebar .play[aria-pressed=true]{background:#0a7a3d;color:#fff}
+.donebar a{color:var(--ink);font-weight:600;padding:10px 0}
+.route li.done .n{background:#0a7a3d}
+.home .done .num{background:#0a7a3d;color:#fff}
+.home .badge{display:block;color:var(--ok);font-size:14px;font-weight:600;margin-top:4px}
 @media(prefers-reduced-motion:no-preference){.say,.q .opts button{transition:background .15s,border-color .15s}}
 .route a{color:inherit;text-decoration:none}.route a:hover{text-decoration:underline}.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid #555;color:#fff;text-decoration:none}.pager a.go{background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800}.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.home a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--zone);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none}.home a:hover,.home a:focus-visible{outline:2px solid var(--ink)}.home .num{width:48px;height:48px;border-radius:50%;background:var(--sign);color:#121212;display:grid;place-items:center;font-weight:800;font-size:20px}.home b{display:block;font-size:19px;margin-bottom:4px}.home span.d{color:var(--soft);font-size:15px}.langbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:0 auto 12px}.langbar a,.langbar span{font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;border:1.5px solid #121212;color:#121212;text-decoration:none}.langbar span{background:#121212;color:var(--sign)}.langbar a:hover,.langbar a:focus-visible{background:rgba(0,0,0,.08)}</style>
 </head>
@@ -147,7 +176,7 @@ td b{color:var(--acc)}
 </header>
 
 <nav class="scroll" aria-label="Teile der Lektion">
-<a href="index.html">Alle Lektionen</a><a href="#sounds">Die Endung -s</a><a href="#phrases">Sätze</a><a href="#grammar">Present Simple</a><a href="#dialog">Dialog</a><a href="#quiz">Test</a><a href="#homework">Aufgabe</a><a href="#next">Weiter</a>
+<a href="index.html">Alle Lektionen</a><a href="#sounds">Die Endung -s</a><a href="#phrases">Sätze</a><a href="#grammar">Present Simple</a><a href="#dialog">Dialog</a><a href="#quiz">Test</a><a href="#homework">Aufgabe</a><a href="#next">Weiter</a><a href="review.html">Wiederholen</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -212,6 +241,7 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Aufgabe bis zum nächsten Mal</h2>
 <ol class="hw"><li><span>Schreib 6 Sätze über deinen normalen Tag mit always, usually, sometimes und never.</span></li><li><span>Schreib sie um über eine Freundin oder einen Kollegen (she oder he): Denk an das -s und doesn't.</span></li><li><span>Frag jemanden auf Englisch: <b>What time do you usually get up?</b></span></li><li><span>Lies deine Sätze laut und nimm dich auf. Hör zu: Hört man jedes -s?</span></li></ol>
+<div class="donebar"><button class="play" id="mark" type="button" aria-pressed="false">Lektion als fertig markieren</button><a href="review.html">Sätze wiederholen →</a></div>
 </div>
 </section>
 
@@ -226,13 +256,47 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 11, "route": [[11, "Mein Tag und meine Gewohnheiten"], [12, "Gerade jetzt: Anrufe und Videocalls"], [13, "Pläne und Verabredungen: be going to"], [14, "Unterwegs in der Stadt: Taxi, U-Bahn und Wegbeschreibung"], [15, "Vorlesungen verstehen: der Struktur folgen und mitschreiben"], [16, "Von einer Reise erzählen: unregelmäßige Verben in der Vergangenheit"], [17, "Vergleichen und wählen: Hotel, Kurs, Wohnung"], [18, "Gruppenarbeit: Ideen vorschlagen und höflich widersprechen"], [19, "Deine Erfahrungen: Have you ever…? und das Present Perfect"], [20, "Wiederholung Modul 2: 2 Minuten über dich sprechen"]], "snd": [["-s wie „s“", "Nach den Lauten p, t, k, f: works, gets up, drinks.", "She works at a bank.", "/ʃi wɜrks æt ə bæŋk/"], ["-s weich", "Nach stimmhaften Lauten und Vokalen: lives, goes, plays. Das ist der häufigste Fall.", "He lives in Boston.", "/hi lɪvz ɪn ˈbɔstən/"], ["-es wie „is“", "Nach s, sh, ch, x, z hängt man -es an, und es gibt eine Silbe mehr: watches, finishes, uses.", "She watches TV in the evening.", "/ʃi ˈwɑtʃɪz ˌtiˈvi ɪn ði ˈivnɪŋ/"], ["does / doesn't", "Das Hilfsverb für Fragen und Verneinung bei he/she. Klingt kurz: „das“, „DA-sent“.", "Does she drink coffee? No, she doesn't.", "/dʌz ʃi drɪŋk ˈkɔfi? noʊ ʃi ˈdʌzənt/"], ["usually", "Betonung auf dem ersten Teil. In der Mitte klingt es wie das „g“ in „Garage“.", "I usually get up at seven.", "/aɪ ˈjuʒuəli ɡɛt ʌp æt ˈsɛvən/"]], "phr": [["Morgens", [["I get up at seven.", "aɪ ɡɛt ʌp æt ˈsɛvən", "Ich stehe um sieben auf."], ["I take a shower.", "aɪ teɪk ə ˈʃaʊər", "Ich dusche."], ["I have breakfast.", "aɪ hæv ˈbrɛkfəst", "Ich frühstücke."], ["I usually have coffee for breakfast.", "aɪ ˈjuʒuəli hæv ˈkɔfi fɔr ˈbrɛkfəst", "Zum Frühstück trinke ich normalerweise Kaffee."], ["I leave home at eight thirty.", "aɪ liv hoʊm æt eɪt ˈθɜrti", "Ich gehe um halb neun aus dem Haus."]]], ["Tagsüber: Studium und Arbeit", [["I have classes on Monday and Wednesday.", "aɪ hæv ˈklæsɪz ɑn ˈmʌndeɪ ænd ˈwɛnzdeɪ", "Ich habe montags und mittwochs Kurse."], ["I study in the library.", "aɪ ˈstʌdi ɪn ðə ˈlaɪbrɛri", "Ich lerne in der Bibliothek."], ["I have lunch at noon.", "aɪ hæv lʌntʃ æt nun", "Ich esse mittags um zwölf."], ["I work from home on Fridays.", "aɪ wɜrk frʌm hoʊm ɑn ˈfraɪdeɪz", "Freitags arbeite ich von zu Hause."], ["I check my email twice a day.", "aɪ tʃɛk maɪ ˈimeɪl twaɪs ə deɪ", "Ich checke zweimal am Tag meine E-Mails."]]], ["Abends", [["I go to the gym three times a week.", "aɪ ɡoʊ tə ðə dʒɪm θri taɪmz ə wik", "Ich gehe dreimal pro Woche ins Fitnessstudio."], ["I cook dinner.", "aɪ kʊk ˈdɪnər", "Ich koche Abendessen."], ["I never watch TV.", "aɪ ˈnɛvər wɑtʃ ˌtiˈvi", "Ich sehe nie fern."], ["I go to bed at eleven.", "aɪ ɡoʊ tə bɛd æt ɪˈlɛvən", "Ich gehe um elf ins Bett."]]], ["Fragen zu Gewohnheiten", [["What time do you get up?", "wʌt taɪm də ju ɡɛt ʌp", "Um wie viel Uhr stehst du auf?"], ["How often do you go to the gym?", "haʊ ˈɔfən də ju ɡoʊ tə ðə dʒɪm", "Wie oft gehst du ins Fitnessstudio?"], ["Do you usually cook?", "du ju ˈjuʒuəli kʊk", "Kochst du normalerweise?"], ["What does she do?", "wʌt dʌz ʃi du", "Was macht sie beruflich?"], ["Does he live on campus?", "dʌz hi lɪv ɑn ˈkæmpəs", "Wohnt er auf dem Campus?"]]]], "dlg": [["a", "Mitbewohnerin", "So, what's your schedule like?", "Und, wie sieht dein Stundenplan aus?"], ["b", "Du", "I have classes every day except Friday. I usually get up at seven.", "Ich habe jeden Tag außer Freitag Kurse. Normalerweise stehe ich um sieben auf."], ["a", "Mitbewohnerin", "Seven? Wow. I never get up before nine!", "Um sieben? Wow. Ich stehe nie vor neun auf!"], ["b", "Du", "Really? When do your classes start?", "Echt? Wann fangen deine Kurse an?"], ["a", "Mitbewohnerin", "At ten thirty. And I study late at night.", "Um halb elf. Und ich lerne bis spät in die Nacht."], ["b", "Du", "I see. Do you go to the gym?", "Verstehe. Gehst du ins Fitnessstudio?"], ["a", "Mitbewohnerin", "Yes, three times a week. My boyfriend works there, so it's free!", "Ja, dreimal pro Woche. Mein Freund arbeitet dort, also ist es kostenlos!"], ["b", "Du", "Nice! I sometimes go in the evening. Does he work on weekends?", "Cool! Ich gehe manchmal abends. Arbeitet er am Wochenende?"], ["a", "Mitbewohnerin", "No, he doesn't. Let's go together on Tuesday!", "Nein. Lass uns am Dienstag zusammen gehen!"], ["b", "Du", "Sounds good!", "Klingt gut!"]], "qz": [["Wähle: She ___ in New York.", ["live", "lives", "living"], 1], ["Wähle: ___ he work on Saturdays?", ["Do", "Does", "Is"], 1], ["Wähle den richtigen Satz.", ["She doesn't works.", "She doesn't work.", "She don't work."], 1], ["„Ich komme nie zu spät“", ["I am never late.", "I never am late.", "I late never."], 0], ["„Ich gehe normalerweise zu Fuß“", ["I walk usually.", "I usually walk.", "Usually I am walk."], 1], ["Wie fragst du „Wie oft gehst du ins Fitnessstudio?“", ["How often do you go to the gym?", "How many you go gym?", "When often you go to gym?"], 0], ["Die Form von have bei he/she:", ["haves", "has", "have"], 1], ["„Does she drink coffee?“ Die Kurzantwort „nein“:", ["No, she doesn't.", "No, she not.", "No, she don't."], 0]], "audio": {"url": "../audio/lesson-11-94fcd28e539c.mp3", "clips": {"She works at a bank.": [0.0, 1.8], "He lives in Boston.": [2.02, 3.808], "She watches TV in the evening.": [4.028, 6.524], "Does she drink coffee? No, she doesn't.": [6.744, 9.937], "I usually get up at seven.": [10.157, 12.316], "I get up at seven.": [12.536, 14.057], "I take a shower.": [14.277, 15.821], "I have breakfast.": [16.041, 17.574], "I usually have coffee for breakfast.": [17.794, 20.372], "I leave home at eight thirty.": [20.592, 22.716], "I have classes on Monday and Wednesday.": [22.936, 25.688], "I study in the library.": [25.908, 27.951], "I have lunch at noon.": [28.171, 29.832], "I work from home on Fridays.": [30.052, 32.385], "I check my email twice a day.": [32.605, 35.032], "I go to the gym three times a week.": [35.252, 37.876], "I cook dinner.": [38.096, 39.396], "I never watch TV.": [39.616, 41.509], "I go to bed at eleven.": [41.729, 43.563], "What time do you get up?": [43.783, 45.386], "How often do you go to the gym?": [45.606, 47.788], "Do you usually cook?": [48.008, 49.738], "What does she do?": [49.958, 51.735], "Does he live on campus?": [51.955, 54.068], "So, what's your schedule like?": [54.288, 56.436], "I have classes every day except Friday. I usually get up at seven.": [56.656, 61.637], "Seven? Wow. I never get up before nine!": [61.857, 65.224], "Really? When do your classes start?": [65.444, 68.265], "At ten thirty. And I study late at night.": [68.485, 71.492], "I see. Do you go to the gym?": [71.712, 74.104], "Yes, three times a week. My boyfriend works there, so it's free!": [74.324, 78.968], "Nice! I sometimes go in the evening. Does he work on weekends?": [79.188, 83.878], "No, he doesn't. Let's go together on Tuesday!": [84.098, 87.372], "Sounds good!": [87.592, 88.997]}, "dialog": [54.288, 89.217], "error": "Audio konnte nicht abgespielt werden. Prüfe deine Verbindung und versuche es erneut."}, "t": {"listen": "Anhören", "this_lesson": "diese Lektion", "tr": ["/", "/"], "right": "Richtig!", "correct": "Richtige Antwort: ", "answered": "{d} von {t} beantwortet.", "v_all": "Super, alles richtig! Du kannst zur nächsten Lektion gehen.", "v_good": "Gut gemacht! Wiederhole die Sätze mit Fehlern.", "v_again": "Wiederhole die Sätze der Lektion und mach den Test noch einmal."}},T=D.t;
+const D={"n": 11, "route": [[11, "Mein Tag und meine Gewohnheiten"], [12, "Gerade jetzt: Anrufe und Videocalls"], [13, "Pläne und Verabredungen: be going to"], [14, "Unterwegs in der Stadt: Taxi, U-Bahn und Wegbeschreibung"], [15, "Vorlesungen verstehen: der Struktur folgen und mitschreiben"], [16, "Von einer Reise erzählen: unregelmäßige Verben in der Vergangenheit"], [17, "Vergleichen und wählen: Hotel, Kurs, Wohnung"], [18, "Gruppenarbeit: Ideen vorschlagen und höflich widersprechen"], [19, "Deine Erfahrungen: Have you ever…? und das Present Perfect"], [20, "Wiederholung Modul 2: 2 Minuten über dich sprechen"]], "snd": [["-s wie „s“", "Nach den Lauten p, t, k, f: works, gets up, drinks.", "She works at a bank.", "/ʃi wɜrks æt ə bæŋk/"], ["-s weich", "Nach stimmhaften Lauten und Vokalen: lives, goes, plays. Das ist der häufigste Fall.", "He lives in Boston.", "/hi lɪvz ɪn ˈbɔstən/"], ["-es wie „is“", "Nach s, sh, ch, x, z hängt man -es an, und es gibt eine Silbe mehr: watches, finishes, uses.", "She watches TV in the evening.", "/ʃi ˈwɑtʃɪz ˌtiˈvi ɪn ði ˈivnɪŋ/"], ["does / doesn't", "Das Hilfsverb für Fragen und Verneinung bei he/she. Klingt kurz: „das“, „DA-sent“.", "Does she drink coffee? No, she doesn't.", "/dʌz ʃi drɪŋk ˈkɔfi? noʊ ʃi ˈdʌzənt/"], ["usually", "Betonung auf dem ersten Teil. In der Mitte klingt es wie das „g“ in „Garage“.", "I usually get up at seven.", "/aɪ ˈjuʒuəli ɡɛt ʌp æt ˈsɛvən/"]], "phr": [["Morgens", [["I get up at seven.", "aɪ ɡɛt ʌp æt ˈsɛvən", "Ich stehe um sieben auf."], ["I take a shower.", "aɪ teɪk ə ˈʃaʊər", "Ich dusche."], ["I have breakfast.", "aɪ hæv ˈbrɛkfəst", "Ich frühstücke."], ["I usually have coffee for breakfast.", "aɪ ˈjuʒuəli hæv ˈkɔfi fɔr ˈbrɛkfəst", "Zum Frühstück trinke ich normalerweise Kaffee."], ["I leave home at eight thirty.", "aɪ liv hoʊm æt eɪt ˈθɜrti", "Ich gehe um halb neun aus dem Haus."]]], ["Tagsüber: Studium und Arbeit", [["I have classes on Monday and Wednesday.", "aɪ hæv ˈklæsɪz ɑn ˈmʌndeɪ ænd ˈwɛnzdeɪ", "Ich habe montags und mittwochs Kurse."], ["I study in the library.", "aɪ ˈstʌdi ɪn ðə ˈlaɪbrɛri", "Ich lerne in der Bibliothek."], ["I have lunch at noon.", "aɪ hæv lʌntʃ æt nun", "Ich esse mittags um zwölf."], ["I work from home on Fridays.", "aɪ wɜrk frʌm hoʊm ɑn ˈfraɪdeɪz", "Freitags arbeite ich von zu Hause."], ["I check my email twice a day.", "aɪ tʃɛk maɪ ˈimeɪl twaɪs ə deɪ", "Ich checke zweimal am Tag meine E-Mails."]]], ["Abends", [["I go to the gym three times a week.", "aɪ ɡoʊ tə ðə dʒɪm θri taɪmz ə wik", "Ich gehe dreimal pro Woche ins Fitnessstudio."], ["I cook dinner.", "aɪ kʊk ˈdɪnər", "Ich koche Abendessen."], ["I never watch TV.", "aɪ ˈnɛvər wɑtʃ ˌtiˈvi", "Ich sehe nie fern."], ["I go to bed at eleven.", "aɪ ɡoʊ tə bɛd æt ɪˈlɛvən", "Ich gehe um elf ins Bett."]]], ["Fragen zu Gewohnheiten", [["What time do you get up?", "wʌt taɪm də ju ɡɛt ʌp", "Um wie viel Uhr stehst du auf?"], ["How often do you go to the gym?", "haʊ ˈɔfən də ju ɡoʊ tə ðə dʒɪm", "Wie oft gehst du ins Fitnessstudio?"], ["Do you usually cook?", "du ju ˈjuʒuəli kʊk", "Kochst du normalerweise?"], ["What does she do?", "wʌt dʌz ʃi du", "Was macht sie beruflich?"], ["Does he live on campus?", "dʌz hi lɪv ɑn ˈkæmpəs", "Wohnt er auf dem Campus?"]]]], "dlg": [["a", "Mitbewohnerin", "So, what's your schedule like?", "Und, wie sieht dein Stundenplan aus?"], ["b", "Du", "I have classes every day except Friday. I usually get up at seven.", "Ich habe jeden Tag außer Freitag Kurse. Normalerweise stehe ich um sieben auf."], ["a", "Mitbewohnerin", "Seven? Wow. I never get up before nine!", "Um sieben? Wow. Ich stehe nie vor neun auf!"], ["b", "Du", "Really? When do your classes start?", "Echt? Wann fangen deine Kurse an?"], ["a", "Mitbewohnerin", "At ten thirty. And I study late at night.", "Um halb elf. Und ich lerne bis spät in die Nacht."], ["b", "Du", "I see. Do you go to the gym?", "Verstehe. Gehst du ins Fitnessstudio?"], ["a", "Mitbewohnerin", "Yes, three times a week. My boyfriend works there, so it's free!", "Ja, dreimal pro Woche. Mein Freund arbeitet dort, also ist es kostenlos!"], ["b", "Du", "Nice! I sometimes go in the evening. Does he work on weekends?", "Cool! Ich gehe manchmal abends. Arbeitet er am Wochenende?"], ["a", "Mitbewohnerin", "No, he doesn't. Let's go together on Tuesday!", "Nein. Lass uns am Dienstag zusammen gehen!"], ["b", "Du", "Sounds good!", "Klingt gut!"]], "qz": [["Wähle: She ___ in New York.", ["live", "lives", "living"], 1], ["Wähle: ___ he work on Saturdays?", ["Do", "Does", "Is"], 1], ["Wähle den richtigen Satz.", ["She doesn't works.", "She doesn't work.", "She don't work."], 1], ["„Ich komme nie zu spät“", ["I am never late.", "I never am late.", "I late never."], 0], ["„Ich gehe normalerweise zu Fuß“", ["I walk usually.", "I usually walk.", "Usually I am walk."], 1], ["Wie fragst du „Wie oft gehst du ins Fitnessstudio?“", ["How often do you go to the gym?", "How many you go gym?", "When often you go to gym?"], 0], ["Die Form von have bei he/she:", ["haves", "has", "have"], 1], ["„Does she drink coffee?“ Die Kurzantwort „nein“:", ["No, she doesn't.", "No, she not.", "No, she don't."], 0]], "audio": {"url": "../audio/lesson-11-94fcd28e539c.mp3", "clips": {"She works at a bank.": [0.0, 1.8], "He lives in Boston.": [2.02, 3.808], "She watches TV in the evening.": [4.028, 6.524], "Does she drink coffee? No, she doesn't.": [6.744, 9.937], "I usually get up at seven.": [10.157, 12.316], "I get up at seven.": [12.536, 14.057], "I take a shower.": [14.277, 15.821], "I have breakfast.": [16.041, 17.574], "I usually have coffee for breakfast.": [17.794, 20.372], "I leave home at eight thirty.": [20.592, 22.716], "I have classes on Monday and Wednesday.": [22.936, 25.688], "I study in the library.": [25.908, 27.951], "I have lunch at noon.": [28.171, 29.832], "I work from home on Fridays.": [30.052, 32.385], "I check my email twice a day.": [32.605, 35.032], "I go to the gym three times a week.": [35.252, 37.876], "I cook dinner.": [38.096, 39.396], "I never watch TV.": [39.616, 41.509], "I go to bed at eleven.": [41.729, 43.563], "What time do you get up?": [43.783, 45.386], "How often do you go to the gym?": [45.606, 47.788], "Do you usually cook?": [48.008, 49.738], "What does she do?": [49.958, 51.735], "Does he live on campus?": [51.955, 54.068], "So, what's your schedule like?": [54.288, 56.436], "I have classes every day except Friday. I usually get up at seven.": [56.656, 61.637], "Seven? Wow. I never get up before nine!": [61.857, 65.224], "Really? When do your classes start?": [65.444, 68.265], "At ten thirty. And I study late at night.": [68.485, 71.492], "I see. Do you go to the gym?": [71.712, 74.104], "Yes, three times a week. My boyfriend works there, so it's free!": [74.324, 78.968], "Nice! I sometimes go in the evening. Does he work on weekends?": [79.188, 83.878], "No, he doesn't. Let's go together on Tuesday!": [84.098, 87.372], "Sounds good!": [87.592, 88.997]}, "dialog": [54.288, 89.217], "error": "Audio konnte nicht abgespielt werden. Prüfe deine Verbindung und versuche es erneut."}, "t": {"listen": "Anhören", "this_lesson": "diese Lektion", "tr": ["/", "/"], "right": "Richtig!", "correct": "Richtige Antwort: ", "answered": "{d} von {t} beantwortet.", "v_all": "Super, alles richtig! Du kannst zur nächsten Lektion gehen.", "v_good": "Gut gemacht! Wiederhole die Sätze mit Fehlern.", "v_again": "Wiederhole die Sätze der Lektion und mach den Test noch einmal.", "mark": "Lektion als fertig markieren", "marked": "✓ Lektion fertig"}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
-$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
+// Learner's progress, kept in this browser only (localStorage), shared by all pages and languages.
+// {done:{lesson:day}, cards:{'English phrase':[box,dueDay]}, days:[day,...], today:[day,cardsFinished,newCardsSeen]}; day = local calendar day number.
+const progress = (() => {
+  const KEY = 'english-course-progress';
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  let memory = null; // used when the browser blocks storage
+  const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+  const read = () => {
+    let s = memory;
+    if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    s = obj(s);
+    return {...s, done: obj(s.done), cards: obj(s.cards), days: Array.isArray(s.days) ? s.days : [], today: Array.isArray(s.today) ? s.today : [0, 0, 0]};
+  };
+  const update = change => {
+    const s = read();
+    change(s);
+    try { localStorage.setItem(KEY, JSON.stringify(s)); memory = null; } catch (e) { memory = s; }
+  };
+  const addDay = s => { if (!s.days.includes(today())) s.days.push(today()); };
+  const streak = () => {
+    const days = new Set(read().days);
+    let d = today(), n = 0;
+    if (!days.has(d)) d--; // today is not over yet
+    while (days.has(d)) { n++; d--; }
+    return n;
+  };
+  const isDone = n => n in read().done;
+  // studied: the lesson was done now, so today counts for the streak (not when old lessons are just ticked in the list).
+  const setDone = (n, on, studied) => update(s => {
+    if (on) { s.done[n] ??= today(); if (studied) addDay(s); } else delete s.done[n];
+  });
+  return {today, read, update, addDay, streak, isDone, setDone};
+})();
+
+$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');
 $('phr').innerHTML=D.phr.map(g=>`<div class="grp">${esc(g[0])}</div><div class="grid">${g[1].map(p=>`<div class="ph">${btn(p[0])}<div><b>${esc(p[0])}</b><span class="tr">${esc(T.tr[0]+p[1]+T.tr[1])}</span>${note(p[2])}</div></div>`).join('')}</div>`).join('');
 $('dlg').innerHTML=D.dlg.map(d=>`<div class="line ${d[0]}">${btn(d[2])}<div class="bubble txt"><div class="who">${esc(d[1])}</div><b>${esc(d[2])}</b>${note(d[3])}</div></div>`).join('');
@@ -291,10 +355,11 @@ const claim = button => {
 const play = (range, button) => {
   const token = claim(button);
   if (!token) return;
-  const [begin,end] = range;
+  const [begin,end,file] = range; // file: only on the review page, where clips come from many lessons
   token.end = end;
   try {
-    if (!player.src) player.src = D.audio.url;
+    const src = file || D.audio.url;
+    if (player.getAttribute('src') !== src) player.src = src;
     player.currentTime = begin;
     Promise.resolve(player.play()).catch(() => fail(token));
   } catch { fail(token); }
@@ -323,14 +388,21 @@ document.addEventListener('click',e => {
   const b = e.target.closest('.say');
   if (!b) return;
   const t = b.dataset.say;
-  if (D.audio.url && Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
+  if (Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
   else speak([t],b,.85);
 });
-all.addEventListener('click',() => {
+all?.addEventListener('click',() => {
   if (D.audio.url && D.audio.dialog) play(D.audio.dialog,all);
   else speak([...document.querySelectorAll('#dlg .say')].map(b => b.dataset.say),all,.9);
 });
 
+// Lesson done: automatically after the last quiz question, or by hand with the button.
+const mark=$('mark');
+const showDone=()=>{const on=progress.isDone(D.n);mark.textContent=on?T.marked:T.mark;mark.setAttribute('aria-pressed',on);document.querySelectorAll('#route li').forEach(li=>li.classList.toggle('done',progress.isDone(li.dataset.lesson)))};
+mark.addEventListener('click',()=>{progress.setDone(D.n,!progress.isDone(D.n),true);showDone()});
+qEl.addEventListener('click',e=>{if(e.target.closest('button[data-q]')&&Object.keys(st.a).length===qz.length){progress.setDone(D.n,true,true);showDone()}});
+addEventListener('pageshow',showDone);
+showDone();
 }
 </script>
 </body>

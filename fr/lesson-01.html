@@ -115,6 +115,35 @@ td b{color:var(--acc)}
 .next .lead{color:#c9c9c9}
 .next .gate{display:inline-block;background:var(--sign);color:#121212;font-weight:800;padding:6px 14px;border-radius:8px;margin-bottom:14px}
 .note{font-size:14px;color:var(--soft)}
+a.play{display:inline-flex;align-items:center;text-decoration:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0}
+.stats strong{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.stats span{font-size:15px}
+.slim{padding-block:clamp(18px,2.6vw,36px)}
+.flash{max-width:680px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);min-height:290px;display:flex;flex-direction:column;align-items:flex-start}
+.flash:focus{outline:0}
+.flash .meta{display:flex;justify-content:space-between;gap:12px;width:100%;font-size:14px;color:var(--soft);margin-bottom:18px}
+.flash .meta span:last-child{flex:none}
+.flash .ask{font-size:clamp(22px,4vw,28px);line-height:1.25;font-weight:800;margin-bottom:14px}
+.flash .hear{margin:4px auto 16px}.flash .hear .say{width:88px;height:88px}.flash .hear .say svg{width:40px;height:40px}
+.flash>.play{margin-top:auto;margin-bottom:0}
+.flash .ans{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:20px}
+.flash .ans b{display:block;font-size:clamp(20px,3.6vw,24px);line-height:1.3}
+.flash .ans .tr{color:var(--acc);font-size:16px}.flash .ans .ru{color:var(--soft);font-size:15px}
+.flash .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:auto}
+.flash .acts button{min-height:52px;border-radius:14px;font-weight:800;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.flash .acts .yes{background:var(--sign);border-color:var(--sign);color:#121212}
+.under{max-width:680px;margin:0 auto}.under .stats{justify-content:space-between;gap:10px 16px;margin-bottom:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin:14px 0 18px}
+.pick button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.3}
+.pick .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-weight:800}
+.pick [aria-pressed=true]{border-color:var(--ok)}.pick [aria-pressed=true] .n{background:#0a7a3d;color:#fff}
+.donebar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:24px}
+.donebar .play{margin:0}.donebar .play[aria-pressed=true]{background:#0a7a3d;color:#fff}
+.donebar a{color:var(--ink);font-weight:600;padding:10px 0}
+.route li.done .n{background:#0a7a3d}
+.home .done .num{background:#0a7a3d;color:#fff}
+.home .badge{display:block;color:var(--ok);font-size:14px;font-weight:600;margin-top:4px}
 @media(prefers-reduced-motion:no-preference){.say,.q .opts button{transition:background .15s,border-color .15s}}
 .route a{color:inherit;text-decoration:none}.route a:hover{text-decoration:underline}.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid #555;color:#fff;text-decoration:none}.pager a.go{background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800}.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.home a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--zone);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none}.home a:hover,.home a:focus-visible{outline:2px solid var(--ink)}.home .num{width:48px;height:48px;border-radius:50%;background:var(--sign);color:#121212;display:grid;place-items:center;font-weight:800;font-size:20px}.home b{display:block;font-size:19px;margin-bottom:4px}.home span.d{color:var(--soft);font-size:15px}.langbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:0 auto 12px}.langbar a,.langbar span{font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;border:1.5px solid #121212;color:#121212;text-decoration:none}.langbar span{background:#121212;color:var(--sign)}.langbar a:hover,.langbar a:focus-visible{background:rgba(0,0,0,.08)}</style>
 </head>
@@ -147,7 +176,7 @@ td b{color:var(--acc)}
 </header>
 
 <nav class="scroll" aria-label="Parties de la leçon">
-<a href="index.html">Toutes les leçons</a><a href="#sounds">Sons</a><a href="#phrases">Phrases</a><a href="#grammar">I am / You are</a><a href="#dialog">Dialogue</a><a href="#quiz">Quiz</a><a href="#homework">Devoirs</a><a href="#next">Suite</a>
+<a href="index.html">Toutes les leçons</a><a href="#sounds">Sons</a><a href="#phrases">Phrases</a><a href="#grammar">I am / You are</a><a href="#dialog">Dialogue</a><a href="#quiz">Quiz</a><a href="#homework">Devoirs</a><a href="#next">Suite</a><a href="review.html">Révision</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -221,6 +250,7 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Devoirs pour la prochaine fois</h2>
 <ol class="hw"><li><span>Chaque jour, 5 minutes : lance l'audio des phrases et répète juste après la voix, comme un écho.</span></li><li><span>Dis trois phrases sur toi à voix haute : <b>Hello! My name is … Nice to meet you.</b> Puis ajoute <b>I'm from …</b></span></li><li><span>Présente-toi comme à l'université : <b>Hello, Professor. My name is … I'm a new student here.</b></span></li><li><span>Cette semaine, dis au moins une fois <b>Good morning</b>, <b>Thank you</b> et <b>Excuse me</b> à une vraie personne.</span></li></ol>
+<div class="donebar"><button class="play" id="mark" type="button" aria-pressed="false">Marquer la leçon comme faite</button><a href="review.html">Réviser les phrases →</a></div>
 </div>
 </section>
 
@@ -235,13 +265,47 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 1, "route": [[1, "Bonjour et enchanté·e"], [2, "Nombres, prix, heure et dates"], [3, "Parler de soi : études et travail"], [4, "À l'aéroport et sur la route"], [5, "En cours : questions au professeur"], [6, "Hôtels et appartements"], [7, "Le small talk avec les camarades et les collègues"], [8, "E-mails et messages pour les études et le travail"], [9, "Cafés, magasins et argent"], [10, "Aide, santé et problèmes"]], "snd": [["th", "Mets le bout de la langue entre les dents et souffle. Ce n'est ni « s », ni « z », ni « f ».", "thank you", "/ˈθæŋk ju/"], ["w", "Arrondis les lèvres comme pour « ou », puis ouvre-les vite. Comme dans « oui ».", "welcome", "/ˈwɛlkəm/"], ["h", "Un souffle léger, comme quand tu embues une vitre. En français on ne le prononce pas, en anglais si !", "hello", "/həˈloʊ/"], ["r", "La langue ne touche pas le palais et ne vibre pas. Ce n'est pas le « r » de la gorge : recourbe un peu la langue vers l'arrière.", "sorry", "/ˈsɑri/"], ["ee / i", "Le « i » long et le « i » court changent le mot : sheep (mouton) et ship (bateau).", "sheep, ship", "/ʃip, ʃɪp/"]], "phr": [["Dire bonjour", [["Hello!", "həˈloʊ", "Bonjour ! (avec tout le monde)"], ["Hi!", "haɪ", "Salut !"], ["Good morning!", "ɡʊd ˈmɔrnɪŋ", "Bonjour ! (le matin)"], ["Good afternoon!", "ɡʊd ˌæftərˈnun", "Bonjour ! (l'après-midi)"], ["Good evening!", "ɡʊd ˈivnɪŋ", "Bonsoir !"], ["How are you?", "haʊ ɑr ju", "Comment ça va ?"], ["I'm fine, thank you. And you?", "aɪm faɪn ˈθæŋk ju ænd ju", "Bien, merci. Et toi ?"]]], ["Faire connaissance", [["What's your name?", "wʌts jɔr neɪm", "Comment tu t'appelles ?"], ["My name is Anna.", "maɪ neɪm ɪz ˈænə", "Je m'appelle Anna. (dis ton prénom)"], ["Nice to meet you!", "naɪs tə mit ju", "Enchanté·e !"], ["Where are you from?", "wɛr ɑr ju frʌm", "Tu viens d'où ?"], ["I'm from Brazil.", "aɪm frʌm brəˈzɪl", "Je viens du Brésil. (dis ton pays)"]]], ["À l'université et au travail", [["Nice to meet you, Professor Smith.", "naɪs tə mit ju prəˈfɛsər smɪθ", "Enchanté·e, professeur Smith."], ["I'm a new student here.", "aɪm ə nu ˈstudənt hɪr", "Je suis nouveau / nouvelle ici."], ["I work in marketing.", "aɪ wɜrk ɪn ˈmɑrkətɪŋ", "Je travaille dans le marketing. (dis ton domaine)"], ["Could you repeat that, please?", "kʊd ju rɪˈpit ðæt pliz", "Pourriez-vous répéter, s'il vous plaît ?"], ["Let me introduce myself.", "lɛt mi ˌɪntrəˈdus maɪˈsɛlf", "Permettez-moi de me présenter."]]], ["Politesse", [["Please.", "pliz", "S'il vous plaît. (pour demander)"], ["Thank you!", "ˈθæŋk ju", "Merci !"], ["You're welcome.", "jʊr ˈwɛlkəm", "De rien. (réponse à « merci »)"], ["Excuse me.", "ɪkˈskjuz mi", "Excusez-moi. (pour attirer l'attention ou passer)"], ["I'm sorry.", "aɪm ˈsɑri", "Je suis désolé·e. (si tu as fait une erreur)"], ["Yes. / No.", "jɛs / noʊ", "Oui. / Non."]]], ["Phrases de secours", [["I don't understand.", "aɪ doʊnt ˌʌndərˈstænd", "Je ne comprends pas."], ["Can you speak slowly, please?", "kæn ju spik ˈsloʊli pliz", "Pouvez-vous parler lentement, s'il vous plaît ?"], ["Do you speak Spanish?", "du ju spik ˈspænɪʃ", "Vous parlez français ?"], ["Goodbye! See you!", "ɡʊdˈbaɪ si ju", "Au revoir ! À bientôt !"]]]], "dlg": [["a", "Réceptionniste", "Good evening! Welcome to the hotel.", "Bonsoir ! Bienvenue à l'hôtel."], ["b", "Toi", "Hello! My name is Anna. I have a reservation.", "Bonjour ! Je m'appelle Anna. J'ai une réservation."], ["a", "Réceptionniste", "Nice to meet you, Anna. Your passport, please.", "Enchanté, Anna. Votre passeport, s'il vous plaît."], ["b", "Toi", "Here you are.", "Voilà."], ["a", "Réceptionniste", "Thank you. Your room is two-oh-five.", "Merci. Votre chambre est la deux cent cinq."], ["b", "Toi", "Sorry, I don't understand. Can you speak slowly, please?", "Pardon, je ne comprends pas. Pouvez-vous parler lentement, s'il vous plaît ?"], ["a", "Réceptionniste", "Of course. Room two... oh... five.", "Bien sûr. Chambre deux... zéro... cinq."], ["b", "Toi", "Thank you very much!", "Merci beaucoup !"], ["a", "Réceptionniste", "You're welcome. Have a nice stay!", "De rien. Bon séjour !"]], "qz": [["Comment dit-on « merci » ?", ["Please", "Thank you", "Sorry"], 1], ["On te dit « Thank you ». Tu réponds :", ["You're welcome", "Excuse me", "Goodbye"], 0], ["Il est 20 h, tu arrives à l'hôtel. Tu dis bonjour comment ?", ["Good morning", "Good evening", "Good night"], 1], ["Comment dit-on « Je ne comprends pas » ?", ["I'm sorry", "I don't understand", "Nice to meet you"], 1], ["Choisis la phrase correcte : « Je suis Anna ».", ["I Anna.", "I is Anna.", "I'm Anna."], 2], ["Comment attirer l'attention d'un passant ?", ["Excuse me", "Hi you", "Sorry me"], 0], ["Le professeur parle vite. Tu dis :", ["Could you repeat that, please?", "Goodbye!", "I'm fine, thank you."], 0], ["Comment demander « Tu viens d'où ? »", ["How are you?", "Where are you from?", "What's your name?"], 1], ["On dit « Good night »…", ["en se retrouvant le soir", "en partant le soir ou avant de dormir", "le matin"], 1]], "audio": {"url": "../audio/lesson-01-865665a2a1aa.mp3", "clips": {"thank you": [0.0, 1.01], "welcome": [1.23, 2.147], "hello": [2.367, 3.273], "sorry": [3.493, 4.515], "sheep, ship": [4.735, 5.966], "Hello!": [6.186, 7.115], "Hi!": [7.335, 8.263], "Good morning!": [8.483, 9.598], "Good afternoon!": [9.818, 11.2], "Good evening!": [11.42, 12.697], "How are you?": [12.917, 14.101], "I'm fine, thank you. And you?": [14.321, 16.899], "What's your name?": [17.119, 18.419], "My name is Anna.": [18.639, 20.346], "Nice to meet you!": [20.566, 22.029], "Where are you from?": [22.249, 23.619], "I'm from Brazil.": [54.563, 56.025], "Nice to meet you, Professor Smith.": [25.464, 28.192], "I'm a new student here.": [28.412, 30.177], "I work in marketing.": [30.397, 32.15], "Could you repeat that, please?": [32.37, 34.483], "Let me introduce myself.": [34.703, 36.816], "Please.": [37.036, 38.14], "Thank you!": [38.36, 39.474], "You're welcome.": [39.694, 40.89], "Excuse me.": [41.11, 42.457], "I'm sorry.": [42.677, 43.861], "Yes. / No.": [44.081, 45.858], "I don't understand.": [46.078, 47.819], "Can you speak slowly, please?": [48.039, 50.431], "Do you speak Spanish?": [56.245, 58.289], "Goodbye! See you!": [52.52, 54.343], "Good evening! Welcome to the hotel.": [58.509, 61.121], "Hello! My name is Anna. I have a reservation.": [61.341, 64.929], "Nice to meet you, Anna. Your passport, please.": [65.149, 68.911], "Here you are.": [69.131, 70.315], "Thank you. Your room is two-oh-five.": [70.535, 73.182], "Sorry, I don't understand. Can you speak slowly, please?": [73.402, 77.733], "Of course. Room two... oh... five.": [77.953, 80.449], "Thank you very much!": [80.669, 82.422], "You're welcome. Have a nice stay!": [82.642, 85.057]}, "dialog": [58.509, 85.277], "error": "Impossible de lire l’audio. Vérifie ta connexion et réessaie."}, "t": {"listen": "Écouter", "this_lesson": "cette leçon", "tr": ["/", "/"], "right": "Correct !", "correct": "Bonne réponse : ", "answered": "{d} sur {t} répondues.", "v_all": "Excellent, tout est juste ! Tu peux passer à la leçon suivante.", "v_good": "Bien joué ! Revois les phrases où tu as fait une erreur.", "v_again": "Revois les phrases de la leçon et refais le quiz."}},T=D.t;
+const D={"n": 1, "route": [[1, "Bonjour et enchanté·e"], [2, "Nombres, prix, heure et dates"], [3, "Parler de soi : études et travail"], [4, "À l'aéroport et sur la route"], [5, "En cours : questions au professeur"], [6, "Hôtels et appartements"], [7, "Le small talk avec les camarades et les collègues"], [8, "E-mails et messages pour les études et le travail"], [9, "Cafés, magasins et argent"], [10, "Aide, santé et problèmes"]], "snd": [["th", "Mets le bout de la langue entre les dents et souffle. Ce n'est ni « s », ni « z », ni « f ».", "thank you", "/ˈθæŋk ju/"], ["w", "Arrondis les lèvres comme pour « ou », puis ouvre-les vite. Comme dans « oui ».", "welcome", "/ˈwɛlkəm/"], ["h", "Un souffle léger, comme quand tu embues une vitre. En français on ne le prononce pas, en anglais si !", "hello", "/həˈloʊ/"], ["r", "La langue ne touche pas le palais et ne vibre pas. Ce n'est pas le « r » de la gorge : recourbe un peu la langue vers l'arrière.", "sorry", "/ˈsɑri/"], ["ee / i", "Le « i » long et le « i » court changent le mot : sheep (mouton) et ship (bateau).", "sheep, ship", "/ʃip, ʃɪp/"]], "phr": [["Dire bonjour", [["Hello!", "həˈloʊ", "Bonjour ! (avec tout le monde)"], ["Hi!", "haɪ", "Salut !"], ["Good morning!", "ɡʊd ˈmɔrnɪŋ", "Bonjour ! (le matin)"], ["Good afternoon!", "ɡʊd ˌæftərˈnun", "Bonjour ! (l'après-midi)"], ["Good evening!", "ɡʊd ˈivnɪŋ", "Bonsoir !"], ["How are you?", "haʊ ɑr ju", "Comment ça va ?"], ["I'm fine, thank you. And you?", "aɪm faɪn ˈθæŋk ju ænd ju", "Bien, merci. Et toi ?"]]], ["Faire connaissance", [["What's your name?", "wʌts jɔr neɪm", "Comment tu t'appelles ?"], ["My name is Anna.", "maɪ neɪm ɪz ˈænə", "Je m'appelle Anna. (dis ton prénom)"], ["Nice to meet you!", "naɪs tə mit ju", "Enchanté·e !"], ["Where are you from?", "wɛr ɑr ju frʌm", "Tu viens d'où ?"], ["I'm from Brazil.", "aɪm frʌm brəˈzɪl", "Je viens du Brésil. (dis ton pays)"]]], ["À l'université et au travail", [["Nice to meet you, Professor Smith.", "naɪs tə mit ju prəˈfɛsər smɪθ", "Enchanté·e, professeur Smith."], ["I'm a new student here.", "aɪm ə nu ˈstudənt hɪr", "Je suis nouveau / nouvelle ici."], ["I work in marketing.", "aɪ wɜrk ɪn ˈmɑrkətɪŋ", "Je travaille dans le marketing. (dis ton domaine)"], ["Could you repeat that, please?", "kʊd ju rɪˈpit ðæt pliz", "Pourriez-vous répéter, s'il vous plaît ?"], ["Let me introduce myself.", "lɛt mi ˌɪntrəˈdus maɪˈsɛlf", "Permettez-moi de me présenter."]]], ["Politesse", [["Please.", "pliz", "S'il vous plaît. (pour demander)"], ["Thank you!", "ˈθæŋk ju", "Merci !"], ["You're welcome.", "jʊr ˈwɛlkəm", "De rien. (réponse à « merci »)"], ["Excuse me.", "ɪkˈskjuz mi", "Excusez-moi. (pour attirer l'attention ou passer)"], ["I'm sorry.", "aɪm ˈsɑri", "Je suis désolé·e. (si tu as fait une erreur)"], ["Yes. / No.", "jɛs / noʊ", "Oui. / Non."]]], ["Phrases de secours", [["I don't understand.", "aɪ doʊnt ˌʌndərˈstænd", "Je ne comprends pas."], ["Can you speak slowly, please?", "kæn ju spik ˈsloʊli pliz", "Pouvez-vous parler lentement, s'il vous plaît ?"], ["Do you speak Spanish?", "du ju spik ˈspænɪʃ", "Vous parlez français ?"], ["Goodbye! See you!", "ɡʊdˈbaɪ si ju", "Au revoir ! À bientôt !"]]]], "dlg": [["a", "Réceptionniste", "Good evening! Welcome to the hotel.", "Bonsoir ! Bienvenue à l'hôtel."], ["b", "Toi", "Hello! My name is Anna. I have a reservation.", "Bonjour ! Je m'appelle Anna. J'ai une réservation."], ["a", "Réceptionniste", "Nice to meet you, Anna. Your passport, please.", "Enchanté, Anna. Votre passeport, s'il vous plaît."], ["b", "Toi", "Here you are.", "Voilà."], ["a", "Réceptionniste", "Thank you. Your room is two-oh-five.", "Merci. Votre chambre est la deux cent cinq."], ["b", "Toi", "Sorry, I don't understand. Can you speak slowly, please?", "Pardon, je ne comprends pas. Pouvez-vous parler lentement, s'il vous plaît ?"], ["a", "Réceptionniste", "Of course. Room two... oh... five.", "Bien sûr. Chambre deux... zéro... cinq."], ["b", "Toi", "Thank you very much!", "Merci beaucoup !"], ["a", "Réceptionniste", "You're welcome. Have a nice stay!", "De rien. Bon séjour !"]], "qz": [["Comment dit-on « merci » ?", ["Please", "Thank you", "Sorry"], 1], ["On te dit « Thank you ». Tu réponds :", ["You're welcome", "Excuse me", "Goodbye"], 0], ["Il est 20 h, tu arrives à l'hôtel. Tu dis bonjour comment ?", ["Good morning", "Good evening", "Good night"], 1], ["Comment dit-on « Je ne comprends pas » ?", ["I'm sorry", "I don't understand", "Nice to meet you"], 1], ["Choisis la phrase correcte : « Je suis Anna ».", ["I Anna.", "I is Anna.", "I'm Anna."], 2], ["Comment attirer l'attention d'un passant ?", ["Excuse me", "Hi you", "Sorry me"], 0], ["Le professeur parle vite. Tu dis :", ["Could you repeat that, please?", "Goodbye!", "I'm fine, thank you."], 0], ["Comment demander « Tu viens d'où ? »", ["How are you?", "Where are you from?", "What's your name?"], 1], ["On dit « Good night »…", ["en se retrouvant le soir", "en partant le soir ou avant de dormir", "le matin"], 1]], "audio": {"url": "../audio/lesson-01-865665a2a1aa.mp3", "clips": {"thank you": [0.0, 1.01], "welcome": [1.23, 2.147], "hello": [2.367, 3.273], "sorry": [3.493, 4.515], "sheep, ship": [4.735, 5.966], "Hello!": [6.186, 7.115], "Hi!": [7.335, 8.263], "Good morning!": [8.483, 9.598], "Good afternoon!": [9.818, 11.2], "Good evening!": [11.42, 12.697], "How are you?": [12.917, 14.101], "I'm fine, thank you. And you?": [14.321, 16.899], "What's your name?": [17.119, 18.419], "My name is Anna.": [18.639, 20.346], "Nice to meet you!": [20.566, 22.029], "Where are you from?": [22.249, 23.619], "I'm from Brazil.": [54.563, 56.025], "Nice to meet you, Professor Smith.": [25.464, 28.192], "I'm a new student here.": [28.412, 30.177], "I work in marketing.": [30.397, 32.15], "Could you repeat that, please?": [32.37, 34.483], "Let me introduce myself.": [34.703, 36.816], "Please.": [37.036, 38.14], "Thank you!": [38.36, 39.474], "You're welcome.": [39.694, 40.89], "Excuse me.": [41.11, 42.457], "I'm sorry.": [42.677, 43.861], "Yes. / No.": [44.081, 45.858], "I don't understand.": [46.078, 47.819], "Can you speak slowly, please?": [48.039, 50.431], "Do you speak Spanish?": [56.245, 58.289], "Goodbye! See you!": [52.52, 54.343], "Good evening! Welcome to the hotel.": [58.509, 61.121], "Hello! My name is Anna. I have a reservation.": [61.341, 64.929], "Nice to meet you, Anna. Your passport, please.": [65.149, 68.911], "Here you are.": [69.131, 70.315], "Thank you. Your room is two-oh-five.": [70.535, 73.182], "Sorry, I don't understand. Can you speak slowly, please?": [73.402, 77.733], "Of course. Room two... oh... five.": [77.953, 80.449], "Thank you very much!": [80.669, 82.422], "You're welcome. Have a nice stay!": [82.642, 85.057]}, "dialog": [58.509, 85.277], "error": "Impossible de lire l’audio. Vérifie ta connexion et réessaie."}, "t": {"listen": "Écouter", "this_lesson": "cette leçon", "tr": ["/", "/"], "right": "Correct !", "correct": "Bonne réponse : ", "answered": "{d} sur {t} répondues.", "v_all": "Excellent, tout est juste ! Tu peux passer à la leçon suivante.", "v_good": "Bien joué ! Revois les phrases où tu as fait une erreur.", "v_again": "Revois les phrases de la leçon et refais le quiz.", "mark": "Marquer la leçon comme faite", "marked": "✓ Leçon faite"}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
-$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
+// Learner's progress, kept in this browser only (localStorage), shared by all pages and languages.
+// {done:{lesson:day}, cards:{'English phrase':[box,dueDay]}, days:[day,...], today:[day,cardsFinished,newCardsSeen]}; day = local calendar day number.
+const progress = (() => {
+  const KEY = 'english-course-progress';
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  let memory = null; // used when the browser blocks storage
+  const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+  const read = () => {
+    let s = memory;
+    if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    s = obj(s);
+    return {...s, done: obj(s.done), cards: obj(s.cards), days: Array.isArray(s.days) ? s.days : [], today: Array.isArray(s.today) ? s.today : [0, 0, 0]};
+  };
+  const update = change => {
+    const s = read();
+    change(s);
+    try { localStorage.setItem(KEY, JSON.stringify(s)); memory = null; } catch (e) { memory = s; }
+  };
+  const addDay = s => { if (!s.days.includes(today())) s.days.push(today()); };
+  const streak = () => {
+    const days = new Set(read().days);
+    let d = today(), n = 0;
+    if (!days.has(d)) d--; // today is not over yet
+    while (days.has(d)) { n++; d--; }
+    return n;
+  };
+  const isDone = n => n in read().done;
+  // studied: the lesson was done now, so today counts for the streak (not when old lessons are just ticked in the list).
+  const setDone = (n, on, studied) => update(s => {
+    if (on) { s.done[n] ??= today(); if (studied) addDay(s); } else delete s.done[n];
+  });
+  return {today, read, update, addDay, streak, isDone, setDone};
+})();
+
+$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');
 $('phr').innerHTML=D.phr.map(g=>`<div class="grp">${esc(g[0])}</div><div class="grid">${g[1].map(p=>`<div class="ph">${btn(p[0])}<div><b>${esc(p[0])}</b><span class="tr">${esc(T.tr[0]+p[1]+T.tr[1])}</span>${note(p[2])}</div></div>`).join('')}</div>`).join('');
 $('dlg').innerHTML=D.dlg.map(d=>`<div class="line ${d[0]}">${btn(d[2])}<div class="bubble txt"><div class="who">${esc(d[1])}</div><b>${esc(d[2])}</b>${note(d[3])}</div></div>`).join('');
@@ -300,10 +364,11 @@ const claim = button => {
 const play = (range, button) => {
   const token = claim(button);
   if (!token) return;
-  const [begin,end] = range;
+  const [begin,end,file] = range; // file: only on the review page, where clips come from many lessons
   token.end = end;
   try {
-    if (!player.src) player.src = D.audio.url;
+    const src = file || D.audio.url;
+    if (player.getAttribute('src') !== src) player.src = src;
     player.currentTime = begin;
     Promise.resolve(player.play()).catch(() => fail(token));
   } catch { fail(token); }
@@ -332,14 +397,21 @@ document.addEventListener('click',e => {
   const b = e.target.closest('.say');
   if (!b) return;
   const t = b.dataset.say;
-  if (D.audio.url && Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
+  if (Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
   else speak([t],b,.85);
 });
-all.addEventListener('click',() => {
+all?.addEventListener('click',() => {
   if (D.audio.url && D.audio.dialog) play(D.audio.dialog,all);
   else speak([...document.querySelectorAll('#dlg .say')].map(b => b.dataset.say),all,.9);
 });
 
+// Lesson done: automatically after the last quiz question, or by hand with the button.
+const mark=$('mark');
+const showDone=()=>{const on=progress.isDone(D.n);mark.textContent=on?T.marked:T.mark;mark.setAttribute('aria-pressed',on);document.querySelectorAll('#route li').forEach(li=>li.classList.toggle('done',progress.isDone(li.dataset.lesson)))};
+mark.addEventListener('click',()=>{progress.setDone(D.n,!progress.isDone(D.n),true);showDone()});
+qEl.addEventListener('click',e=>{if(e.target.closest('button[data-q]')&&Object.keys(st.a).length===qz.length){progress.setDone(D.n,true,true);showDone()}});
+addEventListener('pageshow',showDone);
+showDone();
 }
 </script>
 </body>

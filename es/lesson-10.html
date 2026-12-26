@@ -115,6 +115,35 @@ td b{color:var(--acc)}
 .next .lead{color:#c9c9c9}
 .next .gate{display:inline-block;background:var(--sign);color:#121212;font-weight:800;padding:6px 14px;border-radius:8px;margin-bottom:14px}
 .note{font-size:14px;color:var(--soft)}
+a.play{display:inline-flex;align-items:center;text-decoration:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0}
+.stats strong{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.stats span{font-size:15px}
+.slim{padding-block:clamp(18px,2.6vw,36px)}
+.flash{max-width:680px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);min-height:290px;display:flex;flex-direction:column;align-items:flex-start}
+.flash:focus{outline:0}
+.flash .meta{display:flex;justify-content:space-between;gap:12px;width:100%;font-size:14px;color:var(--soft);margin-bottom:18px}
+.flash .meta span:last-child{flex:none}
+.flash .ask{font-size:clamp(22px,4vw,28px);line-height:1.25;font-weight:800;margin-bottom:14px}
+.flash .hear{margin:4px auto 16px}.flash .hear .say{width:88px;height:88px}.flash .hear .say svg{width:40px;height:40px}
+.flash>.play{margin-top:auto;margin-bottom:0}
+.flash .ans{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:20px}
+.flash .ans b{display:block;font-size:clamp(20px,3.6vw,24px);line-height:1.3}
+.flash .ans .tr{color:var(--acc);font-size:16px}.flash .ans .ru{color:var(--soft);font-size:15px}
+.flash .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:auto}
+.flash .acts button{min-height:52px;border-radius:14px;font-weight:800;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.flash .acts .yes{background:var(--sign);border-color:var(--sign);color:#121212}
+.under{max-width:680px;margin:0 auto}.under .stats{justify-content:space-between;gap:10px 16px;margin-bottom:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin:14px 0 18px}
+.pick button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.3}
+.pick .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-weight:800}
+.pick [aria-pressed=true]{border-color:var(--ok)}.pick [aria-pressed=true] .n{background:#0a7a3d;color:#fff}
+.donebar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:24px}
+.donebar .play{margin:0}.donebar .play[aria-pressed=true]{background:#0a7a3d;color:#fff}
+.donebar a{color:var(--ink);font-weight:600;padding:10px 0}
+.route li.done .n{background:#0a7a3d}
+.home .done .num{background:#0a7a3d;color:#fff}
+.home .badge{display:block;color:var(--ok);font-size:14px;font-weight:600;margin-top:4px}
 @media(prefers-reduced-motion:no-preference){.say,.q .opts button{transition:background .15s,border-color .15s}}
 .route a{color:inherit;text-decoration:none}.route a:hover{text-decoration:underline}.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid #555;color:#fff;text-decoration:none}.pager a.go{background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800}.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.home a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--zone);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none}.home a:hover,.home a:focus-visible{outline:2px solid var(--ink)}.home .num{width:48px;height:48px;border-radius:50%;background:var(--sign);color:#121212;display:grid;place-items:center;font-weight:800;font-size:20px}.home b{display:block;font-size:19px;margin-bottom:4px}.home span.d{color:var(--soft);font-size:15px}.langbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:0 auto 12px}.langbar a,.langbar span{font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;border:1.5px solid #121212;color:#121212;text-decoration:none}.langbar span{background:#121212;color:var(--sign)}.langbar a:hover,.langbar a:focus-visible{background:rgba(0,0,0,.08)}</style>
 </head>
@@ -147,7 +176,7 @@ td b{color:var(--acc)}
 </header>
 
 <nav class="scroll" aria-label="Partes de la lección">
-<a href="index.html">Todas las lecciones</a><a href="#sounds">Pronunciación</a><a href="#phrases">Frases</a><a href="#grammar">should / must</a><a href="#dialog">Diálogo</a><a href="#quiz">Test</a><a href="#homework">Tarea</a><a href="#next">Siguiente</a>
+<a href="index.html">Todas las lecciones</a><a href="#sounds">Pronunciación</a><a href="#phrases">Frases</a><a href="#grammar">should / must</a><a href="#dialog">Diálogo</a><a href="#quiz">Test</a><a href="#homework">Tarea</a><a href="#next">Siguiente</a><a href="review.html">Repaso</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -221,6 +250,7 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Tarea para la próxima vez</h2>
 <ol class="hw"><li><span>Guarda esta página en el móvil y apunta el número de emergencias del país donde estás ahora.</span></li><li><span>Escribe en inglés y guárdalo en el móvil: tus alergias (si tienes) y un contacto de emergencia.</span></li><li><span>Di en voz alta 3 consejos con should y 2 normas con must.</span></li><li><span>Vuelve a hacer los tests de las 10 lecciones. Apunta tus errores y repasa esas frases.</span></li></ol>
+<div class="donebar"><button class="play" id="mark" type="button" aria-pressed="false">Marcar la lección como hecha</button><a href="review.html">Repasar las frases →</a></div>
 </div>
 </section>
 
@@ -235,13 +265,47 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 10, "route": [[1, "Saludos y presentaciones"], [2, "Números, precios, hora y fechas"], [3, "Sobre mí: estudios y trabajo"], [4, "En el aeropuerto y de camino"], [5, "En clase: preguntas al profesor"], [6, "Hoteles y pisos"], [7, "Small talk con compañeros de clase y de trabajo"], [8, "Correos y mensajes para estudiar y trabajar"], [9, "Cafeterías, tiendas y dinero"], [10, "Ayuda, salud y problemas"]], "snd": [["help", "Claro, con una salida de aire al principio.", "Help! Call an ambulance!", "/hɛlp kɔl ən ˈæmbjələns/"], ["pharmacy", "Farmacia. En EE. UU. también se dice drugstore.", "Where is the pharmacy?", "/wɛr ɪz ðə ˈfɑrməsi/"], ["headache", "Dolor de cabeza. La ch suena como \"k\".", "I have a headache.", "/aɪ hæv ə ˈhɛdeɪk/"], ["stomach", "Estómago, tripa. La ch suena como \"k\": \"STÁ-mak\".", "My stomach hurts.", "/maɪ ˈstʌmək hɜrts/"], ["emergency", "Emergencia: una situación peligrosa en la que necesitas ayuda ya.", "It's an emergency.", "/ɪts ən ɪˈmɜrdʒənsi/"]], "phr": [["Urgente", [["Help!", "hɛlp", "¡Socorro!"], ["Call an ambulance!", "kɔl ən ˈæmbjələns", "¡Llamen a una ambulancia!"], ["Call the police!", "kɔl ðə pəˈlis", "¡Llamen a la policía!"], ["It's an emergency.", "ɪts ən ɪˈmɜrdʒənsi", "Es una emergencia."]]], ["Cómo te sientes", [["I don't feel well.", "aɪ doʊnt fil wɛl", "No me encuentro bien."], ["I have a headache.", "aɪ hæv ə ˈhɛdeɪk", "Me duele la cabeza."], ["I have a fever.", "aɪ hæv ə ˈfivər", "Tengo fiebre."], ["My stomach hurts.", "maɪ ˈstʌmək hɜrts", "Me duele el estómago."], ["I need a doctor.", "aɪ nid ə ˈdɑktər", "Necesito un médico."], ["I'm allergic to penicillin.", "aɪm əˈlɜrdʒɪk tə ˌpɛnəˈsɪlɪn", "Soy alérgica/o a la penicilina. (di tu alergia)"]]], ["En la farmacia", [["Something for a cold, please.", "ˈsʌmθɪŋ fɔr ə koʊld pliz", "Algo para el resfriado, por favor."], ["Do I need a prescription?", "du aɪ nid ə prɪˈskrɪpʃən", "¿Necesito receta?"], ["How often should I take it?", "haʊ ˈɔfən ʃʊd aɪ teɪk ɪt", "¿Cada cuánto lo tomo?"], ["Twice a day.", "twaɪs ə deɪ", "Dos veces al día."]]], ["Cosas perdidas y problemas", [["I lost my passport.", "aɪ lɔst maɪ ˈpæspɔrt", "He perdido el pasaporte."], ["My bag was stolen.", "maɪ bæɡ wʌz ˈstoʊlən", "Me han robado el bolso."], ["I'm lost. Can you help me?", "aɪm lɔst kæn ju hɛlp mi", "Me he perdido. ¿Me puede ayudar?"], ["Where is the embassy?", "wɛr ɪz ði ˈɛmbəsi", "¿Dónde está la embajada?"]]]], "dlg": [["b", "Tú", "Hi. I don't feel well. I have a headache and a fever.", "Hola. No me encuentro bien. Me duele la cabeza y tengo fiebre."], ["a", "Farmacéutico", "I see. Are you allergic to anything?", "Entiendo. ¿Es alérgica a algo?"], ["b", "Tú", "No, I'm not.", "No."], ["a", "Farmacéutico", "You can take this. Two tablets, twice a day, with food.", "Puede tomar esto. Dos pastillas, dos veces al día, con comida."], ["b", "Tú", "Sorry, could you write it down, please?", "Perdone, ¿me lo puede escribir, por favor?"], ["a", "Farmacéutico", "Sure. And you should rest. If the fever doesn't go down, you must see a doctor.", "Claro. Y debería descansar. Si la fiebre no baja, tiene que ir al médico."], ["b", "Tú", "Do I need a prescription?", "¿Necesito receta?"], ["a", "Farmacéutico", "No, you don't. That's eight dollars.", "No. Son ocho dólares."], ["b", "Tú", "Thank you so much.", "Muchísimas gracias."]], "qz": [["El número de emergencias en EE. UU. es…", ["112", "911", "03"], 1], ["\"Me duele la cabeza\"", ["I have a headache.", "My head is ache.", "I am headache."], 0], ["\"You should rest\" significa…", ["Deberías descansar", "Tienes que irte", "Descansaste"], 0], ["\"You mustn't…\" significa…", ["no hace falta", "está prohibido", "puedes"], 1], ["Has perdido el pasaporte:", ["I lost my passport.", "My passport is lose.", "I losed passport."], 0], ["¿Cómo preguntas si necesitas receta?", ["Do I need a prescription?", "Need recipe?", "Where prescription?"], 0], ["\"Twice a day\" significa…", ["una vez al día", "dos veces al día", "un día sí y otro no"], 1], ["Te has perdido:", ["I'm lost. Can you help me?", "I am lose.", "Where I am lost?"], 0]], "audio": {"url": "../audio/lesson-10-36d33830a0c3.mp3", "clips": {"Help! Call an ambulance!": [0.0, 2.229], "Where is the pharmacy?": [2.449, 4.156], "I have a headache.": [4.376, 5.862], "My stomach hurts.": [6.082, 7.766], "It's an emergency.": [7.986, 9.495], "Help!": [9.715, 10.516], "Call an ambulance!": [10.736, 12.629], "Call the police!": [12.849, 14.277], "I don't feel well.": [14.497, 16.111], "I have a fever.": [16.331, 17.84], "I need a doctor.": [18.06, 19.511], "I'm allergic to penicillin.": [19.731, 21.705], "Something for a cold, please.": [21.925, 24.863], "Do I need a prescription?": [25.083, 26.929], "How often should I take it?": [27.149, 29.088], "Twice a day.": [29.308, 30.631], "I lost my passport.": [30.851, 32.86], "My bag was stolen.": [33.08, 34.659], "I'm lost. Can you help me?": [34.879, 37.12], "Where is the embassy?": [37.34, 39.186], "Hi. I don't feel well. I have a headache and a fever.": [39.406, 43.446], "I see. Are you allergic to anything?": [43.666, 46.592], "No, I'm not.": [46.812, 48.078], "You can take this. Two tablets, twice a day, with food.": [48.298, 52.605], "Sorry, could you write it down, please?": [52.825, 56.076], "Sure. And you should rest. If the fever doesn't go down, you must see a doctor.": [56.296, 62.24], "No, you don't. That's eight dollars.": [64.526, 67.383], "Thank you so much.": [67.603, 69.298]}, "dialog": [39.406, 69.518], "error": "No se pudo reproducir el audio. Comprueba tu conexión e inténtalo de nuevo."}, "t": {"listen": "Escuchar", "this_lesson": "esta lección", "tr": ["/", "/"], "right": "¡Correcto!", "correct": "Respuesta correcta: ", "answered": "{d} de {t} respondidas.", "v_all": "¡Excelente, todo correcto! Puedes pasar a la siguiente lección.", "v_good": "¡Muy bien! Repasa las frases en las que fallaste.", "v_again": "Repasa las frases de la lección y vuelve a hacer el test."}},T=D.t;
+const D={"n": 10, "route": [[1, "Saludos y presentaciones"], [2, "Números, precios, hora y fechas"], [3, "Sobre mí: estudios y trabajo"], [4, "En el aeropuerto y de camino"], [5, "En clase: preguntas al profesor"], [6, "Hoteles y pisos"], [7, "Small talk con compañeros de clase y de trabajo"], [8, "Correos y mensajes para estudiar y trabajar"], [9, "Cafeterías, tiendas y dinero"], [10, "Ayuda, salud y problemas"]], "snd": [["help", "Claro, con una salida de aire al principio.", "Help! Call an ambulance!", "/hɛlp kɔl ən ˈæmbjələns/"], ["pharmacy", "Farmacia. En EE. UU. también se dice drugstore.", "Where is the pharmacy?", "/wɛr ɪz ðə ˈfɑrməsi/"], ["headache", "Dolor de cabeza. La ch suena como \"k\".", "I have a headache.", "/aɪ hæv ə ˈhɛdeɪk/"], ["stomach", "Estómago, tripa. La ch suena como \"k\": \"STÁ-mak\".", "My stomach hurts.", "/maɪ ˈstʌmək hɜrts/"], ["emergency", "Emergencia: una situación peligrosa en la que necesitas ayuda ya.", "It's an emergency.", "/ɪts ən ɪˈmɜrdʒənsi/"]], "phr": [["Urgente", [["Help!", "hɛlp", "¡Socorro!"], ["Call an ambulance!", "kɔl ən ˈæmbjələns", "¡Llamen a una ambulancia!"], ["Call the police!", "kɔl ðə pəˈlis", "¡Llamen a la policía!"], ["It's an emergency.", "ɪts ən ɪˈmɜrdʒənsi", "Es una emergencia."]]], ["Cómo te sientes", [["I don't feel well.", "aɪ doʊnt fil wɛl", "No me encuentro bien."], ["I have a headache.", "aɪ hæv ə ˈhɛdeɪk", "Me duele la cabeza."], ["I have a fever.", "aɪ hæv ə ˈfivər", "Tengo fiebre."], ["My stomach hurts.", "maɪ ˈstʌmək hɜrts", "Me duele el estómago."], ["I need a doctor.", "aɪ nid ə ˈdɑktər", "Necesito un médico."], ["I'm allergic to penicillin.", "aɪm əˈlɜrdʒɪk tə ˌpɛnəˈsɪlɪn", "Soy alérgica/o a la penicilina. (di tu alergia)"]]], ["En la farmacia", [["Something for a cold, please.", "ˈsʌmθɪŋ fɔr ə koʊld pliz", "Algo para el resfriado, por favor."], ["Do I need a prescription?", "du aɪ nid ə prɪˈskrɪpʃən", "¿Necesito receta?"], ["How often should I take it?", "haʊ ˈɔfən ʃʊd aɪ teɪk ɪt", "¿Cada cuánto lo tomo?"], ["Twice a day.", "twaɪs ə deɪ", "Dos veces al día."]]], ["Cosas perdidas y problemas", [["I lost my passport.", "aɪ lɔst maɪ ˈpæspɔrt", "He perdido el pasaporte."], ["My bag was stolen.", "maɪ bæɡ wʌz ˈstoʊlən", "Me han robado el bolso."], ["I'm lost. Can you help me?", "aɪm lɔst kæn ju hɛlp mi", "Me he perdido. ¿Me puede ayudar?"], ["Where is the embassy?", "wɛr ɪz ði ˈɛmbəsi", "¿Dónde está la embajada?"]]]], "dlg": [["b", "Tú", "Hi. I don't feel well. I have a headache and a fever.", "Hola. No me encuentro bien. Me duele la cabeza y tengo fiebre."], ["a", "Farmacéutico", "I see. Are you allergic to anything?", "Entiendo. ¿Es alérgica a algo?"], ["b", "Tú", "No, I'm not.", "No."], ["a", "Farmacéutico", "You can take this. Two tablets, twice a day, with food.", "Puede tomar esto. Dos pastillas, dos veces al día, con comida."], ["b", "Tú", "Sorry, could you write it down, please?", "Perdone, ¿me lo puede escribir, por favor?"], ["a", "Farmacéutico", "Sure. And you should rest. If the fever doesn't go down, you must see a doctor.", "Claro. Y debería descansar. Si la fiebre no baja, tiene que ir al médico."], ["b", "Tú", "Do I need a prescription?", "¿Necesito receta?"], ["a", "Farmacéutico", "No, you don't. That's eight dollars.", "No. Son ocho dólares."], ["b", "Tú", "Thank you so much.", "Muchísimas gracias."]], "qz": [["El número de emergencias en EE. UU. es…", ["112", "911", "03"], 1], ["\"Me duele la cabeza\"", ["I have a headache.", "My head is ache.", "I am headache."], 0], ["\"You should rest\" significa…", ["Deberías descansar", "Tienes que irte", "Descansaste"], 0], ["\"You mustn't…\" significa…", ["no hace falta", "está prohibido", "puedes"], 1], ["Has perdido el pasaporte:", ["I lost my passport.", "My passport is lose.", "I losed passport."], 0], ["¿Cómo preguntas si necesitas receta?", ["Do I need a prescription?", "Need recipe?", "Where prescription?"], 0], ["\"Twice a day\" significa…", ["una vez al día", "dos veces al día", "un día sí y otro no"], 1], ["Te has perdido:", ["I'm lost. Can you help me?", "I am lose.", "Where I am lost?"], 0]], "audio": {"url": "../audio/lesson-10-36d33830a0c3.mp3", "clips": {"Help! Call an ambulance!": [0.0, 2.229], "Where is the pharmacy?": [2.449, 4.156], "I have a headache.": [4.376, 5.862], "My stomach hurts.": [6.082, 7.766], "It's an emergency.": [7.986, 9.495], "Help!": [9.715, 10.516], "Call an ambulance!": [10.736, 12.629], "Call the police!": [12.849, 14.277], "I don't feel well.": [14.497, 16.111], "I have a fever.": [16.331, 17.84], "I need a doctor.": [18.06, 19.511], "I'm allergic to penicillin.": [19.731, 21.705], "Something for a cold, please.": [21.925, 24.863], "Do I need a prescription?": [25.083, 26.929], "How often should I take it?": [27.149, 29.088], "Twice a day.": [29.308, 30.631], "I lost my passport.": [30.851, 32.86], "My bag was stolen.": [33.08, 34.659], "I'm lost. Can you help me?": [34.879, 37.12], "Where is the embassy?": [37.34, 39.186], "Hi. I don't feel well. I have a headache and a fever.": [39.406, 43.446], "I see. Are you allergic to anything?": [43.666, 46.592], "No, I'm not.": [46.812, 48.078], "You can take this. Two tablets, twice a day, with food.": [48.298, 52.605], "Sorry, could you write it down, please?": [52.825, 56.076], "Sure. And you should rest. If the fever doesn't go down, you must see a doctor.": [56.296, 62.24], "No, you don't. That's eight dollars.": [64.526, 67.383], "Thank you so much.": [67.603, 69.298]}, "dialog": [39.406, 69.518], "error": "No se pudo reproducir el audio. Comprueba tu conexión e inténtalo de nuevo."}, "t": {"listen": "Escuchar", "this_lesson": "esta lección", "tr": ["/", "/"], "right": "¡Correcto!", "correct": "Respuesta correcta: ", "answered": "{d} de {t} respondidas.", "v_all": "¡Excelente, todo correcto! Puedes pasar a la siguiente lección.", "v_good": "¡Muy bien! Repasa las frases en las que fallaste.", "v_again": "Repasa las frases de la lección y vuelve a hacer el test.", "mark": "Marcar la lección como hecha", "marked": "✓ Lección hecha"}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
-$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
+// Learner's progress, kept in this browser only (localStorage), shared by all pages and languages.
+// {done:{lesson:day}, cards:{'English phrase':[box,dueDay]}, days:[day,...], today:[day,cardsFinished,newCardsSeen]}; day = local calendar day number.
+const progress = (() => {
+  const KEY = 'english-course-progress';
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  let memory = null; // used when the browser blocks storage
+  const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+  const read = () => {
+    let s = memory;
+    if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    s = obj(s);
+    return {...s, done: obj(s.done), cards: obj(s.cards), days: Array.isArray(s.days) ? s.days : [], today: Array.isArray(s.today) ? s.today : [0, 0, 0]};
+  };
+  const update = change => {
+    const s = read();
+    change(s);
+    try { localStorage.setItem(KEY, JSON.stringify(s)); memory = null; } catch (e) { memory = s; }
+  };
+  const addDay = s => { if (!s.days.includes(today())) s.days.push(today()); };
+  const streak = () => {
+    const days = new Set(read().days);
+    let d = today(), n = 0;
+    if (!days.has(d)) d--; // today is not over yet
+    while (days.has(d)) { n++; d--; }
+    return n;
+  };
+  const isDone = n => n in read().done;
+  // studied: the lesson was done now, so today counts for the streak (not when old lessons are just ticked in the list).
+  const setDone = (n, on, studied) => update(s => {
+    if (on) { s.done[n] ??= today(); if (studied) addDay(s); } else delete s.done[n];
+  });
+  return {today, read, update, addDay, streak, isDone, setDone};
+})();
+
+$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');
 $('phr').innerHTML=D.phr.map(g=>`<div class="grp">${esc(g[0])}</div><div class="grid">${g[1].map(p=>`<div class="ph">${btn(p[0])}<div><b>${esc(p[0])}</b><span class="tr">${esc(T.tr[0]+p[1]+T.tr[1])}</span>${note(p[2])}</div></div>`).join('')}</div>`).join('');
 $('dlg').innerHTML=D.dlg.map(d=>`<div class="line ${d[0]}">${btn(d[2])}<div class="bubble txt"><div class="who">${esc(d[1])}</div><b>${esc(d[2])}</b>${note(d[3])}</div></div>`).join('');
@@ -300,10 +364,11 @@ const claim = button => {
 const play = (range, button) => {
   const token = claim(button);
   if (!token) return;
-  const [begin,end] = range;
+  const [begin,end,file] = range; // file: only on the review page, where clips come from many lessons
   token.end = end;
   try {
-    if (!player.src) player.src = D.audio.url;
+    const src = file || D.audio.url;
+    if (player.getAttribute('src') !== src) player.src = src;
     player.currentTime = begin;
     Promise.resolve(player.play()).catch(() => fail(token));
   } catch { fail(token); }
@@ -332,14 +397,21 @@ document.addEventListener('click',e => {
   const b = e.target.closest('.say');
   if (!b) return;
   const t = b.dataset.say;
-  if (D.audio.url && Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
+  if (Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
   else speak([t],b,.85);
 });
-all.addEventListener('click',() => {
+all?.addEventListener('click',() => {
   if (D.audio.url && D.audio.dialog) play(D.audio.dialog,all);
   else speak([...document.querySelectorAll('#dlg .say')].map(b => b.dataset.say),all,.9);
 });
 
+// Lesson done: automatically after the last quiz question, or by hand with the button.
+const mark=$('mark');
+const showDone=()=>{const on=progress.isDone(D.n);mark.textContent=on?T.marked:T.mark;mark.setAttribute('aria-pressed',on);document.querySelectorAll('#route li').forEach(li=>li.classList.toggle('done',progress.isDone(li.dataset.lesson)))};
+mark.addEventListener('click',()=>{progress.setDone(D.n,!progress.isDone(D.n),true);showDone()});
+qEl.addEventListener('click',e=>{if(e.target.closest('button[data-q]')&&Object.keys(st.a).length===qz.length){progress.setDone(D.n,true,true);showDone()}});
+addEventListener('pageshow',showDone);
+showDone();
 }
 </script>
 </body>

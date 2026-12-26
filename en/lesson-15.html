@@ -115,6 +115,35 @@ td b{color:var(--acc)}
 .next .lead{color:#c9c9c9}
 .next .gate{display:inline-block;background:var(--sign);color:#121212;font-weight:800;padding:6px 14px;border-radius:8px;margin-bottom:14px}
 .note{font-size:14px;color:var(--soft)}
+a.play{display:inline-flex;align-items:center;text-decoration:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0}
+.stats strong{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.stats span{font-size:15px}
+.slim{padding-block:clamp(18px,2.6vw,36px)}
+.flash{max-width:680px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);min-height:290px;display:flex;flex-direction:column;align-items:flex-start}
+.flash:focus{outline:0}
+.flash .meta{display:flex;justify-content:space-between;gap:12px;width:100%;font-size:14px;color:var(--soft);margin-bottom:18px}
+.flash .meta span:last-child{flex:none}
+.flash .ask{font-size:clamp(22px,4vw,28px);line-height:1.25;font-weight:800;margin-bottom:14px}
+.flash .hear{margin:4px auto 16px}.flash .hear .say{width:88px;height:88px}.flash .hear .say svg{width:40px;height:40px}
+.flash>.play{margin-top:auto;margin-bottom:0}
+.flash .ans{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:20px}
+.flash .ans b{display:block;font-size:clamp(20px,3.6vw,24px);line-height:1.3}
+.flash .ans .tr{color:var(--acc);font-size:16px}.flash .ans .ru{color:var(--soft);font-size:15px}
+.flash .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:auto}
+.flash .acts button{min-height:52px;border-radius:14px;font-weight:800;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.flash .acts .yes{background:var(--sign);border-color:var(--sign);color:#121212}
+.under{max-width:680px;margin:0 auto}.under .stats{justify-content:space-between;gap:10px 16px;margin-bottom:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin:14px 0 18px}
+.pick button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.3}
+.pick .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-weight:800}
+.pick [aria-pressed=true]{border-color:var(--ok)}.pick [aria-pressed=true] .n{background:#0a7a3d;color:#fff}
+.donebar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:24px}
+.donebar .play{margin:0}.donebar .play[aria-pressed=true]{background:#0a7a3d;color:#fff}
+.donebar a{color:var(--ink);font-weight:600;padding:10px 0}
+.route li.done .n{background:#0a7a3d}
+.home .done .num{background:#0a7a3d;color:#fff}
+.home .badge{display:block;color:var(--ok);font-size:14px;font-weight:600;margin-top:4px}
 @media(prefers-reduced-motion:no-preference){.say,.q .opts button{transition:background .15s,border-color .15s}}
 .route a{color:inherit;text-decoration:none}.route a:hover{text-decoration:underline}.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid #555;color:#fff;text-decoration:none}.pager a.go{background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800}.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.home a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--zone);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none}.home a:hover,.home a:focus-visible{outline:2px solid var(--ink)}.home .num{width:48px;height:48px;border-radius:50%;background:var(--sign);color:#121212;display:grid;place-items:center;font-weight:800;font-size:20px}.home b{display:block;font-size:19px;margin-bottom:4px}.home span.d{color:var(--soft);font-size:15px}.langbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:0 auto 12px}.langbar a,.langbar span{font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;border:1.5px solid #121212;color:#121212;text-decoration:none}.langbar span{background:#121212;color:var(--sign)}.langbar a:hover,.langbar a:focus-visible{background:rgba(0,0,0,.08)}</style>
 </head>
@@ -147,7 +176,7 @@ td b{color:var(--acc)}
 </header>
 
 <nav class="scroll" aria-label="Lesson sections">
-<a href="index.html">All lessons</a><a href="#sounds">Pronunciation</a><a href="#phrases">Phrases</a><a href="#grammar">Linking words</a><a href="#dialog">Dialogue</a><a href="#quiz">Quiz</a><a href="#homework">Homework</a><a href="#next">Next</a>
+<a href="index.html">All lessons</a><a href="#sounds">Pronunciation</a><a href="#phrases">Phrases</a><a href="#grammar">Linking words</a><a href="#dialog">Dialogue</a><a href="#quiz">Quiz</a><a href="#homework">Homework</a><a href="#next">Next</a><a href="review.html">Review</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -212,6 +241,7 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Homework for next time</h2>
 <ol class="hw"><li><span>Find a short lecture in English (3–5 minutes) and watch it with subtitles. Write down all the linking words you hear: <b>First of all, For example, In contrast…</b></span></li><li><span>Listen again without subtitles and take notes: no more than 6 lines, with the signs <b>→, =, vs., e.g.</b></span></li><li><span>Give a mini-lecture out loud on your own topic, in 5 sentences: <b>Today we're going to talk about… First of all… For example… In contrast… To sum up…</b></span></li><li><span>Say the lesson dialogue out loud and play both parts.</span></li></ol>
+<div class="donebar"><button class="play" id="mark" type="button" aria-pressed="false">Mark this lesson as done</button><a href="review.html">Review the phrases →</a></div>
 </div>
 </section>
 
@@ -226,13 +256,47 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 15, "route": [[11, "My day and my habits"], [12, "Right now: calls and video meetings"], [13, "Plans and arrangements: be going to"], [14, "Getting around the city: taxi, subway and directions"], [15, "Listening to a lecture: follow the structure and take notes"], [16, "Tell a travel story: irregular verbs in the past"], [17, "Compare and choose: a hotel, a course, an apartment"], [18, "Group work: share ideas and disagree politely"], [19, "Your experience: Have you ever…? and the Present Perfect"], [20, "Module 2 review: talk about yourself for 2 minutes"]], "snd": [["lecture", "A talk by a teacher at a university. The stress is on the first part: LEK-cher.", "The lecture starts at ten.", "/ðə ˈlɛktʃər stɑrts æt tɛn/"], ["first of all", "The three words join together: \"firstuvall\". The word of is short and weak.", "First of all, let's define the term.", "/ˈfɝst əv ˈɔl lɛts dɪˈfaɪn ðə tɝm/"], ["in contrast", "You use it before a different idea. Here the stress is on the first part: CON-trast.", "In contrast, short-term memory is limited.", "/ɪn ˈkɑntræst ˈʃɔrt tɝm ˈmɛməri ɪz ˈlɪmɪtɪd/"], ["for example", "The stress is on the middle of example: ig-ZAM-pul. The word for is short and weak.", "For example, think about your phone number.", "/fər ɪɡˈzæmpəl θɪŋk əˈbaʊt jʊr ˈfoʊn ˌnʌmbər/"], ["to sum up", "Sum and up join together: \"sumup\". When you hear it, the speaker will repeat the main ideas.", "To sum up, sleep and practice help memory.", "/tə ˌsʌm ˈʌp slip ənd ˈpræktɪs hɛlp ˈmɛməri/"]], "phr": [["Starting the lecture", [["Today we're going to talk about memory.", "təˈdeɪ wɪr ˈɡoʊɪŋ tə tɔk əˈbaʊt ˈmɛməri", "The topic of the lecture."], ["There are three main points.", "ðɛr ər θri meɪn pɔɪnts", "Get ready to write 1, 2, 3."], ["First of all, let's define the term.", "ˈfɝst əv ˈɔl lɛts dɪˈfaɪn ðə tɝm", "define = say what a word means"], ["Let's start with a simple question.", "lɛts stɑrt wɪð ə ˈsɪmpəl ˈkwɛstʃən", ""]]], ["Changing direction: new point, example, contrast", [["Let's move on to the next point.", "lɛts muv ˈɑn tə ðə nɛkst pɔɪnt", "move on = go to something new"], ["For example, think about your phone number.", "fər ɪɡˈzæmpəl θɪŋk əˈbaʊt jʊr ˈfoʊn ˌnʌmbər", ""], ["In contrast, short-term memory is limited.", "ɪn ˈkɑntræst ˈʃɔrt tɝm ˈmɛməri ɪz ˈlɪmɪtɪd", "limited = it can hold only a little"], ["On the other hand, sleep helps us remember.", "ɑn ði ˈʌðər hænd slip hɛlps əs rɪˈmɛmbər", "It shows the other side of an idea."], ["As a result, we forget a lot.", "æz ə rɪˈzʌlt wi fərˈɡɛt ə lɑt", "as a result = because of this"]]], ["Main ideas and summary", [["The key point is repetition.", "ðə ki pɔɪnt ɪz ˌrɛpəˈtɪʃən", "key = most important; repetition = doing it again"], ["This is important to remember.", "ðɪs ɪz ɪmˈpɔrtənt tə rɪˈmɛmbər", "Write this down!"], ["In other words, practice makes a difference.", "ɪn ˈʌðər wɝdz ˈpræktɪs meɪks ə ˈdɪfrəns", "in other words = the same idea in a simpler way"], ["To sum up, sleep and practice help memory.", "tə ˌsʌm ˈʌp slip ənd ˈpræktɪs hɛlp ˈmɛməri", "to sum up = here are the main ideas again"], ["Any questions before we finish?", "ˈɛni ˈkwɛstʃənz bɪˈfɔr wi ˈfɪnɪʃ", "Now you can ask."]]], ["When you miss something", [["Could you repeat the last point, please?", "kʊd ju rɪˈpit ðə læst pɔɪnt pliz", "A polite question to the speaker."], ["What does this term mean?", "wʌt dʌz ðɪs tɝm min", "term = a special word in a subject"], ["I missed the second point.", "aɪ mɪst ðə ˈsɛkənd pɔɪnt", "missed = did not hear or did not write down"], ["Can I borrow your notes?", "kæn aɪ ˈbɑroʊ jʊr noʊts", "borrow = take and give back later"], ["Will the slides be posted online?", "wɪl ðə slaɪdz bi ˈpoʊstɪd ˌɑnˈlaɪn", "slides = the pages on the big screen"]]]], "dlg": [["b", "You", "Hi! Can I borrow your notes? I missed the second point.", ""], ["a", "Classmate", "Sure. What do you have so far?", "so far = until now"], ["b", "You", "First of all, there are two types of memory: short-term and long-term.", "type = kind"], ["a", "Classmate", "Right. Short-term memory is limited. In contrast, long-term memory can last for years.", "last = continue"], ["b", "You", "Got it. And what was the second point?", "Got it = I understand"], ["a", "Classmate", "Sleep. We remember more when we sleep well.", ""], ["b", "You", "So the key point is sleep and practice, right?", ""], ["a", "Classmate", "Exactly. To sum up, don't study all night before the exam!", ""], ["b", "You", "Good advice! Will the slides be posted online?", ""], ["a", "Classmate", "Yes, the professor posts them every Friday.", "post = put on a website"]], "qz": [["The speaker says \"To sum up…\". What comes next?", ["A new example", "The main ideas again", "A break"], 1], ["Which words tell you that a different idea is coming?", ["In contrast", "For example", "First of all"], 0], ["The speaker wants to start a new point. Choose the correct sentence:", ["Let's move the next point.", "Let's go on the next point to.", "Let's move on to the next point."], 2], ["We sleep badly. ___, we forget a lot.", ["As a result", "For example", "First of all"], 0], ["It was difficult in the beginning, but now it is easy. Choose:", ["First of all, it was difficult.", "At first, it was difficult.", "To sum up, it was difficult."], 1], ["You want to take your classmate's notes and give them back later. You say:", ["Can I lend your notes?", "Can I borrow your notes?", "Can I give your notes?"], 1], ["What does e.g. mean in your notes?", ["because", "compared with", "for example"], 2], ["You do not know a word on the slide. Choose the correct question:", ["What does this term mean?", "What means this term?", "What is mean this term?"], 0]], "audio": {"url": "../audio/lesson-15-64a2227588bc.mp3", "clips": {"The lecture starts at ten.": [0.0, 1.858], "First of all, let's define the term.": [2.078, 5.085], "In contrast, short-term memory is limited.": [5.305, 8.962], "For example, think about your phone number.": [9.182, 12.317], "To sum up, sleep and practice help memory.": [12.537, 15.567], "Today we're going to talk about memory.": [15.787, 18.19], "There are three main points.": [18.41, 20.465], "Let's start with a simple question.": [20.685, 23.1], "Let's move on to the next point.": [23.32, 25.747], "On the other hand, sleep helps us remember.": [25.967, 29.055], "As a result, we forget a lot.": [29.275, 32.259], "The key point is repetition.": [32.479, 34.627], "This is important to remember.": [34.847, 37.053], "In other words, practice makes a difference.": [37.273, 40.129], "Any questions before we finish?": [40.349, 42.892], "Could you repeat the last point, please?": [43.112, 45.771], "What does this term mean?": [45.991, 48.324], "I missed the second point.": [48.544, 50.437], "Can I borrow your notes?": [50.657, 52.631], "Will the slides be posted online?": [52.851, 55.405], "Hi! Can I borrow your notes? I missed the second point.": [55.625, 59.793], "Sure. What do you have so far?": [60.013, 62.335], "First of all, there are two types of memory: short-term and long-term.": [62.555, 67.455], "Right. Short-term memory is limited. In contrast, long-term memory can last for years.": [67.675, 74.734], "Got it. And what was the second point?": [74.954, 77.543], "Sleep. We remember more when we sleep well.": [77.763, 81.072], "So the key point is sleep and practice, right?": [81.292, 84.74], "Exactly. To sum up, don't study all night before the exam!": [84.96, 89.349], "Good advice! Will the slides be posted online?": [89.569, 93.11], "Yes, the professor posts them every Friday.": [93.33, 96.871]}, "dialog": [55.625, 97.091], "error": "Could not play the recording. Check your connection and try again."}, "t": {"listen": "Listen", "this_lesson": "this lesson", "tr": ["/", "/"], "right": "Correct!", "correct": "Correct answer: ", "answered": "{d} of {t} answered.", "v_all": "Excellent, all correct! You are ready for the next lesson.", "v_good": "Good job! Repeat the phrases you missed.", "v_again": "Repeat the phrases of this lesson and try the quiz again."}},T=D.t;
+const D={"n": 15, "route": [[11, "My day and my habits"], [12, "Right now: calls and video meetings"], [13, "Plans and arrangements: be going to"], [14, "Getting around the city: taxi, subway and directions"], [15, "Listening to a lecture: follow the structure and take notes"], [16, "Tell a travel story: irregular verbs in the past"], [17, "Compare and choose: a hotel, a course, an apartment"], [18, "Group work: share ideas and disagree politely"], [19, "Your experience: Have you ever…? and the Present Perfect"], [20, "Module 2 review: talk about yourself for 2 minutes"]], "snd": [["lecture", "A talk by a teacher at a university. The stress is on the first part: LEK-cher.", "The lecture starts at ten.", "/ðə ˈlɛktʃər stɑrts æt tɛn/"], ["first of all", "The three words join together: \"firstuvall\". The word of is short and weak.", "First of all, let's define the term.", "/ˈfɝst əv ˈɔl lɛts dɪˈfaɪn ðə tɝm/"], ["in contrast", "You use it before a different idea. Here the stress is on the first part: CON-trast.", "In contrast, short-term memory is limited.", "/ɪn ˈkɑntræst ˈʃɔrt tɝm ˈmɛməri ɪz ˈlɪmɪtɪd/"], ["for example", "The stress is on the middle of example: ig-ZAM-pul. The word for is short and weak.", "For example, think about your phone number.", "/fər ɪɡˈzæmpəl θɪŋk əˈbaʊt jʊr ˈfoʊn ˌnʌmbər/"], ["to sum up", "Sum and up join together: \"sumup\". When you hear it, the speaker will repeat the main ideas.", "To sum up, sleep and practice help memory.", "/tə ˌsʌm ˈʌp slip ənd ˈpræktɪs hɛlp ˈmɛməri/"]], "phr": [["Starting the lecture", [["Today we're going to talk about memory.", "təˈdeɪ wɪr ˈɡoʊɪŋ tə tɔk əˈbaʊt ˈmɛməri", "The topic of the lecture."], ["There are three main points.", "ðɛr ər θri meɪn pɔɪnts", "Get ready to write 1, 2, 3."], ["First of all, let's define the term.", "ˈfɝst əv ˈɔl lɛts dɪˈfaɪn ðə tɝm", "define = say what a word means"], ["Let's start with a simple question.", "lɛts stɑrt wɪð ə ˈsɪmpəl ˈkwɛstʃən", ""]]], ["Changing direction: new point, example, contrast", [["Let's move on to the next point.", "lɛts muv ˈɑn tə ðə nɛkst pɔɪnt", "move on = go to something new"], ["For example, think about your phone number.", "fər ɪɡˈzæmpəl θɪŋk əˈbaʊt jʊr ˈfoʊn ˌnʌmbər", ""], ["In contrast, short-term memory is limited.", "ɪn ˈkɑntræst ˈʃɔrt tɝm ˈmɛməri ɪz ˈlɪmɪtɪd", "limited = it can hold only a little"], ["On the other hand, sleep helps us remember.", "ɑn ði ˈʌðər hænd slip hɛlps əs rɪˈmɛmbər", "It shows the other side of an idea."], ["As a result, we forget a lot.", "æz ə rɪˈzʌlt wi fərˈɡɛt ə lɑt", "as a result = because of this"]]], ["Main ideas and summary", [["The key point is repetition.", "ðə ki pɔɪnt ɪz ˌrɛpəˈtɪʃən", "key = most important; repetition = doing it again"], ["This is important to remember.", "ðɪs ɪz ɪmˈpɔrtənt tə rɪˈmɛmbər", "Write this down!"], ["In other words, practice makes a difference.", "ɪn ˈʌðər wɝdz ˈpræktɪs meɪks ə ˈdɪfrəns", "in other words = the same idea in a simpler way"], ["To sum up, sleep and practice help memory.", "tə ˌsʌm ˈʌp slip ənd ˈpræktɪs hɛlp ˈmɛməri", "to sum up = here are the main ideas again"], ["Any questions before we finish?", "ˈɛni ˈkwɛstʃənz bɪˈfɔr wi ˈfɪnɪʃ", "Now you can ask."]]], ["When you miss something", [["Could you repeat the last point, please?", "kʊd ju rɪˈpit ðə læst pɔɪnt pliz", "A polite question to the speaker."], ["What does this term mean?", "wʌt dʌz ðɪs tɝm min", "term = a special word in a subject"], ["I missed the second point.", "aɪ mɪst ðə ˈsɛkənd pɔɪnt", "missed = did not hear or did not write down"], ["Can I borrow your notes?", "kæn aɪ ˈbɑroʊ jʊr noʊts", "borrow = take and give back later"], ["Will the slides be posted online?", "wɪl ðə slaɪdz bi ˈpoʊstɪd ˌɑnˈlaɪn", "slides = the pages on the big screen"]]]], "dlg": [["b", "You", "Hi! Can I borrow your notes? I missed the second point.", ""], ["a", "Classmate", "Sure. What do you have so far?", "so far = until now"], ["b", "You", "First of all, there are two types of memory: short-term and long-term.", "type = kind"], ["a", "Classmate", "Right. Short-term memory is limited. In contrast, long-term memory can last for years.", "last = continue"], ["b", "You", "Got it. And what was the second point?", "Got it = I understand"], ["a", "Classmate", "Sleep. We remember more when we sleep well.", ""], ["b", "You", "So the key point is sleep and practice, right?", ""], ["a", "Classmate", "Exactly. To sum up, don't study all night before the exam!", ""], ["b", "You", "Good advice! Will the slides be posted online?", ""], ["a", "Classmate", "Yes, the professor posts them every Friday.", "post = put on a website"]], "qz": [["The speaker says \"To sum up…\". What comes next?", ["A new example", "The main ideas again", "A break"], 1], ["Which words tell you that a different idea is coming?", ["In contrast", "For example", "First of all"], 0], ["The speaker wants to start a new point. Choose the correct sentence:", ["Let's move the next point.", "Let's go on the next point to.", "Let's move on to the next point."], 2], ["We sleep badly. ___, we forget a lot.", ["As a result", "For example", "First of all"], 0], ["It was difficult in the beginning, but now it is easy. Choose:", ["First of all, it was difficult.", "At first, it was difficult.", "To sum up, it was difficult."], 1], ["You want to take your classmate's notes and give them back later. You say:", ["Can I lend your notes?", "Can I borrow your notes?", "Can I give your notes?"], 1], ["What does e.g. mean in your notes?", ["because", "compared with", "for example"], 2], ["You do not know a word on the slide. Choose the correct question:", ["What does this term mean?", "What means this term?", "What is mean this term?"], 0]], "audio": {"url": "../audio/lesson-15-64a2227588bc.mp3", "clips": {"The lecture starts at ten.": [0.0, 1.858], "First of all, let's define the term.": [2.078, 5.085], "In contrast, short-term memory is limited.": [5.305, 8.962], "For example, think about your phone number.": [9.182, 12.317], "To sum up, sleep and practice help memory.": [12.537, 15.567], "Today we're going to talk about memory.": [15.787, 18.19], "There are three main points.": [18.41, 20.465], "Let's start with a simple question.": [20.685, 23.1], "Let's move on to the next point.": [23.32, 25.747], "On the other hand, sleep helps us remember.": [25.967, 29.055], "As a result, we forget a lot.": [29.275, 32.259], "The key point is repetition.": [32.479, 34.627], "This is important to remember.": [34.847, 37.053], "In other words, practice makes a difference.": [37.273, 40.129], "Any questions before we finish?": [40.349, 42.892], "Could you repeat the last point, please?": [43.112, 45.771], "What does this term mean?": [45.991, 48.324], "I missed the second point.": [48.544, 50.437], "Can I borrow your notes?": [50.657, 52.631], "Will the slides be posted online?": [52.851, 55.405], "Hi! Can I borrow your notes? I missed the second point.": [55.625, 59.793], "Sure. What do you have so far?": [60.013, 62.335], "First of all, there are two types of memory: short-term and long-term.": [62.555, 67.455], "Right. Short-term memory is limited. In contrast, long-term memory can last for years.": [67.675, 74.734], "Got it. And what was the second point?": [74.954, 77.543], "Sleep. We remember more when we sleep well.": [77.763, 81.072], "So the key point is sleep and practice, right?": [81.292, 84.74], "Exactly. To sum up, don't study all night before the exam!": [84.96, 89.349], "Good advice! Will the slides be posted online?": [89.569, 93.11], "Yes, the professor posts them every Friday.": [93.33, 96.871]}, "dialog": [55.625, 97.091], "error": "Could not play the recording. Check your connection and try again."}, "t": {"listen": "Listen", "this_lesson": "this lesson", "tr": ["/", "/"], "right": "Correct!", "correct": "Correct answer: ", "answered": "{d} of {t} answered.", "v_all": "Excellent, all correct! You are ready for the next lesson.", "v_good": "Good job! Repeat the phrases you missed.", "v_again": "Repeat the phrases of this lesson and try the quiz again.", "mark": "Mark this lesson as done", "marked": "✓ Lesson done"}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
-$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
+// Learner's progress, kept in this browser only (localStorage), shared by all pages and languages.
+// {done:{lesson:day}, cards:{'English phrase':[box,dueDay]}, days:[day,...], today:[day,cardsFinished,newCardsSeen]}; day = local calendar day number.
+const progress = (() => {
+  const KEY = 'english-course-progress';
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  let memory = null; // used when the browser blocks storage
+  const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+  const read = () => {
+    let s = memory;
+    if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    s = obj(s);
+    return {...s, done: obj(s.done), cards: obj(s.cards), days: Array.isArray(s.days) ? s.days : [], today: Array.isArray(s.today) ? s.today : [0, 0, 0]};
+  };
+  const update = change => {
+    const s = read();
+    change(s);
+    try { localStorage.setItem(KEY, JSON.stringify(s)); memory = null; } catch (e) { memory = s; }
+  };
+  const addDay = s => { if (!s.days.includes(today())) s.days.push(today()); };
+  const streak = () => {
+    const days = new Set(read().days);
+    let d = today(), n = 0;
+    if (!days.has(d)) d--; // today is not over yet
+    while (days.has(d)) { n++; d--; }
+    return n;
+  };
+  const isDone = n => n in read().done;
+  // studied: the lesson was done now, so today counts for the streak (not when old lessons are just ticked in the list).
+  const setDone = (n, on, studied) => update(s => {
+    if (on) { s.done[n] ??= today(); if (studied) addDay(s); } else delete s.done[n];
+  });
+  return {today, read, update, addDay, streak, isDone, setDone};
+})();
+
+$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');
 $('phr').innerHTML=D.phr.map(g=>`<div class="grp">${esc(g[0])}</div><div class="grid">${g[1].map(p=>`<div class="ph">${btn(p[0])}<div><b>${esc(p[0])}</b><span class="tr">${esc(T.tr[0]+p[1]+T.tr[1])}</span>${note(p[2])}</div></div>`).join('')}</div>`).join('');
 $('dlg').innerHTML=D.dlg.map(d=>`<div class="line ${d[0]}">${btn(d[2])}<div class="bubble txt"><div class="who">${esc(d[1])}</div><b>${esc(d[2])}</b>${note(d[3])}</div></div>`).join('');
@@ -291,10 +355,11 @@ const claim = button => {
 const play = (range, button) => {
   const token = claim(button);
   if (!token) return;
-  const [begin,end] = range;
+  const [begin,end,file] = range; // file: only on the review page, where clips come from many lessons
   token.end = end;
   try {
-    if (!player.src) player.src = D.audio.url;
+    const src = file || D.audio.url;
+    if (player.getAttribute('src') !== src) player.src = src;
     player.currentTime = begin;
     Promise.resolve(player.play()).catch(() => fail(token));
   } catch { fail(token); }
@@ -323,14 +388,21 @@ document.addEventListener('click',e => {
   const b = e.target.closest('.say');
   if (!b) return;
   const t = b.dataset.say;
-  if (D.audio.url && Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
+  if (Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
   else speak([t],b,.85);
 });
-all.addEventListener('click',() => {
+all?.addEventListener('click',() => {
   if (D.audio.url && D.audio.dialog) play(D.audio.dialog,all);
   else speak([...document.querySelectorAll('#dlg .say')].map(b => b.dataset.say),all,.9);
 });
 
+// Lesson done: automatically after the last quiz question, or by hand with the button.
+const mark=$('mark');
+const showDone=()=>{const on=progress.isDone(D.n);mark.textContent=on?T.marked:T.mark;mark.setAttribute('aria-pressed',on);document.querySelectorAll('#route li').forEach(li=>li.classList.toggle('done',progress.isDone(li.dataset.lesson)))};
+mark.addEventListener('click',()=>{progress.setDone(D.n,!progress.isDone(D.n),true);showDone()});
+qEl.addEventListener('click',e=>{if(e.target.closest('button[data-q]')&&Object.keys(st.a).length===qz.length){progress.setDone(D.n,true,true);showDone()}});
+addEventListener('pageshow',showDone);
+showDone();
 }
 </script>
 </body>

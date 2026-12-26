@@ -116,6 +116,35 @@ td b{color:var(--acc)}
 .next .lead{color:#c9c9c9}
 .next .gate{display:inline-block;background:var(--sign);color:#121212;font-weight:800;padding:6px 14px;border-radius:8px;margin-bottom:14px}
 .note{font-size:14px;color:var(--soft)}
+a.play{display:inline-flex;align-items:center;text-decoration:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0}
+.stats strong{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.stats span{font-size:15px}
+.slim{padding-block:clamp(18px,2.6vw,36px)}
+.flash{max-width:680px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);min-height:290px;display:flex;flex-direction:column;align-items:flex-start}
+.flash:focus{outline:0}
+.flash .meta{display:flex;justify-content:space-between;gap:12px;width:100%;font-size:14px;color:var(--soft);margin-bottom:18px}
+.flash .meta span:last-child{flex:none}
+.flash .ask{font-size:clamp(22px,4vw,28px);line-height:1.25;font-weight:800;margin-bottom:14px}
+.flash .hear{margin:4px auto 16px}.flash .hear .say{width:88px;height:88px}.flash .hear .say svg{width:40px;height:40px}
+.flash>.play{margin-top:auto;margin-bottom:0}
+.flash .ans{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:20px}
+.flash .ans b{display:block;font-size:clamp(20px,3.6vw,24px);line-height:1.3}
+.flash .ans .tr{color:var(--acc);font-size:16px}.flash .ans .ru{color:var(--soft);font-size:15px}
+.flash .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:auto}
+.flash .acts button{min-height:52px;border-radius:14px;font-weight:800;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.flash .acts .yes{background:var(--sign);border-color:var(--sign);color:#121212}
+.under{max-width:680px;margin:0 auto}.under .stats{justify-content:space-between;gap:10px 16px;margin-bottom:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin:14px 0 18px}
+.pick button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.3}
+.pick .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-weight:800}
+.pick [aria-pressed=true]{border-color:var(--ok)}.pick [aria-pressed=true] .n{background:#0a7a3d;color:#fff}
+.donebar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:24px}
+.donebar .play{margin:0}.donebar .play[aria-pressed=true]{background:#0a7a3d;color:#fff}
+.donebar a{color:var(--ink);font-weight:600;padding:10px 0}
+.route li.done .n{background:#0a7a3d}
+.home .done .num{background:#0a7a3d;color:#fff}
+.home .badge{display:block;color:var(--ok);font-size:14px;font-weight:600;margin-top:4px}
 @media(prefers-reduced-motion:no-preference){.say,.q .opts button{transition:background .15s,border-color .15s}}
 .route a{color:inherit;text-decoration:none}.route a:hover{text-decoration:underline}.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid #555;color:#fff;text-decoration:none}.pager a.go{background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800}.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.home a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--zone);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none}.home a:hover,.home a:focus-visible{outline:2px solid var(--ink)}.home .num{width:48px;height:48px;border-radius:50%;background:var(--sign);color:#121212;display:grid;place-items:center;font-weight:800;font-size:20px}.home b{display:block;font-size:19px;margin-bottom:4px}.home span.d{color:var(--soft);font-size:15px}.langbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:0 auto 12px}.langbar a,.langbar span{font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;border:1.5px solid #121212;color:#121212;text-decoration:none}.langbar span{background:#121212;color:var(--sign)}.langbar a:hover,.langbar a:focus-visible{background:rgba(0,0,0,.08)}</style>
 </head>
@@ -147,6 +176,15 @@ td b{color:var(--acc)}
 </div>
 </div>
 </header>
+<section class="band zone" id="review">
+<div class="in">
+<h2>复习：每天 5 分钟</h2>
+<p class="lead">用卡片复习已学课程里的句子，带音频。难的句子会更常出现。</p>
+<div class="stats"><div><strong id="stStreak">0</strong><span>连续学习天数</span></div><div><strong id="stDone">0/20</strong><span>已完成课程</span></div></div>
+<p id="todayDone" hidden>✓ 今天已经学习过了，继续加油！</p>
+<a class="play" href="review.html">开始复习 →</a>
+</div>
+</section>
 <section class="band next" id="game">
 <div class="in">
 <span class="gate">游戏</span>
@@ -159,7 +197,7 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>课程列表</h2>
 <p>每节课包括：发音或核心句型、带音频和国际音标的句子、一张表格讲清语法、一段对话、一个测验和作业。</p>
-<h3 style="margin:22px 0 10px">第一单元：基础</h3><div class="home"><a href="lesson-01.html"><span class="num">1</span><span><b>你好，很高兴认识你</b><span class="d">打招呼、自我介绍、说谢谢。五个难发的英语音和动词 to be。</span></span></a><a href="lesson-02.html"><span class="num">2</span><span><b>数字、价格、时间和日期</b><span class="d">数到 100，问价格和时间，说日期和截止日期。</span></span></a><a href="lesson-03.html"><span class="num">3</span><span><b>介绍自己：学习和工作</b><span class="d">说说你做什么工作、学什么专业。一般现在时的动词。</span></span></a><a href="lesson-04.html"><span class="num">4</span><span><b>在机场和路上</b><span class="d">值机、过海关（护照检查）、找登机口、打车和公共交通。</span></span></a><a href="lesson-05.html"><span class="num">5</span><span><b>课堂上：向老师提问</b><span class="d">请对方重复、提问、发表意见，和教授约时间见面。</span></span></a><a href="lesson-06.html"><span class="num">6</span><span><b>酒店和公寓</b><span class="d">入住和退房、提出请求、房间里的问题、租公寓。</span></span></a><a href="lesson-07.html"><span class="num">7</span><span><b>和同学、同事闲聊（small talk）</b><span class="d">轻松聊天：开个头、接着聊、说说周末、礼貌地结束。</span></span></a><a href="lesson-08.html"><span class="num">8</span><span><b>学习和工作中的邮件与消息</b><span class="d">给教授或同事写邮件：称呼、请求、附件、落款。还有简短的消息。</span></span></a><a href="lesson-09.html"><span class="num">9</span><span><b>咖啡馆、商店和钱</b><span class="d">点餐、买单、试衣服、付款和退货。</span></span></a><a href="lesson-10.html"><span class="num">10</span><span><b>求助、健康和遇到问题</b><span class="d">紧急情况、看医生和去药店、护照丢了。最好提前学会的句子。</span></span></a></div><h3 style="margin:22px 0 10px">第二单元：迈向 B1</h3><div class="home"><a href="lesson-11.html"><span class="num">11</span><span><b>我的一天和日常习惯</b><span class="d">说说你平常的一天：完整的一般现在时，he/she + -s，do/does，以及 always, usually, never。</span></span></a><a href="lesson-12.html"><span class="num">12</span><span><b>此刻：打电话和视频会议</b><span class="d">现在进行时：此刻正在发生的事。打电话和 Zoom 会议用语：Can you hear me? You're on mute.</span></span></a><a href="lesson-13.html"><span class="num">13</span><span><b>计划和约定：be going to</b><span class="d">怎么说计划（I'm going to…）和已经约好的事（I'm meeting my advisor on Monday），以及怎么预约教授的 office hours。</span></span></a><a href="lesson-14.html"><span class="num">14</span><span><b>城市出行：出租车、地铁和问路</b><span class="d">学会问路、听懂回答、在地铁换乘，并告诉 Uber 司机在哪里停车。地点和方向介词。</span></span></a><a href="lesson-15.html"><span class="num">15</span><span><b>听懂大学课：抓住结构、做好笔记</b><span class="d">用信号词判断老师接下来要讲什么：First of all, In contrast, To sum up。还有快速记笔记的方法，以及没听清时怎么问。</span></span></a><a href="lesson-16.html"><span class="num">16</span><span><b>讲述一次旅行：过去时的不规则动词</b><span class="d">怎样说你飞去了哪里、看到了什么、出了什么问题：flew, saw, bought, lost。还有用 did 提问，以及把故事串起来的词。</span></span></a><a href="lesson-17.html"><span class="num">17</span><span><b>比较和选择：酒店、课程、公寓</b><span class="d">怎样说“更便宜”“更舒服”“最好的”：cheaper than, more comfortable, the best。选酒店、选课、选公寓，并说出理由。</span></span></a><a href="lesson-18.html"><span class="num">18</span><span><b>小组合作：提出想法，礼貌地表示不同意</b><span class="d">怎样提建议、表示同意、委婉地反对：What if we…, That makes sense, I see your point, but… 一起准备小组项目。</span></span></a><a href="lesson-19.html"><span class="num">19</span><span><b>谈谈你的经历：Have you ever…? 和现在完成时</b><span class="d">怎样询问和讲述经历：Have you ever been to Japan? I've never tried it, I haven't finished yet. 什么时候说 have been，什么时候说 went。</span></span></a><a href="lesson-20.html"><span class="num">20</span><span><b>第二单元复习：用两分钟介绍自己</b><span class="d">把第二单元学过的内容合成一段自我介绍：平时的习惯、现在的生活、过去、经历和计划。还会学到忘词时该说什么。</span></span></a></div>
+<h3 style="margin:22px 0 10px">第一单元：基础</h3><div class="home"><a href="lesson-01.html" data-lesson="1"><span class="num">1</span><span><b>你好，很高兴认识你</b><span class="d">打招呼、自我介绍、说谢谢。五个难发的英语音和动词 to be。</span></span></a><a href="lesson-02.html" data-lesson="2"><span class="num">2</span><span><b>数字、价格、时间和日期</b><span class="d">数到 100，问价格和时间，说日期和截止日期。</span></span></a><a href="lesson-03.html" data-lesson="3"><span class="num">3</span><span><b>介绍自己：学习和工作</b><span class="d">说说你做什么工作、学什么专业。一般现在时的动词。</span></span></a><a href="lesson-04.html" data-lesson="4"><span class="num">4</span><span><b>在机场和路上</b><span class="d">值机、过海关（护照检查）、找登机口、打车和公共交通。</span></span></a><a href="lesson-05.html" data-lesson="5"><span class="num">5</span><span><b>课堂上：向老师提问</b><span class="d">请对方重复、提问、发表意见，和教授约时间见面。</span></span></a><a href="lesson-06.html" data-lesson="6"><span class="num">6</span><span><b>酒店和公寓</b><span class="d">入住和退房、提出请求、房间里的问题、租公寓。</span></span></a><a href="lesson-07.html" data-lesson="7"><span class="num">7</span><span><b>和同学、同事闲聊（small talk）</b><span class="d">轻松聊天：开个头、接着聊、说说周末、礼貌地结束。</span></span></a><a href="lesson-08.html" data-lesson="8"><span class="num">8</span><span><b>学习和工作中的邮件与消息</b><span class="d">给教授或同事写邮件：称呼、请求、附件、落款。还有简短的消息。</span></span></a><a href="lesson-09.html" data-lesson="9"><span class="num">9</span><span><b>咖啡馆、商店和钱</b><span class="d">点餐、买单、试衣服、付款和退货。</span></span></a><a href="lesson-10.html" data-lesson="10"><span class="num">10</span><span><b>求助、健康和遇到问题</b><span class="d">紧急情况、看医生和去药店、护照丢了。最好提前学会的句子。</span></span></a></div><h3 style="margin:22px 0 10px">第二单元：迈向 B1</h3><div class="home"><a href="lesson-11.html" data-lesson="11"><span class="num">11</span><span><b>我的一天和日常习惯</b><span class="d">说说你平常的一天：完整的一般现在时，he/she + -s，do/does，以及 always, usually, never。</span></span></a><a href="lesson-12.html" data-lesson="12"><span class="num">12</span><span><b>此刻：打电话和视频会议</b><span class="d">现在进行时：此刻正在发生的事。打电话和 Zoom 会议用语：Can you hear me? You're on mute.</span></span></a><a href="lesson-13.html" data-lesson="13"><span class="num">13</span><span><b>计划和约定：be going to</b><span class="d">怎么说计划（I'm going to…）和已经约好的事（I'm meeting my advisor on Monday），以及怎么预约教授的 office hours。</span></span></a><a href="lesson-14.html" data-lesson="14"><span class="num">14</span><span><b>城市出行：出租车、地铁和问路</b><span class="d">学会问路、听懂回答、在地铁换乘，并告诉 Uber 司机在哪里停车。地点和方向介词。</span></span></a><a href="lesson-15.html" data-lesson="15"><span class="num">15</span><span><b>听懂大学课：抓住结构、做好笔记</b><span class="d">用信号词判断老师接下来要讲什么：First of all, In contrast, To sum up。还有快速记笔记的方法，以及没听清时怎么问。</span></span></a><a href="lesson-16.html" data-lesson="16"><span class="num">16</span><span><b>讲述一次旅行：过去时的不规则动词</b><span class="d">怎样说你飞去了哪里、看到了什么、出了什么问题：flew, saw, bought, lost。还有用 did 提问，以及把故事串起来的词。</span></span></a><a href="lesson-17.html" data-lesson="17"><span class="num">17</span><span><b>比较和选择：酒店、课程、公寓</b><span class="d">怎样说“更便宜”“更舒服”“最好的”：cheaper than, more comfortable, the best。选酒店、选课、选公寓，并说出理由。</span></span></a><a href="lesson-18.html" data-lesson="18"><span class="num">18</span><span><b>小组合作：提出想法，礼貌地表示不同意</b><span class="d">怎样提建议、表示同意、委婉地反对：What if we…, That makes sense, I see your point, but… 一起准备小组项目。</span></span></a><a href="lesson-19.html" data-lesson="19"><span class="num">19</span><span><b>谈谈你的经历：Have you ever…? 和现在完成时</b><span class="d">怎样询问和讲述经历：Have you ever been to Japan? I've never tried it, I haven't finished yet. 什么时候说 have been，什么时候说 went。</span></span></a><a href="lesson-20.html" data-lesson="20"><span class="num">20</span><span><b>第二单元复习：用两分钟介绍自己</b><span class="d">把第二单元学过的内容合成一段自我介绍：平时的习惯、现在的生活、过去、经历和计划。还会学到忘词时该说什么。</span></span></a></div>
 </div>
 </section>
 <section class="band next">
@@ -170,5 +208,59 @@ td b{color:var(--acc)}
 <div class="pager"><a class="go" href="lesson-20.html">打开第20课 →</a></div>
 </div>
 </section>
+<script>
+{
+// Learner's progress, kept in this browser only (localStorage), shared by all pages and languages.
+// {done:{lesson:day}, cards:{'English phrase':[box,dueDay]}, days:[day,...], today:[day,cardsFinished,newCardsSeen]}; day = local calendar day number.
+const progress = (() => {
+  const KEY = 'english-course-progress';
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  let memory = null; // used when the browser blocks storage
+  const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+  const read = () => {
+    let s = memory;
+    if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    s = obj(s);
+    return {...s, done: obj(s.done), cards: obj(s.cards), days: Array.isArray(s.days) ? s.days : [], today: Array.isArray(s.today) ? s.today : [0, 0, 0]};
+  };
+  const update = change => {
+    const s = read();
+    change(s);
+    try { localStorage.setItem(KEY, JSON.stringify(s)); memory = null; } catch (e) { memory = s; }
+  };
+  const addDay = s => { if (!s.days.includes(today())) s.days.push(today()); };
+  const streak = () => {
+    const days = new Set(read().days);
+    let d = today(), n = 0;
+    if (!days.has(d)) d--; // today is not over yet
+    while (days.has(d)) { n++; d--; }
+    return n;
+  };
+  const isDone = n => n in read().done;
+  // studied: the lesson was done now, so today counts for the streak (not when old lessons are just ticked in the list).
+  const setDone = (n, on, studied) => update(s => {
+    if (on) { s.done[n] ??= today(); if (studied) addDay(s); } else delete s.done[n];
+  });
+  return {today, read, update, addDay, streak, isDone, setDone};
+})();
+
+const show = () => {
+  const cards = [...document.querySelectorAll('.home a[data-lesson]')];
+  let done = 0;
+  for (const a of cards) {
+    const on = progress.isDone(a.dataset.lesson);
+    if (on) done++;
+    a.classList.toggle('done', on);
+    a.querySelector('.badge')?.remove();
+    if (on) a.lastElementChild.insertAdjacentHTML('beforeend', '<span class="badge"></span>'), a.querySelector('.badge').textContent = "✓ 已完成";
+  }
+  document.getElementById('stStreak').textContent = progress.streak();
+  document.getElementById('stDone').textContent = done + '/' + cards.length;
+  document.getElementById('todayDone').hidden = !progress.read().days.includes(progress.today());
+};
+addEventListener('pageshow', show);
+show();
+}
+</script>
 </body>
 </html>

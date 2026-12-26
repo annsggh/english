@@ -115,6 +115,35 @@ td b{color:var(--acc)}
 .next .lead{color:#c9c9c9}
 .next .gate{display:inline-block;background:var(--sign);color:#121212;font-weight:800;padding:6px 14px;border-radius:8px;margin-bottom:14px}
 .note{font-size:14px;color:var(--soft)}
+a.play{display:inline-flex;align-items:center;text-decoration:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0}
+.stats strong{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.stats span{font-size:15px}
+.slim{padding-block:clamp(18px,2.6vw,36px)}
+.flash{max-width:680px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);min-height:290px;display:flex;flex-direction:column;align-items:flex-start}
+.flash:focus{outline:0}
+.flash .meta{display:flex;justify-content:space-between;gap:12px;width:100%;font-size:14px;color:var(--soft);margin-bottom:18px}
+.flash .meta span:last-child{flex:none}
+.flash .ask{font-size:clamp(22px,4vw,28px);line-height:1.25;font-weight:800;margin-bottom:14px}
+.flash .hear{margin:4px auto 16px}.flash .hear .say{width:88px;height:88px}.flash .hear .say svg{width:40px;height:40px}
+.flash>.play{margin-top:auto;margin-bottom:0}
+.flash .ans{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:20px}
+.flash .ans b{display:block;font-size:clamp(20px,3.6vw,24px);line-height:1.3}
+.flash .ans .tr{color:var(--acc);font-size:16px}.flash .ans .ru{color:var(--soft);font-size:15px}
+.flash .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:auto}
+.flash .acts button{min-height:52px;border-radius:14px;font-weight:800;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.flash .acts .yes{background:var(--sign);border-color:var(--sign);color:#121212}
+.under{max-width:680px;margin:0 auto}.under .stats{justify-content:space-between;gap:10px 16px;margin-bottom:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin:14px 0 18px}
+.pick button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.3}
+.pick .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-weight:800}
+.pick [aria-pressed=true]{border-color:var(--ok)}.pick [aria-pressed=true] .n{background:#0a7a3d;color:#fff}
+.donebar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:24px}
+.donebar .play{margin:0}.donebar .play[aria-pressed=true]{background:#0a7a3d;color:#fff}
+.donebar a{color:var(--ink);font-weight:600;padding:10px 0}
+.route li.done .n{background:#0a7a3d}
+.home .done .num{background:#0a7a3d;color:#fff}
+.home .badge{display:block;color:var(--ok);font-size:14px;font-weight:600;margin-top:4px}
 @media(prefers-reduced-motion:no-preference){.say,.q .opts button{transition:background .15s,border-color .15s}}
 .route a{color:inherit;text-decoration:none}.route a:hover{text-decoration:underline}.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid #555;color:#fff;text-decoration:none}.pager a.go{background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800}.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.home a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--zone);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none}.home a:hover,.home a:focus-visible{outline:2px solid var(--ink)}.home .num{width:48px;height:48px;border-radius:50%;background:var(--sign);color:#121212;display:grid;place-items:center;font-weight:800;font-size:20px}.home b{display:block;font-size:19px;margin-bottom:4px}.home span.d{color:var(--soft);font-size:15px}.langbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:0 auto 12px}.langbar a,.langbar span{font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;border:1.5px solid #121212;color:#121212;text-decoration:none}.langbar span{background:#121212;color:var(--sign)}.langbar a:hover,.langbar a:focus-visible{background:rgba(0,0,0,.08)}</style>
 </head>
@@ -147,7 +176,7 @@ td b{color:var(--acc)}
 </header>
 
 <nav class="scroll" aria-label="Разделы урока">
-<a href="index.html">Все уроки</a><a href="#sounds">Числа на слух</a><a href="#phrases">Фразы</a><a href="#grammar">at, on, in</a><a href="#dialog">Диалог</a><a href="#quiz">Тест</a><a href="#homework">Задание</a><a href="#next">Дальше</a>
+<a href="index.html">Все уроки</a><a href="#sounds">Числа на слух</a><a href="#phrases">Фразы</a><a href="#grammar">at, on, in</a><a href="#dialog">Диалог</a><a href="#quiz">Тест</a><a href="#homework">Задание</a><a href="#next">Дальше</a><a href="review.html">Повторение</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -221,6 +250,7 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Задание до следующего урока</h2>
 <ol class="hw"><li><span>Называй вслух по-английски время, когда смотришь на часы. Хотя бы 5 раз в день.</span></li><li><span>В магазине или кафе прочитай про себя все цены в меню по-английски.</span></li><li><span>Скажи вслух свой номер телефона и дату своего дня рождения: <b>My birthday is on the …</b></span></li><li><span>Напиши мне в чат, во сколько у тебя первое занятие или встреча, полным предложением.</span></li></ol>
+<div class="donebar"><button class="play" id="mark" type="button" aria-pressed="false">Отметить урок пройденным</button><a href="review.html">Повторить фразы →</a></div>
 </div>
 </section>
 
@@ -235,13 +265,47 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 2, "route": [[1, "Приветствия и знакомство"], [2, "Цифры, цены, время и даты"], [3, "Рассказ о себе: учёба и работа"], [4, "Аэропорт и дорога"], [5, "На занятии: вопросы преподавателю"], [6, "Жильё и отель"], [7, "Small talk с однокурсниками и коллегами"], [8, "Письма и сообщения по-деловому"], [9, "Кафе, магазин, деньги"], [10, "Помощь, здоровье, проблемы"]], "snd": [["13 и 30", "thirTEEN: ударение в конце, долгое «ии». THIRty: ударение в начале.", "thirteen, thirty", "(сётИИн, сЁти)"], ["15 и 50", "Так же: fifTEEN против FIFty. Слушай, где сильнее голос.", "fifteen, fifty", "(фифтИИн, фИфти)"], ["0 = oh", "В номерах телефона, комнаты, рейса ноль часто читают как «оу».", "room two oh five", "(рум ту оу файв)"], ["1st, 2nd, 3rd", "Даты называют порядковыми числами: первое, второе, третье.", "the first, the second, the third", "(зэ фёрст, зэ сэканд, зэ сёрд)"], ["$12.50", "Цену читают по частям: двенадцать пятьдесят.", "twelve fifty", "(твэлв фифти)"]], "phr": [["Числа", [["zero, one, two, three", "зироу, уан, ту, сри", "0, 1, 2, 3"], ["four, five, six, seven", "фо, файв, сикс, сэвн", "4, 5, 6, 7"], ["eight, nine, ten", "эйт, найн, тэн", "8, 9, 10"], ["eleven, twelve, thirteen", "илэвн, твэлв, сётин", "11, 12, 13"], ["twenty, thirty, forty, fifty", "твэнти, сёти, фоти, фифти", "20, 30, 40, 50"], ["sixty, seventy, eighty, ninety", "сиксти, сэвнти, эйти, найнти", "60, 70, 80, 90"], ["twenty-five", "твэнти-файв", "25"], ["one hundred", "уан хандрэд", "100"]]], ["Цены", [["How much is it?", "хау мач из ит", "Сколько это стоит?"], ["It's fifteen dollars.", "итс фифтин долэз", "Пятнадцать долларов."], ["That's too expensive.", "зэтс ту икспэнсив", "Это слишком дорого."], ["Can I pay by card?", "кэн ай пэй бай кард", "Можно оплатить картой?"], ["Do you take cash?", "ду ю тэйк кэш", "Вы принимаете наличные?"]]], ["Время", [["What time is it?", "уот тайм из ит", "Который час?"], ["It's nine o'clock.", "итс найн эклок", "Девять часов."], ["It's half past six.", "итс хаф паст сикс", "Половина седьмого."], ["It's a quarter to ten.", "итс э куотэ ту тэн", "Без четверти десять."], ["What time does it start?", "уот тайм даз ит старт", "Во сколько начинается?"]]], ["Даты и сроки", [["What's the date today?", "уотс зэ дэйт тудэй", "Какое сегодня число?"], ["It's the twentieth of December.", "итс зэ твэнтиэс ов дисэмбэ", "Двадцатое декабря."], ["The deadline is on Friday.", "зэ дэдлайн из он фрайдэй", "Срок сдачи в пятницу."], ["See you next week.", "си ю нэкст уик", "Увидимся на следующей неделе."], ["Monday, Tuesday, Wednesday", "мандэй, тьюздэй, уэнздэй", "понедельник, вторник, среда"]]]], "dlg": [["b", "Ты", "Excuse me, how much is this?", "Извините, сколько это стоит?"], ["a", "Продавец", "It's twelve fifty.", "Двенадцать пятьдесят."], ["b", "Ты", "Sorry, twelve or twenty?", "Простите, двенадцать или двадцать?"], ["a", "Продавец", "Twelve. One, two. Twelve dollars fifty.", "Двенадцать. Один, два. Двенадцать долларов пятьдесят."], ["b", "Ты", "OK. Can I pay by card?", "Хорошо. Можно картой?"], ["a", "Продавец", "Sure.", "Конечно."], ["b", "Ты", "What time do you close today?", "Во сколько вы сегодня закрываетесь?"], ["a", "Продавец", "At nine p.m. And on Sunday at six.", "В девять вечера. А в воскресенье в шесть."], ["b", "Ты", "Great, thank you!", "Отлично, спасибо!"]], "qz": [["Как будет 13?", ["thirty", "thirteen", "three"], 1], ["Как спросить цену?", ["How much is it?", "How many is it?", "What price you?"], 0], ["«Половина седьмого» это…", ["half past seven", "half past six", "six thirty-six"], 1], ["Какой предлог: ___ Monday?", ["at", "in", "on"], 2], ["Какой предлог: ___ 9 o'clock?", ["at", "on", "in"], 0], ["Какой предлог: ___ December?", ["on", "in", "at"], 1], ["Как прочитать дату 1 мая?", ["the one of May", "the first of May", "May one-th"], 1], ["Как вежливо переспросить число?", ["Sorry, fifteen or fifty?", "What?", "No."], 0]], "audio": {"url": "audio/lesson-02-23ab0ee7f1c7.mp3", "clips": {"thirteen, thirty": [0.0, 1.579], "fifteen, fifty": [1.799, 3.39], "room two oh five": [3.61, 5.258], "the first, the second, the third": [5.478, 7.94], "twelve fifty": [8.16, 9.553], "zero, one, two, three": [9.773, 12.293], "four, five, six, seven": [12.513, 14.951], "eight, nine, ten": [15.171, 16.831], "eleven, twelve, thirteen": [17.051, 19.396], "twenty, thirty, forty, fifty": [19.616, 22.879], "sixty, seventy, eighty, ninety": [23.099, 25.711], "twenty-five": [25.931, 27.243], "one hundred": [27.463, 28.648], "How much is it?": [28.868, 30.226], "It's fifteen dollars.": [30.446, 32.385], "That's too expensive.": [32.605, 34.288], "Can I pay by card?": [34.508, 36.331], "Do you take cash?": [36.551, 38.305], "What time is it?": [38.525, 40.011], "It's nine o'clock.": [40.231, 41.81], "It's half past six.": [42.03, 44.027], "It's a quarter to ten.": [44.247, 45.884], "What time does it start?": [46.104, 48.159], "What's the date today?": [48.379, 50.12], "It's the twentieth of December.": [50.34, 52.372], "The deadline is on Friday.": [52.592, 54.671], "See you next week.": [54.891, 56.632], "Monday, Tuesday, Wednesday": [56.852, 59.325], "Excuse me, how much is this?": [59.545, 62.088], "It's twelve fifty.": [62.308, 63.899], "Sorry, twelve or twenty?": [64.119, 66.081], "Twelve. One, two. Twelve dollars fifty.": [66.301, 69.633], "OK. Can I pay by card?": [69.853, 72.291], "Sure.": [72.511, 73.452], "What time do you close today?": [73.672, 75.785], "At nine p.m. And on Sunday at six.": [76.005, 79.256], "Great, thank you!": [79.476, 80.892]}, "dialog": [59.545, 81.112], "error": "Не удалось воспроизвести запись. Проверь подключение и попробуй снова."}, "t": {"listen": "Послушать", "this_lesson": "этот урок", "tr": ["[", "]"], "right": "Верно!", "correct": "Правильно: ", "answered": "Отвечено {d} из {t}.", "v_all": "Отлично, все верно! Можно идти дальше.", "v_good": "Хорошо! Повтори фразы, где ошиблась.", "v_again": "Повтори фразы урока и пройди тест ещё раз."}},T=D.t;
+const D={"n": 2, "route": [[1, "Приветствия и знакомство"], [2, "Цифры, цены, время и даты"], [3, "Рассказ о себе: учёба и работа"], [4, "Аэропорт и дорога"], [5, "На занятии: вопросы преподавателю"], [6, "Жильё и отель"], [7, "Small talk с однокурсниками и коллегами"], [8, "Письма и сообщения по-деловому"], [9, "Кафе, магазин, деньги"], [10, "Помощь, здоровье, проблемы"]], "snd": [["13 и 30", "thirTEEN: ударение в конце, долгое «ии». THIRty: ударение в начале.", "thirteen, thirty", "(сётИИн, сЁти)"], ["15 и 50", "Так же: fifTEEN против FIFty. Слушай, где сильнее голос.", "fifteen, fifty", "(фифтИИн, фИфти)"], ["0 = oh", "В номерах телефона, комнаты, рейса ноль часто читают как «оу».", "room two oh five", "(рум ту оу файв)"], ["1st, 2nd, 3rd", "Даты называют порядковыми числами: первое, второе, третье.", "the first, the second, the third", "(зэ фёрст, зэ сэканд, зэ сёрд)"], ["$12.50", "Цену читают по частям: двенадцать пятьдесят.", "twelve fifty", "(твэлв фифти)"]], "phr": [["Числа", [["zero, one, two, three", "зироу, уан, ту, сри", "0, 1, 2, 3"], ["four, five, six, seven", "фо, файв, сикс, сэвн", "4, 5, 6, 7"], ["eight, nine, ten", "эйт, найн, тэн", "8, 9, 10"], ["eleven, twelve, thirteen", "илэвн, твэлв, сётин", "11, 12, 13"], ["twenty, thirty, forty, fifty", "твэнти, сёти, фоти, фифти", "20, 30, 40, 50"], ["sixty, seventy, eighty, ninety", "сиксти, сэвнти, эйти, найнти", "60, 70, 80, 90"], ["twenty-five", "твэнти-файв", "25"], ["one hundred", "уан хандрэд", "100"]]], ["Цены", [["How much is it?", "хау мач из ит", "Сколько это стоит?"], ["It's fifteen dollars.", "итс фифтин долэз", "Пятнадцать долларов."], ["That's too expensive.", "зэтс ту икспэнсив", "Это слишком дорого."], ["Can I pay by card?", "кэн ай пэй бай кард", "Можно оплатить картой?"], ["Do you take cash?", "ду ю тэйк кэш", "Вы принимаете наличные?"]]], ["Время", [["What time is it?", "уот тайм из ит", "Который час?"], ["It's nine o'clock.", "итс найн эклок", "Девять часов."], ["It's half past six.", "итс хаф паст сикс", "Половина седьмого."], ["It's a quarter to ten.", "итс э куотэ ту тэн", "Без четверти десять."], ["What time does it start?", "уот тайм даз ит старт", "Во сколько начинается?"]]], ["Даты и сроки", [["What's the date today?", "уотс зэ дэйт тудэй", "Какое сегодня число?"], ["It's the twentieth of December.", "итс зэ твэнтиэс ов дисэмбэ", "Двадцатое декабря."], ["The deadline is on Friday.", "зэ дэдлайн из он фрайдэй", "Срок сдачи в пятницу."], ["See you next week.", "си ю нэкст уик", "Увидимся на следующей неделе."], ["Monday, Tuesday, Wednesday", "мандэй, тьюздэй, уэнздэй", "понедельник, вторник, среда"]]]], "dlg": [["b", "Ты", "Excuse me, how much is this?", "Извините, сколько это стоит?"], ["a", "Продавец", "It's twelve fifty.", "Двенадцать пятьдесят."], ["b", "Ты", "Sorry, twelve or twenty?", "Простите, двенадцать или двадцать?"], ["a", "Продавец", "Twelve. One, two. Twelve dollars fifty.", "Двенадцать. Один, два. Двенадцать долларов пятьдесят."], ["b", "Ты", "OK. Can I pay by card?", "Хорошо. Можно картой?"], ["a", "Продавец", "Sure.", "Конечно."], ["b", "Ты", "What time do you close today?", "Во сколько вы сегодня закрываетесь?"], ["a", "Продавец", "At nine p.m. And on Sunday at six.", "В девять вечера. А в воскресенье в шесть."], ["b", "Ты", "Great, thank you!", "Отлично, спасибо!"]], "qz": [["Как будет 13?", ["thirty", "thirteen", "three"], 1], ["Как спросить цену?", ["How much is it?", "How many is it?", "What price you?"], 0], ["«Половина седьмого» это…", ["half past seven", "half past six", "six thirty-six"], 1], ["Какой предлог: ___ Monday?", ["at", "in", "on"], 2], ["Какой предлог: ___ 9 o'clock?", ["at", "on", "in"], 0], ["Какой предлог: ___ December?", ["on", "in", "at"], 1], ["Как прочитать дату 1 мая?", ["the one of May", "the first of May", "May one-th"], 1], ["Как вежливо переспросить число?", ["Sorry, fifteen or fifty?", "What?", "No."], 0]], "audio": {"url": "audio/lesson-02-23ab0ee7f1c7.mp3", "clips": {"thirteen, thirty": [0.0, 1.579], "fifteen, fifty": [1.799, 3.39], "room two oh five": [3.61, 5.258], "the first, the second, the third": [5.478, 7.94], "twelve fifty": [8.16, 9.553], "zero, one, two, three": [9.773, 12.293], "four, five, six, seven": [12.513, 14.951], "eight, nine, ten": [15.171, 16.831], "eleven, twelve, thirteen": [17.051, 19.396], "twenty, thirty, forty, fifty": [19.616, 22.879], "sixty, seventy, eighty, ninety": [23.099, 25.711], "twenty-five": [25.931, 27.243], "one hundred": [27.463, 28.648], "How much is it?": [28.868, 30.226], "It's fifteen dollars.": [30.446, 32.385], "That's too expensive.": [32.605, 34.288], "Can I pay by card?": [34.508, 36.331], "Do you take cash?": [36.551, 38.305], "What time is it?": [38.525, 40.011], "It's nine o'clock.": [40.231, 41.81], "It's half past six.": [42.03, 44.027], "It's a quarter to ten.": [44.247, 45.884], "What time does it start?": [46.104, 48.159], "What's the date today?": [48.379, 50.12], "It's the twentieth of December.": [50.34, 52.372], "The deadline is on Friday.": [52.592, 54.671], "See you next week.": [54.891, 56.632], "Monday, Tuesday, Wednesday": [56.852, 59.325], "Excuse me, how much is this?": [59.545, 62.088], "It's twelve fifty.": [62.308, 63.899], "Sorry, twelve or twenty?": [64.119, 66.081], "Twelve. One, two. Twelve dollars fifty.": [66.301, 69.633], "OK. Can I pay by card?": [69.853, 72.291], "Sure.": [72.511, 73.452], "What time do you close today?": [73.672, 75.785], "At nine p.m. And on Sunday at six.": [76.005, 79.256], "Great, thank you!": [79.476, 80.892]}, "dialog": [59.545, 81.112], "error": "Не удалось воспроизвести запись. Проверь подключение и попробуй снова."}, "t": {"listen": "Послушать", "this_lesson": "этот урок", "tr": ["[", "]"], "right": "Верно!", "correct": "Правильно: ", "answered": "Отвечено {d} из {t}.", "v_all": "Отлично, все верно! Можно идти дальше.", "v_good": "Хорошо! Повтори фразы, где ошиблась.", "v_again": "Повтори фразы урока и пройди тест ещё раз.", "mark": "Отметить урок пройденным", "marked": "✓ Урок пройден"}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
-$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
+// Learner's progress, kept in this browser only (localStorage), shared by all pages and languages.
+// {done:{lesson:day}, cards:{'English phrase':[box,dueDay]}, days:[day,...], today:[day,cardsFinished,newCardsSeen]}; day = local calendar day number.
+const progress = (() => {
+  const KEY = 'english-course-progress';
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  let memory = null; // used when the browser blocks storage
+  const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+  const read = () => {
+    let s = memory;
+    if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    s = obj(s);
+    return {...s, done: obj(s.done), cards: obj(s.cards), days: Array.isArray(s.days) ? s.days : [], today: Array.isArray(s.today) ? s.today : [0, 0, 0]};
+  };
+  const update = change => {
+    const s = read();
+    change(s);
+    try { localStorage.setItem(KEY, JSON.stringify(s)); memory = null; } catch (e) { memory = s; }
+  };
+  const addDay = s => { if (!s.days.includes(today())) s.days.push(today()); };
+  const streak = () => {
+    const days = new Set(read().days);
+    let d = today(), n = 0;
+    if (!days.has(d)) d--; // today is not over yet
+    while (days.has(d)) { n++; d--; }
+    return n;
+  };
+  const isDone = n => n in read().done;
+  // studied: the lesson was done now, so today counts for the streak (not when old lessons are just ticked in the list).
+  const setDone = (n, on, studied) => update(s => {
+    if (on) { s.done[n] ??= today(); if (studied) addDay(s); } else delete s.done[n];
+  });
+  return {today, read, update, addDay, streak, isDone, setDone};
+})();
+
+$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');
 $('phr').innerHTML=D.phr.map(g=>`<div class="grp">${esc(g[0])}</div><div class="grid">${g[1].map(p=>`<div class="ph">${btn(p[0])}<div><b>${esc(p[0])}</b><span class="tr">${esc(T.tr[0]+p[1]+T.tr[1])}</span>${note(p[2])}</div></div>`).join('')}</div>`).join('');
 $('dlg').innerHTML=D.dlg.map(d=>`<div class="line ${d[0]}">${btn(d[2])}<div class="bubble txt"><div class="who">${esc(d[1])}</div><b>${esc(d[2])}</b>${note(d[3])}</div></div>`).join('');
@@ -300,10 +364,11 @@ const claim = button => {
 const play = (range, button) => {
   const token = claim(button);
   if (!token) return;
-  const [begin,end] = range;
+  const [begin,end,file] = range; // file: only on the review page, where clips come from many lessons
   token.end = end;
   try {
-    if (!player.src) player.src = D.audio.url;
+    const src = file || D.audio.url;
+    if (player.getAttribute('src') !== src) player.src = src;
     player.currentTime = begin;
     Promise.resolve(player.play()).catch(() => fail(token));
   } catch { fail(token); }
@@ -332,14 +397,21 @@ document.addEventListener('click',e => {
   const b = e.target.closest('.say');
   if (!b) return;
   const t = b.dataset.say;
-  if (D.audio.url && Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
+  if (Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
   else speak([t],b,.85);
 });
-all.addEventListener('click',() => {
+all?.addEventListener('click',() => {
   if (D.audio.url && D.audio.dialog) play(D.audio.dialog,all);
   else speak([...document.querySelectorAll('#dlg .say')].map(b => b.dataset.say),all,.9);
 });
 
+// Lesson done: automatically after the last quiz question, or by hand with the button.
+const mark=$('mark');
+const showDone=()=>{const on=progress.isDone(D.n);mark.textContent=on?T.marked:T.mark;mark.setAttribute('aria-pressed',on);document.querySelectorAll('#route li').forEach(li=>li.classList.toggle('done',progress.isDone(li.dataset.lesson)))};
+mark.addEventListener('click',()=>{progress.setDone(D.n,!progress.isDone(D.n),true);showDone()});
+qEl.addEventListener('click',e=>{if(e.target.closest('button[data-q]')&&Object.keys(st.a).length===qz.length){progress.setDone(D.n,true,true);showDone()}});
+addEventListener('pageshow',showDone);
+showDone();
 }
 </script>
 </body>
