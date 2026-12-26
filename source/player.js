@@ -41,10 +41,11 @@ const claim = button => {
 const play = (range, button) => {
   const token = claim(button);
   if (!token) return;
-  const [begin,end] = range;
+  const [begin,end,file] = range; // file: only on the review page, where clips come from many lessons
   token.end = end;
   try {
-    if (!player.src) player.src = D.audio.url;
+    const src = file || D.audio.url;
+    if (player.getAttribute('src') !== src) player.src = src;
     player.currentTime = begin;
     Promise.resolve(player.play()).catch(() => fail(token));
   } catch { fail(token); }
@@ -73,10 +74,10 @@ document.addEventListener('click',e => {
   const b = e.target.closest('.say');
   if (!b) return;
   const t = b.dataset.say;
-  if (D.audio.url && Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
+  if (Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
   else speak([t],b,.85);
 });
-all.addEventListener('click',() => {
+all?.addEventListener('click',() => {
   if (D.audio.url && D.audio.dialog) play(D.audio.dialog,all);
   else speak([...document.querySelectorAll('#dlg .say')].map(b => b.dataset.say),all,.9);
 });

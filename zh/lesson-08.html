@@ -115,6 +115,35 @@ td b{color:var(--acc)}
 .next .lead{color:#c9c9c9}
 .next .gate{display:inline-block;background:var(--sign);color:#121212;font-weight:800;padding:6px 14px;border-radius:8px;margin-bottom:14px}
 .note{font-size:14px;color:var(--soft)}
+a.play{display:inline-flex;align-items:center;text-decoration:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0}
+.stats strong{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.stats span{font-size:15px}
+.slim{padding-block:clamp(18px,2.6vw,36px)}
+.flash{max-width:680px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);min-height:290px;display:flex;flex-direction:column;align-items:flex-start}
+.flash:focus{outline:0}
+.flash .meta{display:flex;justify-content:space-between;gap:12px;width:100%;font-size:14px;color:var(--soft);margin-bottom:18px}
+.flash .meta span:last-child{flex:none}
+.flash .ask{font-size:clamp(22px,4vw,28px);line-height:1.25;font-weight:800;margin-bottom:14px}
+.flash .hear{margin:4px auto 16px}.flash .hear .say{width:88px;height:88px}.flash .hear .say svg{width:40px;height:40px}
+.flash>.play{margin-top:auto;margin-bottom:0}
+.flash .ans{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:20px}
+.flash .ans b{display:block;font-size:clamp(20px,3.6vw,24px);line-height:1.3}
+.flash .ans .tr{color:var(--acc);font-size:16px}.flash .ans .ru{color:var(--soft);font-size:15px}
+.flash .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:auto}
+.flash .acts button{min-height:52px;border-radius:14px;font-weight:800;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.flash .acts .yes{background:var(--sign);border-color:var(--sign);color:#121212}
+.under{max-width:680px;margin:0 auto}.under .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin:14px 0 18px}
+.pick button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.3}
+.pick .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-weight:800}
+.pick [aria-pressed=true]{border-color:var(--ok)}.pick [aria-pressed=true] .n{background:#0a7a3d;color:#fff}
+.donebar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:24px}
+.donebar .play{margin:0}.donebar .play[aria-pressed=true]{background:#0a7a3d;color:#fff}
+.donebar a{color:var(--ink);font-weight:600;padding:10px 0}
+.route li.done .n{background:#0a7a3d}
+.home .done .num{background:#0a7a3d;color:#fff}
+.home .badge{display:block;color:var(--ok);font-size:14px;font-weight:600;margin-top:4px}
 @media(prefers-reduced-motion:no-preference){.say,.q .opts button{transition:background .15s,border-color .15s}}
 .route a{color:inherit;text-decoration:none}.route a:hover{text-decoration:underline}.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid #555;color:#fff;text-decoration:none}.pager a.go{background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800}.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.home a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--zone);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none}.home a:hover,.home a:focus-visible{outline:2px solid var(--ink)}.home .num{width:48px;height:48px;border-radius:50%;background:var(--sign);color:#121212;display:grid;place-items:center;font-weight:800;font-size:20px}.home b{display:block;font-size:19px;margin-bottom:4px}.home span.d{color:var(--soft);font-size:15px}.langbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:0 auto 12px}.langbar a,.langbar span{font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;border:1.5px solid #121212;color:#121212;text-decoration:none}.langbar span{background:#121212;color:var(--sign)}.langbar a:hover,.langbar a:focus-visible{background:rgba(0,0,0,.08)}</style>
 </head>
@@ -147,7 +176,7 @@ td b{color:var(--acc)}
 </header>
 
 <nav class="scroll" aria-label="本课内容">
-<a href="index.html">全部课程</a><a href="#sounds">邮件结构</a><a href="#phrases">句子</a><a href="#grammar">正式 / 随意</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a>
+<a href="index.html">全部课程</a><a href="#sounds">邮件结构</a><a href="#phrases">句子</a><a href="#grammar">正式 / 随意</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a><a href="review.html">复习</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -212,6 +241,7 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>课后作业</h2>
 <ol class="hw"><li><span>按照五个部分给教授写一封邮件：请对方发讲课的幻灯片。</span></li><li><span>检查一下：有称呼、原因、礼貌的请求、感谢和落款吗？</span></li><li><span>把你的邮件保存为模板，用在真正的邮件里。</span></li></ol>
+<div class="donebar"><button class="play" id="mark" type="button" aria-pressed="false">标记本课为已完成</button><a href="review.html">复习句子 →</a></div>
 </div>
 </section>
 
@@ -226,13 +256,47 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 8, "route": [[1, "你好，很高兴认识你"], [2, "数字、价格、时间和日期"], [3, "介绍自己：学习和工作"], [4, "在机场和路上"], [5, "课堂上：向老师提问"], [6, "酒店和公寓"], [7, "和同学、同事闲聊（small talk）"], [8, "学习和工作中的邮件与消息"], [9, "咖啡馆、商店和钱"], [10, "求助、健康和遇到问题"]], "snd": [["1. 称呼", "给教授：Dear + 头衔 + 姓。给同事：Hi + 名。", "Dear Professor Smith,", "/dɪr prəˈfɛsər smɪθ/"], ["2. 开头", "一句客气话和写信的原因。", "I hope you are well. I'm writing to ask about the assignment.", "/aɪ hoʊp ju ɑr wɛl. aɪm ˈraɪtɪŋ tə æsk əˈbaʊt ði əˈsaɪnmənt/"], ["3. 请求", "委婉地提出，用 could 或 would it be possible。", "Could you please send me the slides?", "/kʊd ju pliz sɛnd mi ðə slaɪdz/"], ["4. 感谢", "提前表示感谢。", "Thank you in advance.", "/ˈθæŋk ju ɪn ədˈvæns/"], ["5. 落款", "Best regards 加上你的名字。", "Best regards, Anna", "/bɛst rɪˈɡɑrdz ˈænə/"]], "phr": [["开头", [["Dear Professor Smith,", "dɪr prəˈfɛsər smɪθ", "尊敬的 Smith 教授：（正式）"], ["Hi Tom,", "haɪ tɑm", "Tom 你好：（给同事）"], ["I hope you are well.", "aɪ hoʊp ju ɑr wɛl", "希望您一切都好。"], ["I'm writing to ask about…", "aɪm ˈraɪtɪŋ tə æsk əˈbaʊt", "我写信是想问一下……"]]], ["请求", [["Could you please send me…?", "kʊd ju pliz sɛnd mi", "您能把……发给我吗？"], ["Would it be possible to meet on Tuesday?", "wʊd ɪt bi ˈpɑsəbəl tə mit ɑn ˈtuzdeɪ", "周二见面可以吗？（非常礼貌）"], ["Could I have an extension?", "kʊd aɪ hæv ən ɪkˈstɛnʃən", "我可以申请延期吗？"], ["I would appreciate your help.", "aɪ wʊd əˈpriʃiˌeɪt jɔr hɛlp", "如能得到您的帮助，我将不胜感激。"]]], ["附件和回复", [["Please find attached my assignment.", "pliz faɪnd əˈtætʃt maɪ əˈsaɪnmənt", "附件是我的作业。"], ["Sorry for the late reply.", "ˈsɑri fɔr ðə leɪt rɪˈplaɪ", "抱歉回复晚了。"], ["Thank you for your email.", "ˈθæŋk ju fɔr jɔr ˈimeɪl", "谢谢您的来信。"], ["Please let me know.", "pliz lɛt mi noʊ", "请告诉我。"]]], ["邮件结尾", [["Thank you in advance.", "ˈθæŋk ju ɪn ədˈvæns", "提前谢谢您。"], ["Looking forward to hearing from you.", "ˈlʊkɪŋ ˈfɔrwərd tə ˈhɪrɪŋ frʌm ju", "期待您的回复。"], ["Best regards, Anna", "bɛst rɪˈɡɑrdz ˈænə", "此致敬礼，Anna"]]], ["简短消息", [["Sounds good!", "saʊndz ɡʊd", "好的！/ 没问题！"], ["No problem.", "noʊ ˈprɑbləm", "没问题。"], ["I'll be five minutes late.", "aɪl bi faɪv ˈmɪnɪts leɪt", "我会晚到五分钟。"], ["Thanks!", "θæŋks", "谢谢！"]]]], "dlg": [["b", "你（邮件）", "Dear Professor Smith, I hope you are well. I'm writing to ask about the essay.", "尊敬的 Smith 教授：希望您一切都好。我写信是关于那篇论文。"], ["b", "你（邮件）", "I was sick this week. Could I have an extension until Monday?", "我这周生病了。可以把截止日期延到周一吗？"], ["b", "你（邮件）", "Thank you in advance. Best regards, Anna", "提前谢谢您。此致敬礼，Anna"], ["a", "教授（回复）", "Dear Anna, thank you for your email. Yes, Monday is fine.", "亲爱的 Anna：谢谢你的邮件。可以，周一没问题。"], ["a", "教授（回复）", "I hope you feel better. Best, John Smith", "祝你早日康复。祝好，John Smith"], ["b", "你（邮件）", "Thank you very much! Please find attached my essay. Best regards, Anna", "非常感谢！附件是我的论文。此致敬礼，Anna"]], "qz": [["给教授的邮件怎么开头？", ["Hey Smith!", "Dear Professor Smith,", "Hello, teacher"], 1], ["\"Please find attached…\" 的意思是……", ["请找到我", "附件是……", "请添加附件"], 1], ["怎么礼貌地申请延期？", ["Give me more time.", "Could I have an extension?", "I want time."], 1], ["正式的落款：", ["Bye!", "Best regards, Anna", "See ya"], 1], ["\"Looking forward to hearing from you\" 的意思是……", ["期待您的回复", "我看着前方", "我在听您说"], 0], ["同学发消息：\"Meet at 5?\" 你回答：", ["Sounds good!", "Dear Tom, yes.", "I apologize."], 0], ["\"I want\" 的正式说法：", ["I would like", "I wanna", "I need now"], 0], ["你很久才回复一封邮件：", ["Sorry for the late reply.", "Late, sorry me.", "I reply late."], 0]], "audio": {"url": "../audio/lesson-08-62816566cc56.mp3", "clips": {"Dear Professor Smith,": [0.0, 1.742], "I hope you are well. I'm writing to ask about the assignment.": [1.962, 6.106], "Could you please send me the slides?": [6.326, 8.985], "Thank you in advance.": [9.205, 11.063], "Best regards, Anna": [11.283, 13.024], "Hi Tom,": [13.244, 14.464], "I hope you are well.": [14.684, 16.309], "I'm writing to ask about…": [16.529, 18.921], "Could you please send me…?": [19.141, 20.894], "Would it be possible to meet on Tuesday?": [21.114, 23.692], "Could I have an extension?": [23.912, 25.665], "I would appreciate your help.": [25.885, 27.847], "Please find attached my assignment.": [28.067, 30.83], "Sorry for the late reply.": [31.05, 33.047], "Thank you for your email.": [33.267, 35.044], "Please let me know.": [35.264, 37.028], "Looking forward to hearing from you.": [37.248, 39.559], "Sounds good!": [39.779, 41.195], "No problem.": [41.415, 42.681], "I'll be five minutes late.": [42.901, 45.084], "Thanks!": [45.304, 46.279], "Dear Professor Smith, I hope you are well. I'm writing to ask about the essay.": [46.499, 52.13], "I was sick this week. Could I have an extension until Monday?": [52.35, 56.332], "Thank you in advance. Best regards, Anna": [56.552, 59.757], "Dear Anna, thank you for your email. Yes, Monday is fine.": [59.977, 64.273], "I hope you feel better. Best, John Smith": [64.493, 67.639], "Thank you very much! Please find attached my essay. Best regards, Anna": [67.859, 73.153]}, "dialog": [46.499, 73.373], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。"}},T=D.t;
+const D={"n": 8, "route": [[1, "你好，很高兴认识你"], [2, "数字、价格、时间和日期"], [3, "介绍自己：学习和工作"], [4, "在机场和路上"], [5, "课堂上：向老师提问"], [6, "酒店和公寓"], [7, "和同学、同事闲聊（small talk）"], [8, "学习和工作中的邮件与消息"], [9, "咖啡馆、商店和钱"], [10, "求助、健康和遇到问题"]], "snd": [["1. 称呼", "给教授：Dear + 头衔 + 姓。给同事：Hi + 名。", "Dear Professor Smith,", "/dɪr prəˈfɛsər smɪθ/"], ["2. 开头", "一句客气话和写信的原因。", "I hope you are well. I'm writing to ask about the assignment.", "/aɪ hoʊp ju ɑr wɛl. aɪm ˈraɪtɪŋ tə æsk əˈbaʊt ði əˈsaɪnmənt/"], ["3. 请求", "委婉地提出，用 could 或 would it be possible。", "Could you please send me the slides?", "/kʊd ju pliz sɛnd mi ðə slaɪdz/"], ["4. 感谢", "提前表示感谢。", "Thank you in advance.", "/ˈθæŋk ju ɪn ədˈvæns/"], ["5. 落款", "Best regards 加上你的名字。", "Best regards, Anna", "/bɛst rɪˈɡɑrdz ˈænə/"]], "phr": [["开头", [["Dear Professor Smith,", "dɪr prəˈfɛsər smɪθ", "尊敬的 Smith 教授：（正式）"], ["Hi Tom,", "haɪ tɑm", "Tom 你好：（给同事）"], ["I hope you are well.", "aɪ hoʊp ju ɑr wɛl", "希望您一切都好。"], ["I'm writing to ask about…", "aɪm ˈraɪtɪŋ tə æsk əˈbaʊt", "我写信是想问一下……"]]], ["请求", [["Could you please send me…?", "kʊd ju pliz sɛnd mi", "您能把……发给我吗？"], ["Would it be possible to meet on Tuesday?", "wʊd ɪt bi ˈpɑsəbəl tə mit ɑn ˈtuzdeɪ", "周二见面可以吗？（非常礼貌）"], ["Could I have an extension?", "kʊd aɪ hæv ən ɪkˈstɛnʃən", "我可以申请延期吗？"], ["I would appreciate your help.", "aɪ wʊd əˈpriʃiˌeɪt jɔr hɛlp", "如能得到您的帮助，我将不胜感激。"]]], ["附件和回复", [["Please find attached my assignment.", "pliz faɪnd əˈtætʃt maɪ əˈsaɪnmənt", "附件是我的作业。"], ["Sorry for the late reply.", "ˈsɑri fɔr ðə leɪt rɪˈplaɪ", "抱歉回复晚了。"], ["Thank you for your email.", "ˈθæŋk ju fɔr jɔr ˈimeɪl", "谢谢您的来信。"], ["Please let me know.", "pliz lɛt mi noʊ", "请告诉我。"]]], ["邮件结尾", [["Thank you in advance.", "ˈθæŋk ju ɪn ədˈvæns", "提前谢谢您。"], ["Looking forward to hearing from you.", "ˈlʊkɪŋ ˈfɔrwərd tə ˈhɪrɪŋ frʌm ju", "期待您的回复。"], ["Best regards, Anna", "bɛst rɪˈɡɑrdz ˈænə", "此致敬礼，Anna"]]], ["简短消息", [["Sounds good!", "saʊndz ɡʊd", "好的！/ 没问题！"], ["No problem.", "noʊ ˈprɑbləm", "没问题。"], ["I'll be five minutes late.", "aɪl bi faɪv ˈmɪnɪts leɪt", "我会晚到五分钟。"], ["Thanks!", "θæŋks", "谢谢！"]]]], "dlg": [["b", "你（邮件）", "Dear Professor Smith, I hope you are well. I'm writing to ask about the essay.", "尊敬的 Smith 教授：希望您一切都好。我写信是关于那篇论文。"], ["b", "你（邮件）", "I was sick this week. Could I have an extension until Monday?", "我这周生病了。可以把截止日期延到周一吗？"], ["b", "你（邮件）", "Thank you in advance. Best regards, Anna", "提前谢谢您。此致敬礼，Anna"], ["a", "教授（回复）", "Dear Anna, thank you for your email. Yes, Monday is fine.", "亲爱的 Anna：谢谢你的邮件。可以，周一没问题。"], ["a", "教授（回复）", "I hope you feel better. Best, John Smith", "祝你早日康复。祝好，John Smith"], ["b", "你（邮件）", "Thank you very much! Please find attached my essay. Best regards, Anna", "非常感谢！附件是我的论文。此致敬礼，Anna"]], "qz": [["给教授的邮件怎么开头？", ["Hey Smith!", "Dear Professor Smith,", "Hello, teacher"], 1], ["\"Please find attached…\" 的意思是……", ["请找到我", "附件是……", "请添加附件"], 1], ["怎么礼貌地申请延期？", ["Give me more time.", "Could I have an extension?", "I want time."], 1], ["正式的落款：", ["Bye!", "Best regards, Anna", "See ya"], 1], ["\"Looking forward to hearing from you\" 的意思是……", ["期待您的回复", "我看着前方", "我在听您说"], 0], ["同学发消息：\"Meet at 5?\" 你回答：", ["Sounds good!", "Dear Tom, yes.", "I apologize."], 0], ["\"I want\" 的正式说法：", ["I would like", "I wanna", "I need now"], 0], ["你很久才回复一封邮件：", ["Sorry for the late reply.", "Late, sorry me.", "I reply late."], 0]], "audio": {"url": "../audio/lesson-08-62816566cc56.mp3", "clips": {"Dear Professor Smith,": [0.0, 1.742], "I hope you are well. I'm writing to ask about the assignment.": [1.962, 6.106], "Could you please send me the slides?": [6.326, 8.985], "Thank you in advance.": [9.205, 11.063], "Best regards, Anna": [11.283, 13.024], "Hi Tom,": [13.244, 14.464], "I hope you are well.": [14.684, 16.309], "I'm writing to ask about…": [16.529, 18.921], "Could you please send me…?": [19.141, 20.894], "Would it be possible to meet on Tuesday?": [21.114, 23.692], "Could I have an extension?": [23.912, 25.665], "I would appreciate your help.": [25.885, 27.847], "Please find attached my assignment.": [28.067, 30.83], "Sorry for the late reply.": [31.05, 33.047], "Thank you for your email.": [33.267, 35.044], "Please let me know.": [35.264, 37.028], "Looking forward to hearing from you.": [37.248, 39.559], "Sounds good!": [39.779, 41.195], "No problem.": [41.415, 42.681], "I'll be five minutes late.": [42.901, 45.084], "Thanks!": [45.304, 46.279], "Dear Professor Smith, I hope you are well. I'm writing to ask about the essay.": [46.499, 52.13], "I was sick this week. Could I have an extension until Monday?": [52.35, 56.332], "Thank you in advance. Best regards, Anna": [56.552, 59.757], "Dear Anna, thank you for your email. Yes, Monday is fine.": [59.977, 64.273], "I hope you feel better. Best, John Smith": [64.493, 67.639], "Thank you very much! Please find attached my essay. Best regards, Anna": [67.859, 73.153]}, "dialog": [46.499, 73.373], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。", "mark": "标记本课为已完成", "marked": "✓ 本课已完成"}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
-$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
+// Learner's progress, kept in this browser only (localStorage), shared by all pages and languages.
+// {done:{lesson:day}, cards:{'English phrase':[box,dueDay]}, days:[day,...], today:[day,cardsFinished,newCardsSeen]}; day = local calendar day number.
+const progress = (() => {
+  const KEY = 'english-course-progress';
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  let memory = null; // used when the browser blocks storage
+  const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+  const read = () => {
+    let s = memory;
+    if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    s = obj(s);
+    return {...s, done: obj(s.done), cards: obj(s.cards), days: Array.isArray(s.days) ? s.days : [], today: Array.isArray(s.today) ? s.today : [0, 0, 0]};
+  };
+  const update = change => {
+    const s = read();
+    change(s);
+    try { localStorage.setItem(KEY, JSON.stringify(s)); memory = null; } catch (e) { memory = s; }
+  };
+  const addDay = s => { if (!s.days.includes(today())) s.days.push(today()); };
+  const streak = () => {
+    const days = new Set(read().days);
+    let d = today(), n = 0;
+    if (!days.has(d)) d--; // today is not over yet
+    while (days.has(d)) { n++; d--; }
+    return n;
+  };
+  const isDone = n => n in read().done;
+  // studied: the lesson was done now, so today counts for the streak (not when old lessons are just ticked in the list).
+  const setDone = (n, on, studied) => update(s => {
+    if (on) { s.done[n] ??= today(); if (studied) addDay(s); } else delete s.done[n];
+  });
+  return {today, read, update, addDay, streak, isDone, setDone};
+})();
+
+$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');
 $('phr').innerHTML=D.phr.map(g=>`<div class="grp">${esc(g[0])}</div><div class="grid">${g[1].map(p=>`<div class="ph">${btn(p[0])}<div><b>${esc(p[0])}</b><span class="tr">${esc(T.tr[0]+p[1]+T.tr[1])}</span>${note(p[2])}</div></div>`).join('')}</div>`).join('');
 $('dlg').innerHTML=D.dlg.map(d=>`<div class="line ${d[0]}">${btn(d[2])}<div class="bubble txt"><div class="who">${esc(d[1])}</div><b>${esc(d[2])}</b>${note(d[3])}</div></div>`).join('');
@@ -291,10 +355,11 @@ const claim = button => {
 const play = (range, button) => {
   const token = claim(button);
   if (!token) return;
-  const [begin,end] = range;
+  const [begin,end,file] = range; // file: only on the review page, where clips come from many lessons
   token.end = end;
   try {
-    if (!player.src) player.src = D.audio.url;
+    const src = file || D.audio.url;
+    if (player.getAttribute('src') !== src) player.src = src;
     player.currentTime = begin;
     Promise.resolve(player.play()).catch(() => fail(token));
   } catch { fail(token); }
@@ -323,14 +388,21 @@ document.addEventListener('click',e => {
   const b = e.target.closest('.say');
   if (!b) return;
   const t = b.dataset.say;
-  if (D.audio.url && Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
+  if (Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
   else speak([t],b,.85);
 });
-all.addEventListener('click',() => {
+all?.addEventListener('click',() => {
   if (D.audio.url && D.audio.dialog) play(D.audio.dialog,all);
   else speak([...document.querySelectorAll('#dlg .say')].map(b => b.dataset.say),all,.9);
 });
 
+// Lesson done: automatically after the last quiz question, or by hand with the button.
+const mark=$('mark');
+const showDone=()=>{const on=progress.isDone(D.n);mark.textContent=on?T.marked:T.mark;mark.setAttribute('aria-pressed',on);document.querySelectorAll('#route li').forEach(li=>li.classList.toggle('done',progress.isDone(li.dataset.lesson)))};
+mark.addEventListener('click',()=>{progress.setDone(D.n,!progress.isDone(D.n),true);showDone()});
+qEl.addEventListener('click',e=>{if(e.target.closest('button[data-q]')&&Object.keys(st.a).length===qz.length){progress.setDone(D.n,true,true);showDone()}});
+addEventListener('pageshow',showDone);
+showDone();
 }
 </script>
 </body>

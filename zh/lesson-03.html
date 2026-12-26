@@ -115,6 +115,35 @@ td b{color:var(--acc)}
 .next .lead{color:#c9c9c9}
 .next .gate{display:inline-block;background:var(--sign);color:#121212;font-weight:800;padding:6px 14px;border-radius:8px;margin-bottom:14px}
 .note{font-size:14px;color:var(--soft)}
+a.play{display:inline-flex;align-items:center;text-decoration:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0}
+.stats strong{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.stats span{font-size:15px}
+.slim{padding-block:clamp(18px,2.6vw,36px)}
+.flash{max-width:680px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);min-height:290px;display:flex;flex-direction:column;align-items:flex-start}
+.flash:focus{outline:0}
+.flash .meta{display:flex;justify-content:space-between;gap:12px;width:100%;font-size:14px;color:var(--soft);margin-bottom:18px}
+.flash .meta span:last-child{flex:none}
+.flash .ask{font-size:clamp(22px,4vw,28px);line-height:1.25;font-weight:800;margin-bottom:14px}
+.flash .hear{margin:4px auto 16px}.flash .hear .say{width:88px;height:88px}.flash .hear .say svg{width:40px;height:40px}
+.flash>.play{margin-top:auto;margin-bottom:0}
+.flash .ans{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:20px}
+.flash .ans b{display:block;font-size:clamp(20px,3.6vw,24px);line-height:1.3}
+.flash .ans .tr{color:var(--acc);font-size:16px}.flash .ans .ru{color:var(--soft);font-size:15px}
+.flash .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:auto}
+.flash .acts button{min-height:52px;border-radius:14px;font-weight:800;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.flash .acts .yes{background:var(--sign);border-color:var(--sign);color:#121212}
+.under{max-width:680px;margin:0 auto}.under .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin:14px 0 18px}
+.pick button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.3}
+.pick .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-weight:800}
+.pick [aria-pressed=true]{border-color:var(--ok)}.pick [aria-pressed=true] .n{background:#0a7a3d;color:#fff}
+.donebar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:24px}
+.donebar .play{margin:0}.donebar .play[aria-pressed=true]{background:#0a7a3d;color:#fff}
+.donebar a{color:var(--ink);font-weight:600;padding:10px 0}
+.route li.done .n{background:#0a7a3d}
+.home .done .num{background:#0a7a3d;color:#fff}
+.home .badge{display:block;color:var(--ok);font-size:14px;font-weight:600;margin-top:4px}
 @media(prefers-reduced-motion:no-preference){.say,.q .opts button{transition:background .15s,border-color .15s}}
 .route a{color:inherit;text-decoration:none}.route a:hover{text-decoration:underline}.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid #555;color:#fff;text-decoration:none}.pager a.go{background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800}.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.home a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--zone);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none}.home a:hover,.home a:focus-visible{outline:2px solid var(--ink)}.home .num{width:48px;height:48px;border-radius:50%;background:var(--sign);color:#121212;display:grid;place-items:center;font-weight:800;font-size:20px}.home b{display:block;font-size:19px;margin-bottom:4px}.home span.d{color:var(--soft);font-size:15px}.langbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:0 auto 12px}.langbar a,.langbar span{font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;border:1.5px solid #121212;color:#121212;text-decoration:none}.langbar span{background:#121212;color:var(--sign)}.langbar a:hover,.langbar a:focus-visible{background:rgba(0,0,0,.08)}</style>
 </head>
@@ -147,7 +176,7 @@ td b{color:var(--acc)}
 </header>
 
 <nav class="scroll" aria-label="本课内容">
-<a href="index.html">全部课程</a><a href="#sounds">发音</a><a href="#phrases">句子</a><a href="#grammar">Present Simple</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a>
+<a href="index.html">全部课程</a><a href="#sounds">发音</a><a href="#phrases">句子</a><a href="#grammar">Present Simple</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a><a href="review.html">复习</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -221,6 +250,7 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>课后作业</h2>
 <ol class="hw"><li><span>写 5 句关于自己的话：来自哪里、住在哪里、学什么、在哪里工作、喜欢什么。</span></li><li><span>大声读 3 遍，然后不看稿子说出来。</span></li><li><span>用手机录下自己的声音听一听：he 和 she 后面的 -s 都说了吗？</span></li><li><span>写两个可以问新同学的问题。</span></li></ol>
+<div class="donebar"><button class="play" id="mark" type="button" aria-pressed="false">标记本课为已完成</button><a href="review.html">复习句子 →</a></div>
 </div>
 </section>
 
@@ -235,13 +265,47 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 3, "route": [[1, "你好，很高兴认识你"], [2, "数字、价格、时间和日期"], [3, "介绍自己：学习和工作"], [4, "在机场和路上"], [5, "课堂上：向老师提问"], [6, "酒店和公寓"], [7, "和同学、同事闲聊（small talk）"], [8, "学习和工作中的邮件与消息"], [9, "咖啡馆、商店和钱"], [10, "求助、健康和遇到问题"]], "snd": [["动词的 -s", "在 he 和 she 后面：works 结尾读\"s\"，studies 和 lives 结尾读\"z\"。", "She works. He lives.", "/ʃi wɜrks. hi lɪvz/"], ["a / an", "元音音素前用 \"an\"：an engineer, an office。辅音音素前用 \"a\"：a student。", "an engineer, a student", "/ən ˌɛndʒəˈnɪr, ə ˈstudənt/"], ["the", "舌头放在牙齿之间。在元音音素前常读成\"thee\"。", "the university, the office", "/ðə ˌjunəˈvɜrsəti, ði ˈɔfɪs/"], ["university", "这个词以\"you\"的音开头，所以说 a university，不说 an university。", "a university", "/ə ˌjunəˈvɜrsəti/"]], "phr": [["关于我", [["I'm from Brazil, but I travel a lot.", "aɪm frʌm brəˈzɪl bʌt aɪ ˈtrævəl ə lɑt", "我来自巴西，但我经常旅行。（换成你的国家）"], ["I live in Boston now.", "aɪ lɪv ɪn ˈbɔstən naʊ", "我现在住在波士顿。"], ["I speak Portuguese and a little English.", "aɪ spik ˈpɔrtʃəˌɡiz ænd ə ˈlɪtəl ˈɪŋɡlɪʃ", "我会说葡萄牙语和一点英语。（换成你的语言）"], ["I'm learning English.", "aɪm ˈlɜrnɪŋ ˈɪŋɡlɪʃ", "我在学英语。"]]], ["学习", [["I'm a student at Harvard.", "aɪm ə ˈstudənt æt ˈhɑrvərd", "我是哈佛的学生。"], ["I study business.", "aɪ ˈstʌdi ˈbɪznəs", "我学商科。（换成你的专业）"], ["This is my first year.", "ðɪs ɪz maɪ fɜrst jɪr", "这是我的第一年。"], ["I'm in the master's program.", "aɪm ɪn ðə ˈmæstərz ˈproʊɡræm", "我在读硕士。"]]], ["工作", [["I work as a manager.", "aɪ wɜrk æz ə ˈmænɪdʒər", "我的工作是经理。（work as + 职业）"], ["I work for an international company.", "aɪ wɜrk fɔr ən ˌɪntərˈnæʃənəl ˈkʌmpəni", "我在一家跨国公司工作。"], ["I work remotely.", "aɪ wɜrk rɪˈmoʊtli", "我远程工作。"], ["I'm responsible for marketing.", "aɪm rɪˈspɑnsəbəl fɔr ˈmɑrkətɪŋ", "我负责市场营销。"]]], ["问对方", [["What do you do?", "wʌt də ju du", "你是做什么工作的？"], ["What do you study?", "wʌt də ju ˈstʌdi", "你学什么专业？"], ["Where do you work?", "wɛr də ju wɜrk", "你在哪里工作？"], ["Do you like it?", "du ju laɪk ɪt", "你喜欢吗？"], ["That sounds interesting!", "ðæt saʊndz ˈɪntrəstɪŋ", "听起来很有意思！"]]]], "dlg": [["a", "同学", "Hi! I'm Tom. Are you new here?", "嗨！我是 Tom。你是新来的吗？"], ["b", "你", "Hi, Tom! Yes, I'm Anna. This is my first year.", "嗨，Tom！是的，我是 Anna。这是我的第一年。"], ["a", "同学", "Nice to meet you! What do you study?", "很高兴认识你！你学什么？"], ["b", "你", "I study business. And you?", "我学商科。你呢？"], ["a", "同学", "Economics. Where are you from?", "经济学。你是哪里人？"], ["b", "你", "I'm from Brazil, but I travel a lot. I also work remotely.", "我来自巴西，但我经常旅行。我还在远程工作。"], ["a", "同学", "Cool! What do you do?", "酷！你做什么工作？"], ["b", "你", "I work in marketing for an international company.", "我在一家跨国公司做市场营销。"], ["a", "同学", "That sounds interesting!", "听起来很有意思！"]], "qz": [["选择：She ___ in a bank.", ["work", "works", "working"], 1], ["怎么问对方做什么工作？", ["What do you do?", "What you do?", "What are you do?"], 0], ["选择：I am ___ student.", ["a", "an", "the"], 0], ["选择：She is ___ engineer.", ["a", "an", "—"], 1], ["\"我周末不工作\"", ["I not work on weekends.", "I don't work on weekends.", "I doesn't work on weekends."], 1], ["\"她在这里学习吗？\"", ["Do she study here?", "Does she study here?", "Does she studies here?"], 1], ["\"我学商科\"", ["I study business.", "I studying business.", "I am study business."], 0], ["怎么让对话继续下去？", ["That sounds interesting!", "I am fine.", "Goodbye."], 0]], "audio": {"url": "../audio/lesson-03-a1b4c3de35d3.mp3", "clips": {"She works. He lives.": [0.0, 2.287], "an engineer, a student": [2.507, 4.632], "the university, the office": [4.852, 7.302], "a university": [7.522, 8.973], "I'm from Brazil, but I travel a lot.": [46.801, 49.878], "I live in Boston now.": [12.234, 14.208], "I speak Portuguese and a little English.": [50.098, 53.674], "I'm learning English.": [17.864, 19.768], "I'm a student at Harvard.": [19.988, 21.939], "I study business.": [22.159, 23.959], "This is my first year.": [24.179, 26.094], "I'm in the master's program.": [26.314, 28.404], "I work as a manager.": [28.624, 30.459], "I work for an international company.": [30.679, 33.697], "I work remotely.": [33.917, 35.427], "I'm responsible for marketing.": [35.647, 37.934], "What do you do?": [38.154, 39.745], "What do you study?": [39.965, 41.66], "Where do you work?": [41.88, 43.203], "Do you like it?": [43.423, 44.654], "That sounds interesting!": [44.874, 46.581], "Hi! I'm Tom. Are you new here?": [53.894, 56.518], "Hi, Tom! Yes, I'm Anna. This is my first year.": [56.738, 60.557], "Nice to meet you! What do you study?": [60.777, 63.494], "I study business. And you?": [63.714, 66.094], "Economics. Where are you from?": [66.314, 68.636], "I'm from Brazil, but I travel a lot. I also work remotely.": [97.192, 101.859], "Cool! What do you do?": [73.651, 75.752], "I work in marketing for an international company.": [75.972, 80.082]}, "dialog": [82.229, 110.657], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。"}},T=D.t;
+const D={"n": 3, "route": [[1, "你好，很高兴认识你"], [2, "数字、价格、时间和日期"], [3, "介绍自己：学习和工作"], [4, "在机场和路上"], [5, "课堂上：向老师提问"], [6, "酒店和公寓"], [7, "和同学、同事闲聊（small talk）"], [8, "学习和工作中的邮件与消息"], [9, "咖啡馆、商店和钱"], [10, "求助、健康和遇到问题"]], "snd": [["动词的 -s", "在 he 和 she 后面：works 结尾读\"s\"，studies 和 lives 结尾读\"z\"。", "She works. He lives.", "/ʃi wɜrks. hi lɪvz/"], ["a / an", "元音音素前用 \"an\"：an engineer, an office。辅音音素前用 \"a\"：a student。", "an engineer, a student", "/ən ˌɛndʒəˈnɪr, ə ˈstudənt/"], ["the", "舌头放在牙齿之间。在元音音素前常读成\"thee\"。", "the university, the office", "/ðə ˌjunəˈvɜrsəti, ði ˈɔfɪs/"], ["university", "这个词以\"you\"的音开头，所以说 a university，不说 an university。", "a university", "/ə ˌjunəˈvɜrsəti/"]], "phr": [["关于我", [["I'm from Brazil, but I travel a lot.", "aɪm frʌm brəˈzɪl bʌt aɪ ˈtrævəl ə lɑt", "我来自巴西，但我经常旅行。（换成你的国家）"], ["I live in Boston now.", "aɪ lɪv ɪn ˈbɔstən naʊ", "我现在住在波士顿。"], ["I speak Portuguese and a little English.", "aɪ spik ˈpɔrtʃəˌɡiz ænd ə ˈlɪtəl ˈɪŋɡlɪʃ", "我会说葡萄牙语和一点英语。（换成你的语言）"], ["I'm learning English.", "aɪm ˈlɜrnɪŋ ˈɪŋɡlɪʃ", "我在学英语。"]]], ["学习", [["I'm a student at Harvard.", "aɪm ə ˈstudənt æt ˈhɑrvərd", "我是哈佛的学生。"], ["I study business.", "aɪ ˈstʌdi ˈbɪznəs", "我学商科。（换成你的专业）"], ["This is my first year.", "ðɪs ɪz maɪ fɜrst jɪr", "这是我的第一年。"], ["I'm in the master's program.", "aɪm ɪn ðə ˈmæstərz ˈproʊɡræm", "我在读硕士。"]]], ["工作", [["I work as a manager.", "aɪ wɜrk æz ə ˈmænɪdʒər", "我的工作是经理。（work as + 职业）"], ["I work for an international company.", "aɪ wɜrk fɔr ən ˌɪntərˈnæʃənəl ˈkʌmpəni", "我在一家跨国公司工作。"], ["I work remotely.", "aɪ wɜrk rɪˈmoʊtli", "我远程工作。"], ["I'm responsible for marketing.", "aɪm rɪˈspɑnsəbəl fɔr ˈmɑrkətɪŋ", "我负责市场营销。"]]], ["问对方", [["What do you do?", "wʌt də ju du", "你是做什么工作的？"], ["What do you study?", "wʌt də ju ˈstʌdi", "你学什么专业？"], ["Where do you work?", "wɛr də ju wɜrk", "你在哪里工作？"], ["Do you like it?", "du ju laɪk ɪt", "你喜欢吗？"], ["That sounds interesting!", "ðæt saʊndz ˈɪntrəstɪŋ", "听起来很有意思！"]]]], "dlg": [["a", "同学", "Hi! I'm Tom. Are you new here?", "嗨！我是 Tom。你是新来的吗？"], ["b", "你", "Hi, Tom! Yes, I'm Anna. This is my first year.", "嗨，Tom！是的，我是 Anna。这是我的第一年。"], ["a", "同学", "Nice to meet you! What do you study?", "很高兴认识你！你学什么？"], ["b", "你", "I study business. And you?", "我学商科。你呢？"], ["a", "同学", "Economics. Where are you from?", "经济学。你是哪里人？"], ["b", "你", "I'm from Brazil, but I travel a lot. I also work remotely.", "我来自巴西，但我经常旅行。我还在远程工作。"], ["a", "同学", "Cool! What do you do?", "酷！你做什么工作？"], ["b", "你", "I work in marketing for an international company.", "我在一家跨国公司做市场营销。"], ["a", "同学", "That sounds interesting!", "听起来很有意思！"]], "qz": [["选择：She ___ in a bank.", ["work", "works", "working"], 1], ["怎么问对方做什么工作？", ["What do you do?", "What you do?", "What are you do?"], 0], ["选择：I am ___ student.", ["a", "an", "the"], 0], ["选择：She is ___ engineer.", ["a", "an", "—"], 1], ["\"我周末不工作\"", ["I not work on weekends.", "I don't work on weekends.", "I doesn't work on weekends."], 1], ["\"她在这里学习吗？\"", ["Do she study here?", "Does she study here?", "Does she studies here?"], 1], ["\"我学商科\"", ["I study business.", "I studying business.", "I am study business."], 0], ["怎么让对话继续下去？", ["That sounds interesting!", "I am fine.", "Goodbye."], 0]], "audio": {"url": "../audio/lesson-03-a1b4c3de35d3.mp3", "clips": {"She works. He lives.": [0.0, 2.287], "an engineer, a student": [2.507, 4.632], "the university, the office": [4.852, 7.302], "a university": [7.522, 8.973], "I'm from Brazil, but I travel a lot.": [46.801, 49.878], "I live in Boston now.": [12.234, 14.208], "I speak Portuguese and a little English.": [50.098, 53.674], "I'm learning English.": [17.864, 19.768], "I'm a student at Harvard.": [19.988, 21.939], "I study business.": [22.159, 23.959], "This is my first year.": [24.179, 26.094], "I'm in the master's program.": [26.314, 28.404], "I work as a manager.": [28.624, 30.459], "I work for an international company.": [30.679, 33.697], "I work remotely.": [33.917, 35.427], "I'm responsible for marketing.": [35.647, 37.934], "What do you do?": [38.154, 39.745], "What do you study?": [39.965, 41.66], "Where do you work?": [41.88, 43.203], "Do you like it?": [43.423, 44.654], "That sounds interesting!": [44.874, 46.581], "Hi! I'm Tom. Are you new here?": [53.894, 56.518], "Hi, Tom! Yes, I'm Anna. This is my first year.": [56.738, 60.557], "Nice to meet you! What do you study?": [60.777, 63.494], "I study business. And you?": [63.714, 66.094], "Economics. Where are you from?": [66.314, 68.636], "I'm from Brazil, but I travel a lot. I also work remotely.": [97.192, 101.859], "Cool! What do you do?": [73.651, 75.752], "I work in marketing for an international company.": [75.972, 80.082]}, "dialog": [82.229, 110.657], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。", "mark": "标记本课为已完成", "marked": "✓ 本课已完成"}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
-$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
+// Learner's progress, kept in this browser only (localStorage), shared by all pages and languages.
+// {done:{lesson:day}, cards:{'English phrase':[box,dueDay]}, days:[day,...], today:[day,cardsFinished,newCardsSeen]}; day = local calendar day number.
+const progress = (() => {
+  const KEY = 'english-course-progress';
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  let memory = null; // used when the browser blocks storage
+  const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+  const read = () => {
+    let s = memory;
+    if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    s = obj(s);
+    return {...s, done: obj(s.done), cards: obj(s.cards), days: Array.isArray(s.days) ? s.days : [], today: Array.isArray(s.today) ? s.today : [0, 0, 0]};
+  };
+  const update = change => {
+    const s = read();
+    change(s);
+    try { localStorage.setItem(KEY, JSON.stringify(s)); memory = null; } catch (e) { memory = s; }
+  };
+  const addDay = s => { if (!s.days.includes(today())) s.days.push(today()); };
+  const streak = () => {
+    const days = new Set(read().days);
+    let d = today(), n = 0;
+    if (!days.has(d)) d--; // today is not over yet
+    while (days.has(d)) { n++; d--; }
+    return n;
+  };
+  const isDone = n => n in read().done;
+  // studied: the lesson was done now, so today counts for the streak (not when old lessons are just ticked in the list).
+  const setDone = (n, on, studied) => update(s => {
+    if (on) { s.done[n] ??= today(); if (studied) addDay(s); } else delete s.done[n];
+  });
+  return {today, read, update, addDay, streak, isDone, setDone};
+})();
+
+$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');
 $('phr').innerHTML=D.phr.map(g=>`<div class="grp">${esc(g[0])}</div><div class="grid">${g[1].map(p=>`<div class="ph">${btn(p[0])}<div><b>${esc(p[0])}</b><span class="tr">${esc(T.tr[0]+p[1]+T.tr[1])}</span>${note(p[2])}</div></div>`).join('')}</div>`).join('');
 $('dlg').innerHTML=D.dlg.map(d=>`<div class="line ${d[0]}">${btn(d[2])}<div class="bubble txt"><div class="who">${esc(d[1])}</div><b>${esc(d[2])}</b>${note(d[3])}</div></div>`).join('');
@@ -300,10 +364,11 @@ const claim = button => {
 const play = (range, button) => {
   const token = claim(button);
   if (!token) return;
-  const [begin,end] = range;
+  const [begin,end,file] = range; // file: only on the review page, where clips come from many lessons
   token.end = end;
   try {
-    if (!player.src) player.src = D.audio.url;
+    const src = file || D.audio.url;
+    if (player.getAttribute('src') !== src) player.src = src;
     player.currentTime = begin;
     Promise.resolve(player.play()).catch(() => fail(token));
   } catch { fail(token); }
@@ -332,14 +397,21 @@ document.addEventListener('click',e => {
   const b = e.target.closest('.say');
   if (!b) return;
   const t = b.dataset.say;
-  if (D.audio.url && Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
+  if (Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
   else speak([t],b,.85);
 });
-all.addEventListener('click',() => {
+all?.addEventListener('click',() => {
   if (D.audio.url && D.audio.dialog) play(D.audio.dialog,all);
   else speak([...document.querySelectorAll('#dlg .say')].map(b => b.dataset.say),all,.9);
 });
 
+// Lesson done: automatically after the last quiz question, or by hand with the button.
+const mark=$('mark');
+const showDone=()=>{const on=progress.isDone(D.n);mark.textContent=on?T.marked:T.mark;mark.setAttribute('aria-pressed',on);document.querySelectorAll('#route li').forEach(li=>li.classList.toggle('done',progress.isDone(li.dataset.lesson)))};
+mark.addEventListener('click',()=>{progress.setDone(D.n,!progress.isDone(D.n),true);showDone()});
+qEl.addEventListener('click',e=>{if(e.target.closest('button[data-q]')&&Object.keys(st.a).length===qz.length){progress.setDone(D.n,true,true);showDone()}});
+addEventListener('pageshow',showDone);
+showDone();
 }
 </script>
 </body>

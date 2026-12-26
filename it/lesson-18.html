@@ -115,6 +115,35 @@ td b{color:var(--acc)}
 .next .lead{color:#c9c9c9}
 .next .gate{display:inline-block;background:var(--sign);color:#121212;font-weight:800;padding:6px 14px;border-radius:8px;margin-bottom:14px}
 .note{font-size:14px;color:var(--soft)}
+a.play{display:inline-flex;align-items:center;text-decoration:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0}
+.stats strong{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.stats span{font-size:15px}
+.slim{padding-block:clamp(18px,2.6vw,36px)}
+.flash{max-width:680px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);min-height:290px;display:flex;flex-direction:column;align-items:flex-start}
+.flash:focus{outline:0}
+.flash .meta{display:flex;justify-content:space-between;gap:12px;width:100%;font-size:14px;color:var(--soft);margin-bottom:18px}
+.flash .meta span:last-child{flex:none}
+.flash .ask{font-size:clamp(22px,4vw,28px);line-height:1.25;font-weight:800;margin-bottom:14px}
+.flash .hear{margin:4px auto 16px}.flash .hear .say{width:88px;height:88px}.flash .hear .say svg{width:40px;height:40px}
+.flash>.play{margin-top:auto;margin-bottom:0}
+.flash .ans{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:20px}
+.flash .ans b{display:block;font-size:clamp(20px,3.6vw,24px);line-height:1.3}
+.flash .ans .tr{color:var(--acc);font-size:16px}.flash .ans .ru{color:var(--soft);font-size:15px}
+.flash .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:auto}
+.flash .acts button{min-height:52px;border-radius:14px;font-weight:800;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.flash .acts .yes{background:var(--sign);border-color:var(--sign);color:#121212}
+.under{max-width:680px;margin:0 auto}.under .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin:14px 0 18px}
+.pick button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.3}
+.pick .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-weight:800}
+.pick [aria-pressed=true]{border-color:var(--ok)}.pick [aria-pressed=true] .n{background:#0a7a3d;color:#fff}
+.donebar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:24px}
+.donebar .play{margin:0}.donebar .play[aria-pressed=true]{background:#0a7a3d;color:#fff}
+.donebar a{color:var(--ink);font-weight:600;padding:10px 0}
+.route li.done .n{background:#0a7a3d}
+.home .done .num{background:#0a7a3d;color:#fff}
+.home .badge{display:block;color:var(--ok);font-size:14px;font-weight:600;margin-top:4px}
 @media(prefers-reduced-motion:no-preference){.say,.q .opts button{transition:background .15s,border-color .15s}}
 .route a{color:inherit;text-decoration:none}.route a:hover{text-decoration:underline}.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid #555;color:#fff;text-decoration:none}.pager a.go{background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800}.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.home a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--zone);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none}.home a:hover,.home a:focus-visible{outline:2px solid var(--ink)}.home .num{width:48px;height:48px;border-radius:50%;background:var(--sign);color:#121212;display:grid;place-items:center;font-weight:800;font-size:20px}.home b{display:block;font-size:19px;margin-bottom:4px}.home span.d{color:var(--soft);font-size:15px}.langbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:0 auto 12px}.langbar a,.langbar span{font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;border:1.5px solid #121212;color:#121212;text-decoration:none}.langbar span{background:#121212;color:var(--sign)}.langbar a:hover,.langbar a:focus-visible{background:rgba(0,0,0,.08)}</style>
 </head>
@@ -147,7 +176,7 @@ td b{color:var(--acc)}
 </header>
 
 <nav class="scroll" aria-label="Parti della lezione">
-<a href="index.html">Tutte le lezioni</a><a href="#sounds">Pronuncia</a><a href="#phrases">Frasi</a><a href="#grammar">Proporre</a><a href="#dialog">Dialogo</a><a href="#quiz">Quiz</a><a href="#homework">Compiti</a><a href="#next">Avanti</a>
+<a href="index.html">Tutte le lezioni</a><a href="#sounds">Pronuncia</a><a href="#phrases">Frasi</a><a href="#grammar">Proporre</a><a href="#dialog">Dialogo</a><a href="#quiz">Quiz</a><a href="#homework">Compiti</a><a href="#next">Avanti</a><a href="review.html">Ripasso</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -212,6 +241,7 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Compiti per la prossima volta</h2>
 <ol class="hw"><li><span>Immagina di organizzare un viaggio con gli amici. Di’ 5 idee ad alta voce, iniziando ogni volta in modo diverso: <b>Let's… We could… Why don't we… What if we… How about …ing…</b></span></li><li><span>Di’ di no con gentilezza a tre idee: <b>Let's meet at 6 a.m.</b>, <b>Let's do it all tonight</b>, <b>Let's take a taxi to another city</b>. Inizia con <b>I see your point, but…</b> o <b>That's true, but…</b></span></li><li><span>Recita ad alta voce il dialogo della lezione facendo entrambe le parti. Poi sostituisci il sondaggio con una tua idea.</span></li><li><span>Usa questa frase almeno una volta oggi, anche parlando tra te e te: <b>That makes sense.</b></span></li></ol>
+<div class="donebar"><button class="play" id="mark" type="button" aria-pressed="false">Segna la lezione come fatta</button><a href="review.html">Ripassa le frasi →</a></div>
 </div>
 </section>
 
@@ -226,13 +256,47 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 18, "route": [[11, "La mia giornata e le mie abitudini"], [12, "In questo momento: chiamate e videochiamate"], [13, "Progetti e appuntamenti: be going to"], [14, "Muoversi in città: taxi, metro e indicazioni"], [15, "Ascoltare una lezione: seguire la struttura e prendere appunti"], [16, "Raccontare un viaggio: i verbi irregolari al passato"], [17, "Confrontare e scegliere: un hotel, un corso, un appartamento"], [18, "Lavoro di gruppo: proporre idee e dissentire con gentilezza"], [19, "Le tue esperienze: Have you ever…? e il Present Perfect"], [20, "Ripasso del modulo 2: parla di te per 2 minuti"]], "snd": [["could", "Potrei, potremmo. La l non si pronuncia: «kud». In mezzo alla frase è breve e debole.", "We could split the work.", "/wi kəd splɪt ðə wɝk/"], ["agree", "Essere d’accordo. L’accento è sulla seconda sillaba, con una i lunga: «e-GRII».", "I agree with you.", "/aɪ əˈɡri wɪð ju/"], ["What if we", "E se… Le parole si uniscono. Tra due vocali la t americana sembra una d veloce: «uadif ui».", "What if we start with a survey?", "/wʌɾ ɪf wi stɑrt wɪð ə ˈsɝveɪ/"], ["point, but", "Fai una piccola pausa dopo point e di’ but in modo leggero. Così suona più gentile.", "I see your point, but we don't have much time.", "/aɪ si jʊr pɔɪnt | bət wi doʊnt hæv mʌtʃ taɪm/"], ["let's", "È una sola parola breve che finisce in «ts». Non aggiungere una vocale alla fine.", "Let's vote on it.", "/lɛts voʊt ˈɑn ɪt/"]], "phr": [["Proporre un’idea", [["What if we start with a survey?", "wʌɾ ɪf wi stɑrt wɪð ə ˈsɝveɪ", "E se iniziassimo con un sondaggio?"], ["We could split the work.", "wi kəd splɪt ðə wɝk", "Potremmo dividerci il lavoro."], ["How about meeting on Tuesday?", "haʊ əˈbaʊt ˈmitɪŋ ɑn ˈtuzdeɪ", "Che ne dici di vederci martedì?"], ["Why don't we make a shared document?", "waɪ doʊnt wi meɪk ə ʃɛrd ˈdɑkjəmənt", "Perché non facciamo un documento condiviso?"], ["Let's keep it simple.", "lɛts kip ɪt ˈsɪmpəl", "Facciamo una cosa semplice."]]], ["Essere d’accordo", [["I agree with you.", "aɪ əˈɡri wɪð ju", "Sono d’accordo con te."], ["That's a great idea.", "ðæts ə ɡreɪt aɪˈdiə", "È un’ottima idea."], ["That makes sense.", "ðæt meɪks sɛns", "Ha senso."], ["That works for me.", "ðæt wɝks fər mi", "Per me va bene."], ["I was thinking the same thing.", "aɪ wəz ˈθɪŋkɪŋ ðə seɪm θɪŋ", "Stavo pensando la stessa cosa."]]], ["Dissentire con gentilezza", [["I see your point, but we don't have much time.", "aɪ si jʊr pɔɪnt bət wi doʊnt hæv mʌtʃ taɪm", "Capisco cosa intendi, ma non abbiamo molto tempo."], ["That's true, but it's a lot of work.", "ðæts tru bət ɪts ə lɑt əv wɝk", "È vero, ma è tanto lavoro."], ["I'm not sure about that.", "aɪm nɑt ʃʊr əˈbaʊt ðæt", "Non ne sono sicuro. (o sicura)"], ["I see it a little differently.", "aɪ si ɪt ə ˈlɪtəl ˈdɪfrəntli", "Io la vedo un po’ diversamente."], ["Could we try something else?", "kʊd wi traɪ ˈsʌmθɪŋ ɛls", "Potremmo provare qualcos’altro?"]]], ["Dividere il lavoro e decidere", [["What do you think?", "wʌt də ju θɪŋk", "Che ne pensi?"], ["Who wants to do the slides?", "hu wɑnts tə du ðə slaɪdz", "Chi vuole fare le slide?"], ["I can do the introduction.", "aɪ kən du ði ˌɪntrəˈdʌkʃən", "Io posso fare l’introduzione."], ["Let's vote on it.", "lɛts voʊt ˈɑn ɪt", "Mettiamolo ai voti."], ["Are we all on the same page?", "ɑr wi ɔl ɑn ðə seɪm peɪdʒ", "Siamo tutti d’accordo? (letteralmente: siamo tutti sulla stessa pagina?)"]]]], "dlg": [["a", "Compagno", "Okay, our presentation is next Friday. Any ideas?", "Allora, la nostra presentazione è venerdì prossimo. Idee?"], ["b", "Tu", "What if we start with a short survey?", "E se iniziassimo con un breve sondaggio?"], ["a", "Compagno", "I like it, but we only have one week.", "Mi piace, ma abbiamo solo una settimana."], ["b", "Tu", "I see your point, but five questions are enough.", "Capisco cosa intendi, ma cinque domande bastano."], ["a", "Compagno", "That's true. How about asking students in the library?", "È vero. Che ne dici di chiedere agli studenti in biblioteca?"], ["b", "Tu", "That makes sense. We could also put it online.", "Ha senso. Potremmo anche metterlo online."], ["a", "Compagno", "I'm not sure about that. A lot of people don't answer online surveys.", "Non ne sono sicuro. Molte persone non rispondono ai sondaggi online."], ["b", "Tu", "Okay, that's fair. Let's just go to the library.", "Ok, giusto. Andiamo semplicemente in biblioteca."], ["a", "Compagno", "Great. Who wants to do the slides?", "Ottimo. Chi vuole fare le slide?"], ["b", "Tu", "I can do them. Could you write the introduction?", "Posso farle io. Tu potresti scrivere l’introduzione?"]], "qz": [["Scegli: How about ___ on Tuesday?", ["meet", "meeting", "to meet"], 1], ["Scegli la frase corretta:", ["I agree with you.", "I am agree with you.", "I agree you."], 0], ["Scegli: Let's ___ on it.", ["voting", "to vote", "vote"], 2], ["L’idea del tuo compagno costa troppo. Qual è la risposta gentile?", ["You're wrong.", "I see your point, but it's too expensive.", "That's a bad idea."], 1], ["«That works for me» significa:", ["I work a lot.", "This is my job.", "This plan is good for me."], 2], ["Scegli: Why don't we ___ a shared document?", ["make", "making", "to make"], 0], ["«Are we all on the same page?» significa:", ["Do we all understand and agree?", "Are we all reading one book?", "Is the document open?"], 0], ["Scegli: What if we ___ with a survey?", ["starting", "start", "to start"], 1]], "audio": {"url": "../audio/lesson-18-88b1652e1851.mp3", "clips": {"We could split the work.": [0.0, 1.567], "I agree with you.": [1.787, 3.355], "What if we start with a survey?": [3.575, 5.816], "I see your point, but we don't have much time.": [6.036, 9.496], "Let's vote on it.": [9.716, 11.248], "How about meeting on Tuesday?": [11.468, 13.523], "Why don't we make a shared document?": [13.743, 16.089], "Let's keep it simple.": [16.309, 18.027], "That's a great idea.": [18.247, 19.977], "That makes sense.": [20.197, 21.66], "That works for me.": [21.88, 23.482], "I was thinking the same thing.": [23.702, 25.757], "That's true, but it's a lot of work.": [25.977, 28.706], "I'm not sure about that.": [28.926, 30.992], "I see it a little differently.": [31.212, 33.325], "Could we try something else?": [33.545, 35.775], "What do you think?": [35.995, 37.423], "Who wants to do the slides?": [37.643, 39.942], "I can do the introduction.": [40.162, 42.24], "Are we all on the same page?": [42.46, 44.875], "Okay, our presentation is next Friday. Any ideas?": [45.095, 49.333], "What if we start with a short survey?": [49.553, 52.06], "I like it, but we only have one week.": [52.28, 55.369], "I see your point, but five questions are enough.": [55.589, 59.327], "That's true. How about asking students in the library?": [59.547, 63.262], "That makes sense. We could also put it online.": [63.482, 66.699], "I'm not sure about that. A lot of people don't answer online surveys.": [66.919, 72.039], "Okay, that's fair. Let's just go to the library.": [72.259, 75.986], "Great. Who wants to do the slides?": [76.206, 78.899], "I can do them. Could you write the introduction?": [79.119, 82.149]}, "dialog": [45.095, 82.369], "error": "Impossibile riprodurre l’audio. Controlla la connessione e riprova."}, "t": {"listen": "Ascolta", "this_lesson": "questa lezione", "tr": ["/", "/"], "right": "Giusto!", "correct": "Risposta giusta: ", "answered": "{d} di {t} risposte.", "v_all": "Ottimo, tutto giusto! Puoi passare alla prossima lezione.", "v_good": "Brava/o! Ripassa le frasi in cui hai sbagliato.", "v_again": "Ripassa le frasi della lezione e rifai il quiz."}},T=D.t;
+const D={"n": 18, "route": [[11, "La mia giornata e le mie abitudini"], [12, "In questo momento: chiamate e videochiamate"], [13, "Progetti e appuntamenti: be going to"], [14, "Muoversi in città: taxi, metro e indicazioni"], [15, "Ascoltare una lezione: seguire la struttura e prendere appunti"], [16, "Raccontare un viaggio: i verbi irregolari al passato"], [17, "Confrontare e scegliere: un hotel, un corso, un appartamento"], [18, "Lavoro di gruppo: proporre idee e dissentire con gentilezza"], [19, "Le tue esperienze: Have you ever…? e il Present Perfect"], [20, "Ripasso del modulo 2: parla di te per 2 minuti"]], "snd": [["could", "Potrei, potremmo. La l non si pronuncia: «kud». In mezzo alla frase è breve e debole.", "We could split the work.", "/wi kəd splɪt ðə wɝk/"], ["agree", "Essere d’accordo. L’accento è sulla seconda sillaba, con una i lunga: «e-GRII».", "I agree with you.", "/aɪ əˈɡri wɪð ju/"], ["What if we", "E se… Le parole si uniscono. Tra due vocali la t americana sembra una d veloce: «uadif ui».", "What if we start with a survey?", "/wʌɾ ɪf wi stɑrt wɪð ə ˈsɝveɪ/"], ["point, but", "Fai una piccola pausa dopo point e di’ but in modo leggero. Così suona più gentile.", "I see your point, but we don't have much time.", "/aɪ si jʊr pɔɪnt | bət wi doʊnt hæv mʌtʃ taɪm/"], ["let's", "È una sola parola breve che finisce in «ts». Non aggiungere una vocale alla fine.", "Let's vote on it.", "/lɛts voʊt ˈɑn ɪt/"]], "phr": [["Proporre un’idea", [["What if we start with a survey?", "wʌɾ ɪf wi stɑrt wɪð ə ˈsɝveɪ", "E se iniziassimo con un sondaggio?"], ["We could split the work.", "wi kəd splɪt ðə wɝk", "Potremmo dividerci il lavoro."], ["How about meeting on Tuesday?", "haʊ əˈbaʊt ˈmitɪŋ ɑn ˈtuzdeɪ", "Che ne dici di vederci martedì?"], ["Why don't we make a shared document?", "waɪ doʊnt wi meɪk ə ʃɛrd ˈdɑkjəmənt", "Perché non facciamo un documento condiviso?"], ["Let's keep it simple.", "lɛts kip ɪt ˈsɪmpəl", "Facciamo una cosa semplice."]]], ["Essere d’accordo", [["I agree with you.", "aɪ əˈɡri wɪð ju", "Sono d’accordo con te."], ["That's a great idea.", "ðæts ə ɡreɪt aɪˈdiə", "È un’ottima idea."], ["That makes sense.", "ðæt meɪks sɛns", "Ha senso."], ["That works for me.", "ðæt wɝks fər mi", "Per me va bene."], ["I was thinking the same thing.", "aɪ wəz ˈθɪŋkɪŋ ðə seɪm θɪŋ", "Stavo pensando la stessa cosa."]]], ["Dissentire con gentilezza", [["I see your point, but we don't have much time.", "aɪ si jʊr pɔɪnt bət wi doʊnt hæv mʌtʃ taɪm", "Capisco cosa intendi, ma non abbiamo molto tempo."], ["That's true, but it's a lot of work.", "ðæts tru bət ɪts ə lɑt əv wɝk", "È vero, ma è tanto lavoro."], ["I'm not sure about that.", "aɪm nɑt ʃʊr əˈbaʊt ðæt", "Non ne sono sicuro. (o sicura)"], ["I see it a little differently.", "aɪ si ɪt ə ˈlɪtəl ˈdɪfrəntli", "Io la vedo un po’ diversamente."], ["Could we try something else?", "kʊd wi traɪ ˈsʌmθɪŋ ɛls", "Potremmo provare qualcos’altro?"]]], ["Dividere il lavoro e decidere", [["What do you think?", "wʌt də ju θɪŋk", "Che ne pensi?"], ["Who wants to do the slides?", "hu wɑnts tə du ðə slaɪdz", "Chi vuole fare le slide?"], ["I can do the introduction.", "aɪ kən du ði ˌɪntrəˈdʌkʃən", "Io posso fare l’introduzione."], ["Let's vote on it.", "lɛts voʊt ˈɑn ɪt", "Mettiamolo ai voti."], ["Are we all on the same page?", "ɑr wi ɔl ɑn ðə seɪm peɪdʒ", "Siamo tutti d’accordo? (letteralmente: siamo tutti sulla stessa pagina?)"]]]], "dlg": [["a", "Compagno", "Okay, our presentation is next Friday. Any ideas?", "Allora, la nostra presentazione è venerdì prossimo. Idee?"], ["b", "Tu", "What if we start with a short survey?", "E se iniziassimo con un breve sondaggio?"], ["a", "Compagno", "I like it, but we only have one week.", "Mi piace, ma abbiamo solo una settimana."], ["b", "Tu", "I see your point, but five questions are enough.", "Capisco cosa intendi, ma cinque domande bastano."], ["a", "Compagno", "That's true. How about asking students in the library?", "È vero. Che ne dici di chiedere agli studenti in biblioteca?"], ["b", "Tu", "That makes sense. We could also put it online.", "Ha senso. Potremmo anche metterlo online."], ["a", "Compagno", "I'm not sure about that. A lot of people don't answer online surveys.", "Non ne sono sicuro. Molte persone non rispondono ai sondaggi online."], ["b", "Tu", "Okay, that's fair. Let's just go to the library.", "Ok, giusto. Andiamo semplicemente in biblioteca."], ["a", "Compagno", "Great. Who wants to do the slides?", "Ottimo. Chi vuole fare le slide?"], ["b", "Tu", "I can do them. Could you write the introduction?", "Posso farle io. Tu potresti scrivere l’introduzione?"]], "qz": [["Scegli: How about ___ on Tuesday?", ["meet", "meeting", "to meet"], 1], ["Scegli la frase corretta:", ["I agree with you.", "I am agree with you.", "I agree you."], 0], ["Scegli: Let's ___ on it.", ["voting", "to vote", "vote"], 2], ["L’idea del tuo compagno costa troppo. Qual è la risposta gentile?", ["You're wrong.", "I see your point, but it's too expensive.", "That's a bad idea."], 1], ["«That works for me» significa:", ["I work a lot.", "This is my job.", "This plan is good for me."], 2], ["Scegli: Why don't we ___ a shared document?", ["make", "making", "to make"], 0], ["«Are we all on the same page?» significa:", ["Do we all understand and agree?", "Are we all reading one book?", "Is the document open?"], 0], ["Scegli: What if we ___ with a survey?", ["starting", "start", "to start"], 1]], "audio": {"url": "../audio/lesson-18-88b1652e1851.mp3", "clips": {"We could split the work.": [0.0, 1.567], "I agree with you.": [1.787, 3.355], "What if we start with a survey?": [3.575, 5.816], "I see your point, but we don't have much time.": [6.036, 9.496], "Let's vote on it.": [9.716, 11.248], "How about meeting on Tuesday?": [11.468, 13.523], "Why don't we make a shared document?": [13.743, 16.089], "Let's keep it simple.": [16.309, 18.027], "That's a great idea.": [18.247, 19.977], "That makes sense.": [20.197, 21.66], "That works for me.": [21.88, 23.482], "I was thinking the same thing.": [23.702, 25.757], "That's true, but it's a lot of work.": [25.977, 28.706], "I'm not sure about that.": [28.926, 30.992], "I see it a little differently.": [31.212, 33.325], "Could we try something else?": [33.545, 35.775], "What do you think?": [35.995, 37.423], "Who wants to do the slides?": [37.643, 39.942], "I can do the introduction.": [40.162, 42.24], "Are we all on the same page?": [42.46, 44.875], "Okay, our presentation is next Friday. Any ideas?": [45.095, 49.333], "What if we start with a short survey?": [49.553, 52.06], "I like it, but we only have one week.": [52.28, 55.369], "I see your point, but five questions are enough.": [55.589, 59.327], "That's true. How about asking students in the library?": [59.547, 63.262], "That makes sense. We could also put it online.": [63.482, 66.699], "I'm not sure about that. A lot of people don't answer online surveys.": [66.919, 72.039], "Okay, that's fair. Let's just go to the library.": [72.259, 75.986], "Great. Who wants to do the slides?": [76.206, 78.899], "I can do them. Could you write the introduction?": [79.119, 82.149]}, "dialog": [45.095, 82.369], "error": "Impossibile riprodurre l’audio. Controlla la connessione e riprova."}, "t": {"listen": "Ascolta", "this_lesson": "questa lezione", "tr": ["/", "/"], "right": "Giusto!", "correct": "Risposta giusta: ", "answered": "{d} di {t} risposte.", "v_all": "Ottimo, tutto giusto! Puoi passare alla prossima lezione.", "v_good": "Brava/o! Ripassa le frasi in cui hai sbagliato.", "v_again": "Ripassa le frasi della lezione e rifai il quiz.", "mark": "Segna la lezione come fatta", "marked": "✓ Lezione fatta"}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
-$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
+// Learner's progress, kept in this browser only (localStorage), shared by all pages and languages.
+// {done:{lesson:day}, cards:{'English phrase':[box,dueDay]}, days:[day,...], today:[day,cardsFinished,newCardsSeen]}; day = local calendar day number.
+const progress = (() => {
+  const KEY = 'english-course-progress';
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  let memory = null; // used when the browser blocks storage
+  const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+  const read = () => {
+    let s = memory;
+    if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    s = obj(s);
+    return {...s, done: obj(s.done), cards: obj(s.cards), days: Array.isArray(s.days) ? s.days : [], today: Array.isArray(s.today) ? s.today : [0, 0, 0]};
+  };
+  const update = change => {
+    const s = read();
+    change(s);
+    try { localStorage.setItem(KEY, JSON.stringify(s)); memory = null; } catch (e) { memory = s; }
+  };
+  const addDay = s => { if (!s.days.includes(today())) s.days.push(today()); };
+  const streak = () => {
+    const days = new Set(read().days);
+    let d = today(), n = 0;
+    if (!days.has(d)) d--; // today is not over yet
+    while (days.has(d)) { n++; d--; }
+    return n;
+  };
+  const isDone = n => n in read().done;
+  // studied: the lesson was done now, so today counts for the streak (not when old lessons are just ticked in the list).
+  const setDone = (n, on, studied) => update(s => {
+    if (on) { s.done[n] ??= today(); if (studied) addDay(s); } else delete s.done[n];
+  });
+  return {today, read, update, addDay, streak, isDone, setDone};
+})();
+
+$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');
 $('phr').innerHTML=D.phr.map(g=>`<div class="grp">${esc(g[0])}</div><div class="grid">${g[1].map(p=>`<div class="ph">${btn(p[0])}<div><b>${esc(p[0])}</b><span class="tr">${esc(T.tr[0]+p[1]+T.tr[1])}</span>${note(p[2])}</div></div>`).join('')}</div>`).join('');
 $('dlg').innerHTML=D.dlg.map(d=>`<div class="line ${d[0]}">${btn(d[2])}<div class="bubble txt"><div class="who">${esc(d[1])}</div><b>${esc(d[2])}</b>${note(d[3])}</div></div>`).join('');
@@ -291,10 +355,11 @@ const claim = button => {
 const play = (range, button) => {
   const token = claim(button);
   if (!token) return;
-  const [begin,end] = range;
+  const [begin,end,file] = range; // file: only on the review page, where clips come from many lessons
   token.end = end;
   try {
-    if (!player.src) player.src = D.audio.url;
+    const src = file || D.audio.url;
+    if (player.getAttribute('src') !== src) player.src = src;
     player.currentTime = begin;
     Promise.resolve(player.play()).catch(() => fail(token));
   } catch { fail(token); }
@@ -323,14 +388,21 @@ document.addEventListener('click',e => {
   const b = e.target.closest('.say');
   if (!b) return;
   const t = b.dataset.say;
-  if (D.audio.url && Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
+  if (Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
   else speak([t],b,.85);
 });
-all.addEventListener('click',() => {
+all?.addEventListener('click',() => {
   if (D.audio.url && D.audio.dialog) play(D.audio.dialog,all);
   else speak([...document.querySelectorAll('#dlg .say')].map(b => b.dataset.say),all,.9);
 });
 
+// Lesson done: automatically after the last quiz question, or by hand with the button.
+const mark=$('mark');
+const showDone=()=>{const on=progress.isDone(D.n);mark.textContent=on?T.marked:T.mark;mark.setAttribute('aria-pressed',on);document.querySelectorAll('#route li').forEach(li=>li.classList.toggle('done',progress.isDone(li.dataset.lesson)))};
+mark.addEventListener('click',()=>{progress.setDone(D.n,!progress.isDone(D.n),true);showDone()});
+qEl.addEventListener('click',e=>{if(e.target.closest('button[data-q]')&&Object.keys(st.a).length===qz.length){progress.setDone(D.n,true,true);showDone()}});
+addEventListener('pageshow',showDone);
+showDone();
 }
 </script>
 </body>

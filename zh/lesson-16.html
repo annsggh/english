@@ -115,6 +115,35 @@ td b{color:var(--acc)}
 .next .lead{color:#c9c9c9}
 .next .gate{display:inline-block;background:var(--sign);color:#121212;font-weight:800;padding:6px 14px;border-radius:8px;margin-bottom:14px}
 .note{font-size:14px;color:var(--soft)}
+a.play{display:inline-flex;align-items:center;text-decoration:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0}
+.stats strong{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.stats span{font-size:15px}
+.slim{padding-block:clamp(18px,2.6vw,36px)}
+.flash{max-width:680px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);min-height:290px;display:flex;flex-direction:column;align-items:flex-start}
+.flash:focus{outline:0}
+.flash .meta{display:flex;justify-content:space-between;gap:12px;width:100%;font-size:14px;color:var(--soft);margin-bottom:18px}
+.flash .meta span:last-child{flex:none}
+.flash .ask{font-size:clamp(22px,4vw,28px);line-height:1.25;font-weight:800;margin-bottom:14px}
+.flash .hear{margin:4px auto 16px}.flash .hear .say{width:88px;height:88px}.flash .hear .say svg{width:40px;height:40px}
+.flash>.play{margin-top:auto;margin-bottom:0}
+.flash .ans{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:20px}
+.flash .ans b{display:block;font-size:clamp(20px,3.6vw,24px);line-height:1.3}
+.flash .ans .tr{color:var(--acc);font-size:16px}.flash .ans .ru{color:var(--soft);font-size:15px}
+.flash .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:auto}
+.flash .acts button{min-height:52px;border-radius:14px;font-weight:800;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.flash .acts .yes{background:var(--sign);border-color:var(--sign);color:#121212}
+.under{max-width:680px;margin:0 auto}.under .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin:14px 0 18px}
+.pick button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.3}
+.pick .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-weight:800}
+.pick [aria-pressed=true]{border-color:var(--ok)}.pick [aria-pressed=true] .n{background:#0a7a3d;color:#fff}
+.donebar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:24px}
+.donebar .play{margin:0}.donebar .play[aria-pressed=true]{background:#0a7a3d;color:#fff}
+.donebar a{color:var(--ink);font-weight:600;padding:10px 0}
+.route li.done .n{background:#0a7a3d}
+.home .done .num{background:#0a7a3d;color:#fff}
+.home .badge{display:block;color:var(--ok);font-size:14px;font-weight:600;margin-top:4px}
 @media(prefers-reduced-motion:no-preference){.say,.q .opts button{transition:background .15s,border-color .15s}}
 .route a{color:inherit;text-decoration:none}.route a:hover{text-decoration:underline}.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid #555;color:#fff;text-decoration:none}.pager a.go{background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800}.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.home a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--zone);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none}.home a:hover,.home a:focus-visible{outline:2px solid var(--ink)}.home .num{width:48px;height:48px;border-radius:50%;background:var(--sign);color:#121212;display:grid;place-items:center;font-weight:800;font-size:20px}.home b{display:block;font-size:19px;margin-bottom:4px}.home span.d{color:var(--soft);font-size:15px}.langbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:0 auto 12px}.langbar a,.langbar span{font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;border:1.5px solid #121212;color:#121212;text-decoration:none}.langbar span{background:#121212;color:var(--sign)}.langbar a:hover,.langbar a:focus-visible{background:rgba(0,0,0,.08)}</style>
 </head>
@@ -147,7 +176,7 @@ td b{color:var(--acc)}
 </header>
 
 <nav class="scroll" aria-label="本课内容">
-<a href="index.html">全部课程</a><a href="#sounds">发音</a><a href="#phrases">句子</a><a href="#grammar">一般过去时</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a>
+<a href="index.html">全部课程</a><a href="#sounds">发音</a><a href="#phrases">句子</a><a href="#grammar">一般过去时</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a><a href="review.html">复习</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -212,6 +241,7 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>课后作业</h2>
 <ol class="hw"><li><span>成对大声背出表格里的 10 个动词：<b>fly, flew; see, saw; buy, bought…</b> 然后遮住第二列，考考自己。</span></li><li><span>用 6 句话大声讲讲你最近的一次旅行：<b>Last month I flew to… On the first day… Then… After that… In the end… It was…</b></span></li><li><span>打开任何一次旅行的照片，选五张，每张说一句话：<b>I saw… I ate… I met…</b></span></li><li><span>大声朗读本课对话，两个角色都由你来说。</span></li></ol>
+<div class="donebar"><button class="play" id="mark" type="button" aria-pressed="false">标记本课为已完成</button><a href="review.html">复习句子 →</a></div>
 </div>
 </section>
 
@@ -226,13 +256,47 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 16, "route": [[11, "我的一天和日常习惯"], [12, "此刻：打电话和视频会议"], [13, "计划和约定：be going to"], [14, "城市出行：出租车、地铁和问路"], [15, "听懂大学课：抓住结构、做好笔记"], [16, "讲述一次旅行：过去时的不规则动词"], [17, "比较和选择：酒店、课程、公寓"], [18, "小组合作：提出想法，礼貌地表示不同意"], [19, "谈谈你的经历：Have you ever…? 和现在完成时"], [20, "第二单元复习：用两分钟介绍自己"]], "snd": [["bought", "buy（买）的过去式。字母 gh 不发音，元音读长一点，最后有一个轻轻的 t。thought 和 brought 也是这个音。", "I bought a small gift for my sister.", "/aɪ bɔt ə smɔl ɡɪft fər maɪ ˈsɪstər/"], ["flew", "fly（飞）的过去式。读音和 flu（流感）完全一样，要看句子来判断意思。", "We flew to Rome last month.", "/wi flu tə roʊm læst mʌnθ/"], ["walked, started", "词尾 -ed 有不同的读法。walked 里只读一个 /t/。在 t 和 d 后面要多读一个音节：start-id。", "We walked a lot, and then it started to rain.", "/wi wɔkt ə lɑt ənd ðɛn ɪt ˈstɑrtɪd tə reɪn/"], ["did you", "说得快时两个词连在一起：“didja”。问过去的事情时，你几乎总会听到它。", "Where did you stay?", "/wɛr ˈdɪdʒə steɪ/"], ["didn't", "最后的 t 几乎听不见。注意中间的 “dn”：它告诉你这句话是否定的。", "I didn't sleep on the plane.", "/aɪ ˈdɪdnt slip ɑn ðə pleɪn/"]], "phr": [["路上", [["We flew to Rome last month.", "wi flu tə roʊm læst mʌnθ", "上个月我们飞去了罗马。"], ["I left home at five in the morning.", "aɪ lɛft hoʊm ət faɪv ɪn ðə ˈmɔrnɪŋ", "我早上五点出的门。"], ["My flight got in at noon.", "maɪ flaɪt ɡɑt ˈɪn ət nun", "我的航班中午到的。"], ["The airline lost my suitcase.", "ði ˈɛrˌlaɪn lɔst maɪ ˈsutˌkeɪs", "航空公司弄丢了我的行李箱。"], ["We took a train to the city center.", "wi tʊk ə treɪn tə ðə ˈsɪti ˈsɛntər", "我们坐火车去了市中心。"]]], ["旅行中发生的事", [["We saw the Colosseum.", "wi sɔ ðə ˌkɑləˈsiəm", "我们看到了斗兽场。"], ["I ate pasta every day.", "aɪ eɪt ˈpɑstə ˈɛvri deɪ", "我每天都吃意大利面。"], ["I bought a small gift for my sister.", "aɪ bɔt ə smɔl ɡɪft fər maɪ ˈsɪstər", "我给姐姐买了一份小礼物。（sister 也可以指妹妹）"], ["I met some nice people.", "aɪ mɛt səm naɪs ˈpipəl", "我认识了一些很好的人。"], ["I spent too much money.", "aɪ spɛnt tu mʌtʃ ˈmʌni", "我花了太多钱。"]]], ["把故事串起来", [["On the first day, we got lost.", "ɑn ðə fɝst deɪ wi ɡɑt lɔst", "第一天，我们迷路了。"], ["Then it started to rain.", "ðɛn ɪt ˈstɑrtɪd tə reɪn", "然后开始下雨了。"], ["After that, we found a small café.", "ˈæftər ðæt wi faʊnd ə smɔl kæˈfeɪ", "之后，我们找到了一家小咖啡馆。"], ["In the end, everything was fine.", "ɪn ði ɛnd ˈɛvriˌθɪŋ wəz faɪn", "最后，一切都很顺利。"], ["It was the best part of the trip.", "ɪt wəz ðə bɛst pɑrt əv ðə trɪp", "那是旅行中最棒的部分。"]]], ["疑问和否定", [["How was your trip?", "haʊ wəz jʊr trɪp", "你的旅行怎么样？"], ["Where did you stay?", "wɛr ˈdɪdʒə steɪ", "你住在哪里？（问旅行时的住处）"], ["What did you do there?", "wʌt ˈdɪdʒə du ðɛr", "你在那里做了什么？"], ["Did you have a good time?", "ˈdɪdʒə hæv ə ɡʊd taɪm", "你玩得开心吗？"], ["I didn't sleep on the plane.", "aɪ ˈdɪdnt slip ɑn ðə pleɪn", "我在飞机上没睡觉。"], ["We didn't have enough time.", "wi ˈdɪdnt hæv ɪˈnʌf taɪm", "我们的时间不够。"]]]], "dlg": [["a", "朋友", "Hi! How was your trip to Rome?", "嗨！你的罗马之行怎么样？"], ["b", "你", "It was amazing! But my suitcase didn't come with me.", "太棒了！不过我的行李箱没跟我一起到。"], ["a", "朋友", "Oh no! What happened?", "哎呀！怎么回事？"], ["b", "你", "The airline lost it. I got it back two days later.", "航空公司把它弄丢了。两天后我才拿回来。"], ["a", "朋友", "What did you do without your clothes?", "没有衣服，你怎么办的？"], ["b", "你", "I bought a T-shirt and a toothbrush, and then I went to see the Colosseum!", "我买了一件 T 恤和一把牙刷，然后就去看斗兽场了！"], ["a", "朋友", "Good for you! Did you try the pasta?", "真有你的！你尝意大利面了吗？"], ["b", "你", "Of course! I ate pasta every day, and I met some nice people from Spain.", "当然！我每天都吃意大利面，还认识了一些很好的西班牙人。"], ["a", "朋友", "Did you take any pictures?", "你拍照了吗？"], ["b", "你", "I took about five hundred! Do you want to see them?", "拍了大概五百张！你想看吗？"]], "qz": [["请选择：We ___ to Rome last month.", ["fly", "flew", "flied"], 1], ["你想知道朋友旅行时住在哪里。选出正确的问句：", ["Where did you stay?", "Where did you stayed?", "Where you stayed?"], 0], ["选出正确的句子：", ["I didn't slept on the plane.", "I not slept on the plane.", "I didn't sleep on the plane."], 2], ["请选择：Yesterday I ___ a gift for my sister.", ["buyed", "buy", "bought"], 2], ["请选择：We got lost and it rained, but ___, everything was fine.", ["in the end", "for example", "first of all"], 0], ["哪个词里的 -ed 要多读一个音节？", ["walked", "started", "stayed"], 1], ["有人问你：“How was your trip?” 你说：", ["Yes, I did.", "It was amazing!", "I'm fine, thanks."], 1], ["请选择：___ you have a good time?", ["Did", "Were", "Was"], 0]], "audio": {"url": "../audio/lesson-16-caf1357d0257.mp3", "clips": {"I bought a small gift for my sister.": [0.0, 2.566], "We flew to Rome last month.": [2.786, 5.131], "We walked a lot, and then it started to rain.": [5.351, 8.59], "Where did you stay?": [8.81, 10.331], "I didn't sleep on the plane.": [10.551, 12.49], "I left home at five in the morning.": [12.71, 14.87], "My flight got in at noon.": [15.09, 16.959], "The airline lost my suitcase.": [17.179, 19.768], "We took a train to the city center.": [19.988, 22.194], "We saw the Colosseum.": [22.414, 24.168], "I ate pasta every day.": [24.388, 26.652], "I met some nice people.": [26.872, 29.02], "I spent too much money.": [29.24, 31.179], "On the first day, we got lost.": [31.399, 34.336], "Then it started to rain.": [34.556, 36.402], "After that, we found a small café.": [36.622, 39.606], "In the end, everything was fine.": [39.826, 42.38], "It was the best part of the trip.": [42.6, 44.586], "How was your trip?": [44.806, 46.199], "What did you do there?": [46.419, 47.951], "Did you have a good time?": [48.171, 49.867], "We didn't have enough time.": [50.087, 51.886], "Hi! How was your trip to Rome?": [52.106, 54.428], "It was amazing! But my suitcase didn't come with me.": [54.648, 58.468], "Oh no! What happened?": [58.688, 60.604], "The airline lost it. I got it back two days later.": [60.824, 64.574], "What did you do without your clothes?": [64.794, 67.186], "I bought a T-shirt and a toothbrush, and then I went to see the Colosseum!": [67.406, 72.352], "Good for you! Did you try the pasta?": [72.572, 75.161], "Of course! I ate pasta every day, and I met some nice people from Spain.": [75.381, 81.395], "Did you take any pictures?": [81.615, 83.461], "I took about five hundred! Do you want to see them?": [83.681, 87.025]}, "dialog": [52.106, 87.245], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。"}},T=D.t;
+const D={"n": 16, "route": [[11, "我的一天和日常习惯"], [12, "此刻：打电话和视频会议"], [13, "计划和约定：be going to"], [14, "城市出行：出租车、地铁和问路"], [15, "听懂大学课：抓住结构、做好笔记"], [16, "讲述一次旅行：过去时的不规则动词"], [17, "比较和选择：酒店、课程、公寓"], [18, "小组合作：提出想法，礼貌地表示不同意"], [19, "谈谈你的经历：Have you ever…? 和现在完成时"], [20, "第二单元复习：用两分钟介绍自己"]], "snd": [["bought", "buy（买）的过去式。字母 gh 不发音，元音读长一点，最后有一个轻轻的 t。thought 和 brought 也是这个音。", "I bought a small gift for my sister.", "/aɪ bɔt ə smɔl ɡɪft fər maɪ ˈsɪstər/"], ["flew", "fly（飞）的过去式。读音和 flu（流感）完全一样，要看句子来判断意思。", "We flew to Rome last month.", "/wi flu tə roʊm læst mʌnθ/"], ["walked, started", "词尾 -ed 有不同的读法。walked 里只读一个 /t/。在 t 和 d 后面要多读一个音节：start-id。", "We walked a lot, and then it started to rain.", "/wi wɔkt ə lɑt ənd ðɛn ɪt ˈstɑrtɪd tə reɪn/"], ["did you", "说得快时两个词连在一起：“didja”。问过去的事情时，你几乎总会听到它。", "Where did you stay?", "/wɛr ˈdɪdʒə steɪ/"], ["didn't", "最后的 t 几乎听不见。注意中间的 “dn”：它告诉你这句话是否定的。", "I didn't sleep on the plane.", "/aɪ ˈdɪdnt slip ɑn ðə pleɪn/"]], "phr": [["路上", [["We flew to Rome last month.", "wi flu tə roʊm læst mʌnθ", "上个月我们飞去了罗马。"], ["I left home at five in the morning.", "aɪ lɛft hoʊm ət faɪv ɪn ðə ˈmɔrnɪŋ", "我早上五点出的门。"], ["My flight got in at noon.", "maɪ flaɪt ɡɑt ˈɪn ət nun", "我的航班中午到的。"], ["The airline lost my suitcase.", "ði ˈɛrˌlaɪn lɔst maɪ ˈsutˌkeɪs", "航空公司弄丢了我的行李箱。"], ["We took a train to the city center.", "wi tʊk ə treɪn tə ðə ˈsɪti ˈsɛntər", "我们坐火车去了市中心。"]]], ["旅行中发生的事", [["We saw the Colosseum.", "wi sɔ ðə ˌkɑləˈsiəm", "我们看到了斗兽场。"], ["I ate pasta every day.", "aɪ eɪt ˈpɑstə ˈɛvri deɪ", "我每天都吃意大利面。"], ["I bought a small gift for my sister.", "aɪ bɔt ə smɔl ɡɪft fər maɪ ˈsɪstər", "我给姐姐买了一份小礼物。（sister 也可以指妹妹）"], ["I met some nice people.", "aɪ mɛt səm naɪs ˈpipəl", "我认识了一些很好的人。"], ["I spent too much money.", "aɪ spɛnt tu mʌtʃ ˈmʌni", "我花了太多钱。"]]], ["把故事串起来", [["On the first day, we got lost.", "ɑn ðə fɝst deɪ wi ɡɑt lɔst", "第一天，我们迷路了。"], ["Then it started to rain.", "ðɛn ɪt ˈstɑrtɪd tə reɪn", "然后开始下雨了。"], ["After that, we found a small café.", "ˈæftər ðæt wi faʊnd ə smɔl kæˈfeɪ", "之后，我们找到了一家小咖啡馆。"], ["In the end, everything was fine.", "ɪn ði ɛnd ˈɛvriˌθɪŋ wəz faɪn", "最后，一切都很顺利。"], ["It was the best part of the trip.", "ɪt wəz ðə bɛst pɑrt əv ðə trɪp", "那是旅行中最棒的部分。"]]], ["疑问和否定", [["How was your trip?", "haʊ wəz jʊr trɪp", "你的旅行怎么样？"], ["Where did you stay?", "wɛr ˈdɪdʒə steɪ", "你住在哪里？（问旅行时的住处）"], ["What did you do there?", "wʌt ˈdɪdʒə du ðɛr", "你在那里做了什么？"], ["Did you have a good time?", "ˈdɪdʒə hæv ə ɡʊd taɪm", "你玩得开心吗？"], ["I didn't sleep on the plane.", "aɪ ˈdɪdnt slip ɑn ðə pleɪn", "我在飞机上没睡觉。"], ["We didn't have enough time.", "wi ˈdɪdnt hæv ɪˈnʌf taɪm", "我们的时间不够。"]]]], "dlg": [["a", "朋友", "Hi! How was your trip to Rome?", "嗨！你的罗马之行怎么样？"], ["b", "你", "It was amazing! But my suitcase didn't come with me.", "太棒了！不过我的行李箱没跟我一起到。"], ["a", "朋友", "Oh no! What happened?", "哎呀！怎么回事？"], ["b", "你", "The airline lost it. I got it back two days later.", "航空公司把它弄丢了。两天后我才拿回来。"], ["a", "朋友", "What did you do without your clothes?", "没有衣服，你怎么办的？"], ["b", "你", "I bought a T-shirt and a toothbrush, and then I went to see the Colosseum!", "我买了一件 T 恤和一把牙刷，然后就去看斗兽场了！"], ["a", "朋友", "Good for you! Did you try the pasta?", "真有你的！你尝意大利面了吗？"], ["b", "你", "Of course! I ate pasta every day, and I met some nice people from Spain.", "当然！我每天都吃意大利面，还认识了一些很好的西班牙人。"], ["a", "朋友", "Did you take any pictures?", "你拍照了吗？"], ["b", "你", "I took about five hundred! Do you want to see them?", "拍了大概五百张！你想看吗？"]], "qz": [["请选择：We ___ to Rome last month.", ["fly", "flew", "flied"], 1], ["你想知道朋友旅行时住在哪里。选出正确的问句：", ["Where did you stay?", "Where did you stayed?", "Where you stayed?"], 0], ["选出正确的句子：", ["I didn't slept on the plane.", "I not slept on the plane.", "I didn't sleep on the plane."], 2], ["请选择：Yesterday I ___ a gift for my sister.", ["buyed", "buy", "bought"], 2], ["请选择：We got lost and it rained, but ___, everything was fine.", ["in the end", "for example", "first of all"], 0], ["哪个词里的 -ed 要多读一个音节？", ["walked", "started", "stayed"], 1], ["有人问你：“How was your trip?” 你说：", ["Yes, I did.", "It was amazing!", "I'm fine, thanks."], 1], ["请选择：___ you have a good time?", ["Did", "Were", "Was"], 0]], "audio": {"url": "../audio/lesson-16-caf1357d0257.mp3", "clips": {"I bought a small gift for my sister.": [0.0, 2.566], "We flew to Rome last month.": [2.786, 5.131], "We walked a lot, and then it started to rain.": [5.351, 8.59], "Where did you stay?": [8.81, 10.331], "I didn't sleep on the plane.": [10.551, 12.49], "I left home at five in the morning.": [12.71, 14.87], "My flight got in at noon.": [15.09, 16.959], "The airline lost my suitcase.": [17.179, 19.768], "We took a train to the city center.": [19.988, 22.194], "We saw the Colosseum.": [22.414, 24.168], "I ate pasta every day.": [24.388, 26.652], "I met some nice people.": [26.872, 29.02], "I spent too much money.": [29.24, 31.179], "On the first day, we got lost.": [31.399, 34.336], "Then it started to rain.": [34.556, 36.402], "After that, we found a small café.": [36.622, 39.606], "In the end, everything was fine.": [39.826, 42.38], "It was the best part of the trip.": [42.6, 44.586], "How was your trip?": [44.806, 46.199], "What did you do there?": [46.419, 47.951], "Did you have a good time?": [48.171, 49.867], "We didn't have enough time.": [50.087, 51.886], "Hi! How was your trip to Rome?": [52.106, 54.428], "It was amazing! But my suitcase didn't come with me.": [54.648, 58.468], "Oh no! What happened?": [58.688, 60.604], "The airline lost it. I got it back two days later.": [60.824, 64.574], "What did you do without your clothes?": [64.794, 67.186], "I bought a T-shirt and a toothbrush, and then I went to see the Colosseum!": [67.406, 72.352], "Good for you! Did you try the pasta?": [72.572, 75.161], "Of course! I ate pasta every day, and I met some nice people from Spain.": [75.381, 81.395], "Did you take any pictures?": [81.615, 83.461], "I took about five hundred! Do you want to see them?": [83.681, 87.025]}, "dialog": [52.106, 87.245], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。", "mark": "标记本课为已完成", "marked": "✓ 本课已完成"}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
-$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
+// Learner's progress, kept in this browser only (localStorage), shared by all pages and languages.
+// {done:{lesson:day}, cards:{'English phrase':[box,dueDay]}, days:[day,...], today:[day,cardsFinished,newCardsSeen]}; day = local calendar day number.
+const progress = (() => {
+  const KEY = 'english-course-progress';
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  let memory = null; // used when the browser blocks storage
+  const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+  const read = () => {
+    let s = memory;
+    if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    s = obj(s);
+    return {...s, done: obj(s.done), cards: obj(s.cards), days: Array.isArray(s.days) ? s.days : [], today: Array.isArray(s.today) ? s.today : [0, 0, 0]};
+  };
+  const update = change => {
+    const s = read();
+    change(s);
+    try { localStorage.setItem(KEY, JSON.stringify(s)); memory = null; } catch (e) { memory = s; }
+  };
+  const addDay = s => { if (!s.days.includes(today())) s.days.push(today()); };
+  const streak = () => {
+    const days = new Set(read().days);
+    let d = today(), n = 0;
+    if (!days.has(d)) d--; // today is not over yet
+    while (days.has(d)) { n++; d--; }
+    return n;
+  };
+  const isDone = n => n in read().done;
+  // studied: the lesson was done now, so today counts for the streak (not when old lessons are just ticked in the list).
+  const setDone = (n, on, studied) => update(s => {
+    if (on) { s.done[n] ??= today(); if (studied) addDay(s); } else delete s.done[n];
+  });
+  return {today, read, update, addDay, streak, isDone, setDone};
+})();
+
+$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');
 $('phr').innerHTML=D.phr.map(g=>`<div class="grp">${esc(g[0])}</div><div class="grid">${g[1].map(p=>`<div class="ph">${btn(p[0])}<div><b>${esc(p[0])}</b><span class="tr">${esc(T.tr[0]+p[1]+T.tr[1])}</span>${note(p[2])}</div></div>`).join('')}</div>`).join('');
 $('dlg').innerHTML=D.dlg.map(d=>`<div class="line ${d[0]}">${btn(d[2])}<div class="bubble txt"><div class="who">${esc(d[1])}</div><b>${esc(d[2])}</b>${note(d[3])}</div></div>`).join('');
@@ -291,10 +355,11 @@ const claim = button => {
 const play = (range, button) => {
   const token = claim(button);
   if (!token) return;
-  const [begin,end] = range;
+  const [begin,end,file] = range; // file: only on the review page, where clips come from many lessons
   token.end = end;
   try {
-    if (!player.src) player.src = D.audio.url;
+    const src = file || D.audio.url;
+    if (player.getAttribute('src') !== src) player.src = src;
     player.currentTime = begin;
     Promise.resolve(player.play()).catch(() => fail(token));
   } catch { fail(token); }
@@ -323,14 +388,21 @@ document.addEventListener('click',e => {
   const b = e.target.closest('.say');
   if (!b) return;
   const t = b.dataset.say;
-  if (D.audio.url && Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
+  if (Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
   else speak([t],b,.85);
 });
-all.addEventListener('click',() => {
+all?.addEventListener('click',() => {
   if (D.audio.url && D.audio.dialog) play(D.audio.dialog,all);
   else speak([...document.querySelectorAll('#dlg .say')].map(b => b.dataset.say),all,.9);
 });
 
+// Lesson done: automatically after the last quiz question, or by hand with the button.
+const mark=$('mark');
+const showDone=()=>{const on=progress.isDone(D.n);mark.textContent=on?T.marked:T.mark;mark.setAttribute('aria-pressed',on);document.querySelectorAll('#route li').forEach(li=>li.classList.toggle('done',progress.isDone(li.dataset.lesson)))};
+mark.addEventListener('click',()=>{progress.setDone(D.n,!progress.isDone(D.n),true);showDone()});
+qEl.addEventListener('click',e=>{if(e.target.closest('button[data-q]')&&Object.keys(st.a).length===qz.length){progress.setDone(D.n,true,true);showDone()}});
+addEventListener('pageshow',showDone);
+showDone();
 }
 </script>
 </body>

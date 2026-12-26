@@ -116,6 +116,35 @@ td b{color:var(--acc)}
 .next .lead{color:#c9c9c9}
 .next .gate{display:inline-block;background:var(--sign);color:#121212;font-weight:800;padding:6px 14px;border-radius:8px;margin-bottom:14px}
 .note{font-size:14px;color:var(--soft)}
+a.play{display:inline-flex;align-items:center;text-decoration:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0}
+.stats strong{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.stats span{font-size:15px}
+.slim{padding-block:clamp(18px,2.6vw,36px)}
+.flash{max-width:680px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);min-height:290px;display:flex;flex-direction:column;align-items:flex-start}
+.flash:focus{outline:0}
+.flash .meta{display:flex;justify-content:space-between;gap:12px;width:100%;font-size:14px;color:var(--soft);margin-bottom:18px}
+.flash .meta span:last-child{flex:none}
+.flash .ask{font-size:clamp(22px,4vw,28px);line-height:1.25;font-weight:800;margin-bottom:14px}
+.flash .hear{margin:4px auto 16px}.flash .hear .say{width:88px;height:88px}.flash .hear .say svg{width:40px;height:40px}
+.flash>.play{margin-top:auto;margin-bottom:0}
+.flash .ans{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:20px}
+.flash .ans b{display:block;font-size:clamp(20px,3.6vw,24px);line-height:1.3}
+.flash .ans .tr{color:var(--acc);font-size:16px}.flash .ans .ru{color:var(--soft);font-size:15px}
+.flash .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:auto}
+.flash .acts button{min-height:52px;border-radius:14px;font-weight:800;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.flash .acts .yes{background:var(--sign);border-color:var(--sign);color:#121212}
+.under{max-width:680px;margin:0 auto}.under .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin:14px 0 18px}
+.pick button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.3}
+.pick .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-weight:800}
+.pick [aria-pressed=true]{border-color:var(--ok)}.pick [aria-pressed=true] .n{background:#0a7a3d;color:#fff}
+.donebar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:24px}
+.donebar .play{margin:0}.donebar .play[aria-pressed=true]{background:#0a7a3d;color:#fff}
+.donebar a{color:var(--ink);font-weight:600;padding:10px 0}
+.route li.done .n{background:#0a7a3d}
+.home .done .num{background:#0a7a3d;color:#fff}
+.home .badge{display:block;color:var(--ok);font-size:14px;font-weight:600;margin-top:4px}
 @media(prefers-reduced-motion:no-preference){.say,.q .opts button{transition:background .15s,border-color .15s}}
 .route a{color:inherit;text-decoration:none}.route a:hover{text-decoration:underline}.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid #555;color:#fff;text-decoration:none}.pager a.go{background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800}.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.home a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--zone);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none}.home a:hover,.home a:focus-visible{outline:2px solid var(--ink)}.home .num{width:48px;height:48px;border-radius:50%;background:var(--sign);color:#121212;display:grid;place-items:center;font-weight:800;font-size:20px}.home b{display:block;font-size:19px;margin-bottom:4px}.home span.d{color:var(--soft);font-size:15px}.langbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:0 auto 12px}.langbar a,.langbar span{font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;border:1.5px solid #121212;color:#121212;text-decoration:none}.langbar span{background:#121212;color:var(--sign)}.langbar a:hover,.langbar a:focus-visible{background:rgba(0,0,0,.08)}</style>
 </head>
@@ -147,6 +176,15 @@ td b{color:var(--acc)}
 </div>
 </div>
 </header>
+<section class="band zone" id="review">
+<div class="in">
+<h2>Repaso: 5 minutos al día</h2>
+<p class="lead">Tarjetas con frases de las lecciones que ya has hecho, con audio. Las difíciles vuelven más a menudo.</p>
+<div class="stats"><div><strong id="stStreak">0</strong><span>Días seguidos</span></div><div><strong id="stDone">0/20</strong><span>Lecciones hechas</span></div></div>
+<p id="todayDone" hidden>✓ Hoy ya has estudiado. ¡Sigue así!</p>
+<a class="play" href="review.html">Empezar el repaso →</a>
+</div>
+</section>
 <section class="band next" id="game">
 <div class="in">
 <span class="gate">Juego</span>
@@ -159,7 +197,7 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Lecciones del curso</h2>
 <p>Cada lección tiene: sonidos o un esquema clave, frases con audio y AFI, gramática en una tabla, un diálogo, un test y una tarea.</p>
-<h3 style="margin:22px 0 10px">Módulo 1: lo básico</h3><div class="home"><a href="lesson-01.html"><span class="num">1</span><span><b>Saludos y presentaciones</b><span class="d">Saluda, preséntate y da las gracias. Cinco sonidos difíciles del inglés y el verbo to be.</span></span></a><a href="lesson-02.html"><span class="num">2</span><span><b>Números, precios, hora y fechas</b><span class="d">Cuenta hasta 100, pregunta precios y la hora, di fechas y plazos de entrega.</span></span></a><a href="lesson-03.html"><span class="num">3</span><span><b>Sobre mí: estudios y trabajo</b><span class="d">Di a qué te dedicas y qué estudias. Verbos en presente.</span></span></a><a href="lesson-04.html"><span class="num">4</span><span><b>En el aeropuerto y de camino</b><span class="d">Facturación, control de pasaportes, puerta de embarque, taxis y transporte público.</span></span></a><a href="lesson-05.html"><span class="num">5</span><span><b>En clase: preguntas al profesor</b><span class="d">Pide que repitan, haz preguntas, da tu opinión y concierta una cita con tu profesor.</span></span></a><a href="lesson-06.html"><span class="num">6</span><span><b>Hoteles y pisos</b><span class="d">Registrarse y dejar el hotel, pedir cosas, problemas en la habitación, alquilar un piso.</span></span></a><a href="lesson-07.html"><span class="num">7</span><span><b>Small talk con compañeros de clase y de trabajo</b><span class="d">Charla ligera: empezarla, mantenerla, hablar del fin de semana y terminarla con educación.</span></span></a><a href="lesson-08.html"><span class="num">8</span><span><b>Correos y mensajes para estudiar y trabajar</b><span class="d">Escribe un correo a un profesor o a un compañero de trabajo: saludo, petición, adjunto, firma. Y mensajes cortos.</span></span></a><a href="lesson-09.html"><span class="num">9</span><span><b>Cafeterías, tiendas y dinero</b><span class="d">Pide comida, pide la cuenta, pruébate ropa, paga y devuelve una compra.</span></span></a><a href="lesson-10.html"><span class="num">10</span><span><b>Ayuda, salud y problemas</b><span class="d">Emergencias, médico y farmacia, un pasaporte perdido. Frases que conviene saber antes de necesitarlas.</span></span></a></div><h3 style="margin:22px 0 10px">Módulo 2: hacia el B1</h3><div class="home"><a href="lesson-11.html"><span class="num">11</span><span><b>Mi día y mis hábitos</b><span class="d">Habla de tu día normal: el Present Simple completo, he/she + -s, do/does y always, usually, never.</span></span></a><a href="lesson-12.html"><span class="num">12</span><span><b>Ahora mismo: llamadas y videollamadas</b><span class="d">Present Continuous: lo que pasa en este momento. Frases para llamadas y Zoom: Can you hear me? You're on mute.</span></span></a><a href="lesson-13.html"><span class="num">13</span><span><b>Planes y citas: be going to</b><span class="d">Cómo hablar de planes (I'm going to…) y de citas acordadas (I'm meeting my advisor on Monday), y cómo pedir hora en las office hours.</span></span></a><a href="lesson-14.html"><span class="num">14</span><span><b>Moverse por la ciudad: taxi, metro y direcciones</b><span class="d">Cómo preguntar por una dirección, entender la respuesta, hacer transbordo en el metro y decirle al conductor de Uber dónde parar. Preposiciones de lugar y movimiento.</span></span></a><a href="lesson-15.html"><span class="num">15</span><span><b>Escuchar una clase: seguir la estructura y tomar apuntes</b><span class="d">Palabras que te indican hacia dónde va la clase: First of all, In contrast, To sum up. Además, apuntes rápidos y preguntas para cuando te pierdes algo.</span></span></a><a href="lesson-16.html"><span class="num">16</span><span><b>Contar un viaje: verbos irregulares en pasado</b><span class="d">Cómo decir adónde volaste, qué viste y qué salió mal: flew, saw, bought, lost. Además, preguntas con did y las palabras que unen una historia.</span></span></a><a href="lesson-17.html"><span class="num">17</span><span><b>Comparar y elegir: un hotel, un curso, un apartamento</b><span class="d">Cómo decir qué es más barato, más cómodo o lo mejor: cheaper than, more comfortable, the best. Elige hotel, curso y apartamento y explica por qué.</span></span></a><a href="lesson-18.html"><span class="num">18</span><span><b>Trabajo en grupo: proponer ideas y no estar de acuerdo con educación</b><span class="d">Cómo proponer una idea, estar de acuerdo y llevar la contraria con amabilidad: What if we…, That makes sense, I see your point, but… Prepara un proyecto en grupo.</span></span></a><a href="lesson-19.html"><span class="num">19</span><span><b>Tu experiencia: Have you ever…? y el Present Perfect</b><span class="d">Cómo preguntar y hablar de experiencias: Have you ever been to Japan? I've never tried it, I haven't finished yet. Cuándo se dice have been y cuándo went.</span></span></a><a href="lesson-20.html"><span class="num">20</span><span><b>Repaso del módulo 2: habla de ti durante 2 minutos</b><span class="d">Une todo el módulo 2 en una breve charla sobre ti: tu día habitual, tu vida ahora, tu pasado, tu experiencia y tus planes. Y también qué decir cuando olvidas una palabra.</span></span></a></div>
+<h3 style="margin:22px 0 10px">Módulo 1: lo básico</h3><div class="home"><a href="lesson-01.html" data-lesson="1"><span class="num">1</span><span><b>Saludos y presentaciones</b><span class="d">Saluda, preséntate y da las gracias. Cinco sonidos difíciles del inglés y el verbo to be.</span></span></a><a href="lesson-02.html" data-lesson="2"><span class="num">2</span><span><b>Números, precios, hora y fechas</b><span class="d">Cuenta hasta 100, pregunta precios y la hora, di fechas y plazos de entrega.</span></span></a><a href="lesson-03.html" data-lesson="3"><span class="num">3</span><span><b>Sobre mí: estudios y trabajo</b><span class="d">Di a qué te dedicas y qué estudias. Verbos en presente.</span></span></a><a href="lesson-04.html" data-lesson="4"><span class="num">4</span><span><b>En el aeropuerto y de camino</b><span class="d">Facturación, control de pasaportes, puerta de embarque, taxis y transporte público.</span></span></a><a href="lesson-05.html" data-lesson="5"><span class="num">5</span><span><b>En clase: preguntas al profesor</b><span class="d">Pide que repitan, haz preguntas, da tu opinión y concierta una cita con tu profesor.</span></span></a><a href="lesson-06.html" data-lesson="6"><span class="num">6</span><span><b>Hoteles y pisos</b><span class="d">Registrarse y dejar el hotel, pedir cosas, problemas en la habitación, alquilar un piso.</span></span></a><a href="lesson-07.html" data-lesson="7"><span class="num">7</span><span><b>Small talk con compañeros de clase y de trabajo</b><span class="d">Charla ligera: empezarla, mantenerla, hablar del fin de semana y terminarla con educación.</span></span></a><a href="lesson-08.html" data-lesson="8"><span class="num">8</span><span><b>Correos y mensajes para estudiar y trabajar</b><span class="d">Escribe un correo a un profesor o a un compañero de trabajo: saludo, petición, adjunto, firma. Y mensajes cortos.</span></span></a><a href="lesson-09.html" data-lesson="9"><span class="num">9</span><span><b>Cafeterías, tiendas y dinero</b><span class="d">Pide comida, pide la cuenta, pruébate ropa, paga y devuelve una compra.</span></span></a><a href="lesson-10.html" data-lesson="10"><span class="num">10</span><span><b>Ayuda, salud y problemas</b><span class="d">Emergencias, médico y farmacia, un pasaporte perdido. Frases que conviene saber antes de necesitarlas.</span></span></a></div><h3 style="margin:22px 0 10px">Módulo 2: hacia el B1</h3><div class="home"><a href="lesson-11.html" data-lesson="11"><span class="num">11</span><span><b>Mi día y mis hábitos</b><span class="d">Habla de tu día normal: el Present Simple completo, he/she + -s, do/does y always, usually, never.</span></span></a><a href="lesson-12.html" data-lesson="12"><span class="num">12</span><span><b>Ahora mismo: llamadas y videollamadas</b><span class="d">Present Continuous: lo que pasa en este momento. Frases para llamadas y Zoom: Can you hear me? You're on mute.</span></span></a><a href="lesson-13.html" data-lesson="13"><span class="num">13</span><span><b>Planes y citas: be going to</b><span class="d">Cómo hablar de planes (I'm going to…) y de citas acordadas (I'm meeting my advisor on Monday), y cómo pedir hora en las office hours.</span></span></a><a href="lesson-14.html" data-lesson="14"><span class="num">14</span><span><b>Moverse por la ciudad: taxi, metro y direcciones</b><span class="d">Cómo preguntar por una dirección, entender la respuesta, hacer transbordo en el metro y decirle al conductor de Uber dónde parar. Preposiciones de lugar y movimiento.</span></span></a><a href="lesson-15.html" data-lesson="15"><span class="num">15</span><span><b>Escuchar una clase: seguir la estructura y tomar apuntes</b><span class="d">Palabras que te indican hacia dónde va la clase: First of all, In contrast, To sum up. Además, apuntes rápidos y preguntas para cuando te pierdes algo.</span></span></a><a href="lesson-16.html" data-lesson="16"><span class="num">16</span><span><b>Contar un viaje: verbos irregulares en pasado</b><span class="d">Cómo decir adónde volaste, qué viste y qué salió mal: flew, saw, bought, lost. Además, preguntas con did y las palabras que unen una historia.</span></span></a><a href="lesson-17.html" data-lesson="17"><span class="num">17</span><span><b>Comparar y elegir: un hotel, un curso, un apartamento</b><span class="d">Cómo decir qué es más barato, más cómodo o lo mejor: cheaper than, more comfortable, the best. Elige hotel, curso y apartamento y explica por qué.</span></span></a><a href="lesson-18.html" data-lesson="18"><span class="num">18</span><span><b>Trabajo en grupo: proponer ideas y no estar de acuerdo con educación</b><span class="d">Cómo proponer una idea, estar de acuerdo y llevar la contraria con amabilidad: What if we…, That makes sense, I see your point, but… Prepara un proyecto en grupo.</span></span></a><a href="lesson-19.html" data-lesson="19"><span class="num">19</span><span><b>Tu experiencia: Have you ever…? y el Present Perfect</b><span class="d">Cómo preguntar y hablar de experiencias: Have you ever been to Japan? I've never tried it, I haven't finished yet. Cuándo se dice have been y cuándo went.</span></span></a><a href="lesson-20.html" data-lesson="20"><span class="num">20</span><span><b>Repaso del módulo 2: habla de ti durante 2 minutos</b><span class="d">Une todo el módulo 2 en una breve charla sobre ti: tu día habitual, tu vida ahora, tu pasado, tu experiencia y tus planes. Y también qué decir cuando olvidas una palabra.</span></span></a></div>
 </div>
 </section>
 <section class="band next">
@@ -170,5 +208,59 @@ td b{color:var(--acc)}
 <div class="pager"><a class="go" href="lesson-20.html">Abrir la lección 20 →</a></div>
 </div>
 </section>
+<script>
+{
+// Learner's progress, kept in this browser only (localStorage), shared by all pages and languages.
+// {done:{lesson:day}, cards:{'English phrase':[box,dueDay]}, days:[day,...], today:[day,cardsFinished,newCardsSeen]}; day = local calendar day number.
+const progress = (() => {
+  const KEY = 'english-course-progress';
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  let memory = null; // used when the browser blocks storage
+  const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+  const read = () => {
+    let s = memory;
+    if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    s = obj(s);
+    return {...s, done: obj(s.done), cards: obj(s.cards), days: Array.isArray(s.days) ? s.days : [], today: Array.isArray(s.today) ? s.today : [0, 0, 0]};
+  };
+  const update = change => {
+    const s = read();
+    change(s);
+    try { localStorage.setItem(KEY, JSON.stringify(s)); memory = null; } catch (e) { memory = s; }
+  };
+  const addDay = s => { if (!s.days.includes(today())) s.days.push(today()); };
+  const streak = () => {
+    const days = new Set(read().days);
+    let d = today(), n = 0;
+    if (!days.has(d)) d--; // today is not over yet
+    while (days.has(d)) { n++; d--; }
+    return n;
+  };
+  const isDone = n => n in read().done;
+  // studied: the lesson was done now, so today counts for the streak (not when old lessons are just ticked in the list).
+  const setDone = (n, on, studied) => update(s => {
+    if (on) { s.done[n] ??= today(); if (studied) addDay(s); } else delete s.done[n];
+  });
+  return {today, read, update, addDay, streak, isDone, setDone};
+})();
+
+const show = () => {
+  const cards = [...document.querySelectorAll('.home a[data-lesson]')];
+  let done = 0;
+  for (const a of cards) {
+    const on = progress.isDone(a.dataset.lesson);
+    if (on) done++;
+    a.classList.toggle('done', on);
+    a.querySelector('.badge')?.remove();
+    if (on) a.lastElementChild.insertAdjacentHTML('beforeend', '<span class="badge"></span>'), a.querySelector('.badge').textContent = "✓ Hecha";
+  }
+  document.getElementById('stStreak').textContent = progress.streak();
+  document.getElementById('stDone').textContent = done + '/' + cards.length;
+  document.getElementById('todayDone').hidden = !progress.read().days.includes(progress.today());
+};
+addEventListener('pageshow', show);
+show();
+}
+</script>
 </body>
 </html>

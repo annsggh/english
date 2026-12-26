@@ -115,6 +115,35 @@ td b{color:var(--acc)}
 .next .lead{color:#c9c9c9}
 .next .gate{display:inline-block;background:var(--sign);color:#121212;font-weight:800;padding:6px 14px;border-radius:8px;margin-bottom:14px}
 .note{font-size:14px;color:var(--soft)}
+a.play{display:inline-flex;align-items:center;text-decoration:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0}
+.stats strong{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.stats span{font-size:15px}
+.slim{padding-block:clamp(18px,2.6vw,36px)}
+.flash{max-width:680px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);min-height:290px;display:flex;flex-direction:column;align-items:flex-start}
+.flash:focus{outline:0}
+.flash .meta{display:flex;justify-content:space-between;gap:12px;width:100%;font-size:14px;color:var(--soft);margin-bottom:18px}
+.flash .meta span:last-child{flex:none}
+.flash .ask{font-size:clamp(22px,4vw,28px);line-height:1.25;font-weight:800;margin-bottom:14px}
+.flash .hear{margin:4px auto 16px}.flash .hear .say{width:88px;height:88px}.flash .hear .say svg{width:40px;height:40px}
+.flash>.play{margin-top:auto;margin-bottom:0}
+.flash .ans{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:20px}
+.flash .ans b{display:block;font-size:clamp(20px,3.6vw,24px);line-height:1.3}
+.flash .ans .tr{color:var(--acc);font-size:16px}.flash .ans .ru{color:var(--soft);font-size:15px}
+.flash .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:auto}
+.flash .acts button{min-height:52px;border-radius:14px;font-weight:800;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.flash .acts .yes{background:var(--sign);border-color:var(--sign);color:#121212}
+.under{max-width:680px;margin:0 auto}.under .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin:14px 0 18px}
+.pick button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.3}
+.pick .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-weight:800}
+.pick [aria-pressed=true]{border-color:var(--ok)}.pick [aria-pressed=true] .n{background:#0a7a3d;color:#fff}
+.donebar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:24px}
+.donebar .play{margin:0}.donebar .play[aria-pressed=true]{background:#0a7a3d;color:#fff}
+.donebar a{color:var(--ink);font-weight:600;padding:10px 0}
+.route li.done .n{background:#0a7a3d}
+.home .done .num{background:#0a7a3d;color:#fff}
+.home .badge{display:block;color:var(--ok);font-size:14px;font-weight:600;margin-top:4px}
 @media(prefers-reduced-motion:no-preference){.say,.q .opts button{transition:background .15s,border-color .15s}}
 .route a{color:inherit;text-decoration:none}.route a:hover{text-decoration:underline}.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid #555;color:#fff;text-decoration:none}.pager a.go{background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800}.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.home a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--zone);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none}.home a:hover,.home a:focus-visible{outline:2px solid var(--ink)}.home .num{width:48px;height:48px;border-radius:50%;background:var(--sign);color:#121212;display:grid;place-items:center;font-weight:800;font-size:20px}.home b{display:block;font-size:19px;margin-bottom:4px}.home span.d{color:var(--soft);font-size:15px}.langbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:0 auto 12px}.langbar a,.langbar span{font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;border:1.5px solid #121212;color:#121212;text-decoration:none}.langbar span{background:#121212;color:var(--sign)}.langbar a:hover,.langbar a:focus-visible{background:rgba(0,0,0,.08)}</style>
 </head>
@@ -147,7 +176,7 @@ td b{color:var(--acc)}
 </header>
 
 <nav class="scroll" aria-label="Разделы урока">
-<a href="index.html">Все уроки</a><a href="#sounds">Произношение</a><a href="#phrases">Фразы</a><a href="#grammar">Как предложить</a><a href="#dialog">Диалог</a><a href="#quiz">Тест</a><a href="#homework">Задание</a><a href="#next">Дальше</a>
+<a href="index.html">Все уроки</a><a href="#sounds">Произношение</a><a href="#phrases">Фразы</a><a href="#grammar">Как предложить</a><a href="#dialog">Диалог</a><a href="#quiz">Тест</a><a href="#homework">Задание</a><a href="#next">Дальше</a><a href="review.html">Повторение</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -212,6 +241,7 @@ td b{color:var(--acc)}
 <div class="in">
 <h2>Задание до следующего урока</h2>
 <ol class="hw"><li><span>Представь, что вы с друзьями планируете поездку. Предложи 5 идей вслух, каждый раз начиная по-новому: <b>Let's… We could… Why don't we… What if we… How about …ing…</b></span></li><li><span>Возрази вежливо на три идеи: <b>Let's meet at 6 a.m.</b>, <b>Let's do it all tonight</b>, <b>Let's take a taxi to another city</b>. Начинай с <b>I see your point, but…</b> или <b>That's true, but…</b></span></li><li><span>Прочитай вслух диалог урока за обе роли. Потом замени опрос на свою идею.</span></li><li><span>Сегодня скажи хотя бы раз по-английски, даже себе: <b>That makes sense.</b></span></li></ol>
+<div class="donebar"><button class="play" id="mark" type="button" aria-pressed="false">Отметить урок пройденным</button><a href="review.html">Повторить фразы →</a></div>
 </div>
 </section>
 
@@ -226,13 +256,47 @@ td b{color:var(--acc)}
 
 <script>
 {
-const D={"n": 18, "route": [[11, "Мой день и привычки"], [12, "Прямо сейчас: звонки и видеосвязь"], [13, "Планы и договорённости: be going to"], [14, "Транспорт в городе: такси, метро и дорога"], [15, "Лекция на слух: как понять структуру и вести конспект"], [16, "Рассказ о поездке: неправильные глаголы в прошедшем времени"], [17, "Сравнения: выбрать отель, курс и квартиру"], [18, "Работа в группе: предложить идею и вежливо поспорить"], [19, "Мой опыт: Have you ever…? и Present Perfect"], [20, "Повторение модуля 2: рассказ о себе на 2 минуты"]], "snd": [["could", "Мог бы, могли бы. Буква l не читается: «куд». В середине фразы слово короткое и тихое.", "We could split the work.", "(уи куд сплит зэ уёрк)"], ["agree", "Соглашаться. Ударение на втором слоге, «и» долгое: «эгрии».", "I agree with you.", "(ай эгри уиз ю)"], ["What if we", "А что, если мы. Три слова сливаются в одно: «уадифуи». Звук t между гласными у американцев похож на быстрое «д».", "What if we start with a survey?", "(уадиф уи старт уиз э сёрвэй)"], ["point, but", "После point сделай маленькую паузу, а but скажи легко. Так возражение звучит мягче.", "I see your point, but we don't have much time.", "(ай си ёр пойнт, бат уи доунт хэв мач тайм)"], ["let's", "Давай, давайте. Одно короткое слово со звуками «тс» в конце: «лэтс».", "Let's vote on it.", "(лэтс воут он ит)"]], "phr": [["Предложить идею", [["What if we start with a survey?", "уадиф уи старт уиз э сёрвэй", "А что, если начать с опроса?"], ["We could split the work.", "уи куд сплит зэ уёрк", "Мы могли бы разделить работу."], ["How about meeting on Tuesday?", "хау эбаут митинг он тьюздэй", "Как насчёт встретиться во вторник?"], ["Why don't we make a shared document?", "уай доунт уи мэйк э шэрд докьюмэнт", "Давайте сделаем общий документ?"], ["Let's keep it simple.", "лэтс кип ит симпл", "Давайте не усложнять."]]], ["Согласиться", [["I agree with you.", "ай эгри уиз ю", "Я с тобой согласна."], ["That's a great idea.", "зэтс э грэйт айдиэ", "Отличная идея."], ["That makes sense.", "зэт мэйкс сэнс", "Логично. Звучит разумно."], ["That works for me.", "зэт уёркс фор ми", "Мне подходит."], ["I was thinking the same thing.", "ай уоз синкинг зэ сэйм синг", "Я думала о том же."]]], ["Вежливо не согласиться", [["I see your point, but we don't have much time.", "ай си ёр пойнт, бат уи доунт хэв мач тайм", "Я понимаю твою мысль, но у нас мало времени."], ["That's true, but it's a lot of work.", "зэтс тру, бат итс э лот эв уёрк", "Это правда, но работы будет много."], ["I'm not sure about that.", "айм нот шур эбаут зэт", "Я в этом не уверена."], ["I see it a little differently.", "ай си ит э литл дифрэнтли", "Я вижу это немного по-другому."], ["Could we try something else?", "куд уи трай самсинг элс", "Может, попробуем что-то другое?"]]], ["Разделить работу и решить", [["What do you think?", "уот ду ю синк", "Что ты думаешь? Что вы думаете?"], ["Who wants to do the slides?", "ху уонтс ту ду зэ слайдз", "Кто хочет сделать слайды?"], ["I can do the introduction.", "ай кэн ду зи интрэдакшн", "Я могу сделать вступление."], ["Let's vote on it.", "лэтс воут он ит", "Давайте проголосуем."], ["Are we all on the same page?", "а уи ол он зэ сэйм пэйдж", "Мы все друг друга поняли? (буквально: мы все на одной странице?)"]]]], "dlg": [["a", "Одногруппник", "Okay, our presentation is next Friday. Any ideas?", "Так, презентация в следующую пятницу. Есть идеи?"], ["b", "Ты", "What if we start with a short survey?", "А что, если начать с короткого опроса?"], ["a", "Одногруппник", "I like it, but we only have one week.", "Мне нравится, но у нас всего неделя."], ["b", "Ты", "I see your point, but five questions are enough.", "Я понимаю, о чём ты, но пяти вопросов достаточно."], ["a", "Одногруппник", "That's true. How about asking students in the library?", "Это правда. Как насчёт опросить студентов в библиотеке?"], ["b", "Ты", "That makes sense. We could also put it online.", "Логично. Ещё мы могли бы выложить его в интернет."], ["a", "Одногруппник", "I'm not sure about that. A lot of people don't answer online surveys.", "Я в этом не уверен. Многие не отвечают на онлайн-опросы."], ["b", "Ты", "Okay, that's fair. Let's just go to the library.", "Хорошо, справедливо. Давай просто пойдём в библиотеку."], ["a", "Одногруппник", "Great. Who wants to do the slides?", "Отлично. Кто хочет сделать слайды?"], ["b", "Ты", "I can do them. Could you write the introduction?", "Я могу. А ты напишешь вступление?"]], "qz": [["How about ___ on Tuesday?", ["meet", "meeting", "to meet"], 1], ["«Я с тобой согласна»", ["I agree with you.", "I am agree with you.", "I agree you."], 0], ["Let's ___ on it.", ["voting", "to vote", "vote"], 2], ["Идея одногруппника слишком дорогая. Как вежливо возразить?", ["You're wrong.", "I see your point, but it's too expensive.", "That's a bad idea."], 1], ["Что значит «That works for me»?", ["Я много работаю.", "Это моя работа.", "Мне подходит."], 2], ["Why don't we ___ a shared document?", ["make", "making", "to make"], 0], ["Что значит «Are we all on the same page?»", ["Мы все друг друга поняли?", "Мы все читаем одну книгу?", "Все открыли документ?"], 0], ["What if we ___ with a survey?", ["starting", "start", "to start"], 1]], "audio": {"url": "audio/lesson-18-88b1652e1851.mp3", "clips": {"We could split the work.": [0.0, 1.567], "I agree with you.": [1.787, 3.355], "What if we start with a survey?": [3.575, 5.816], "I see your point, but we don't have much time.": [6.036, 9.496], "Let's vote on it.": [9.716, 11.248], "How about meeting on Tuesday?": [11.468, 13.523], "Why don't we make a shared document?": [13.743, 16.089], "Let's keep it simple.": [16.309, 18.027], "That's a great idea.": [18.247, 19.977], "That makes sense.": [20.197, 21.66], "That works for me.": [21.88, 23.482], "I was thinking the same thing.": [23.702, 25.757], "That's true, but it's a lot of work.": [25.977, 28.706], "I'm not sure about that.": [28.926, 30.992], "I see it a little differently.": [31.212, 33.325], "Could we try something else?": [33.545, 35.775], "What do you think?": [35.995, 37.423], "Who wants to do the slides?": [37.643, 39.942], "I can do the introduction.": [40.162, 42.24], "Are we all on the same page?": [42.46, 44.875], "Okay, our presentation is next Friday. Any ideas?": [45.095, 49.333], "What if we start with a short survey?": [49.553, 52.06], "I like it, but we only have one week.": [52.28, 55.369], "I see your point, but five questions are enough.": [55.589, 59.327], "That's true. How about asking students in the library?": [59.547, 63.262], "That makes sense. We could also put it online.": [63.482, 66.699], "I'm not sure about that. A lot of people don't answer online surveys.": [66.919, 72.039], "Okay, that's fair. Let's just go to the library.": [72.259, 75.986], "Great. Who wants to do the slides?": [76.206, 78.899], "I can do them. Could you write the introduction?": [79.119, 82.149]}, "dialog": [45.095, 82.369], "error": "Не удалось воспроизвести запись. Проверь подключение и попробуй снова."}, "t": {"listen": "Послушать", "this_lesson": "этот урок", "tr": ["[", "]"], "right": "Верно!", "correct": "Правильно: ", "answered": "Отвечено {d} из {t}.", "v_all": "Отлично, все верно! Можно идти дальше.", "v_good": "Хорошо! Повтори фразы, где ошиблась.", "v_again": "Повтори фразы урока и пройди тест ещё раз."}},T=D.t;
+const D={"n": 18, "route": [[11, "Мой день и привычки"], [12, "Прямо сейчас: звонки и видеосвязь"], [13, "Планы и договорённости: be going to"], [14, "Транспорт в городе: такси, метро и дорога"], [15, "Лекция на слух: как понять структуру и вести конспект"], [16, "Рассказ о поездке: неправильные глаголы в прошедшем времени"], [17, "Сравнения: выбрать отель, курс и квартиру"], [18, "Работа в группе: предложить идею и вежливо поспорить"], [19, "Мой опыт: Have you ever…? и Present Perfect"], [20, "Повторение модуля 2: рассказ о себе на 2 минуты"]], "snd": [["could", "Мог бы, могли бы. Буква l не читается: «куд». В середине фразы слово короткое и тихое.", "We could split the work.", "(уи куд сплит зэ уёрк)"], ["agree", "Соглашаться. Ударение на втором слоге, «и» долгое: «эгрии».", "I agree with you.", "(ай эгри уиз ю)"], ["What if we", "А что, если мы. Три слова сливаются в одно: «уадифуи». Звук t между гласными у американцев похож на быстрое «д».", "What if we start with a survey?", "(уадиф уи старт уиз э сёрвэй)"], ["point, but", "После point сделай маленькую паузу, а but скажи легко. Так возражение звучит мягче.", "I see your point, but we don't have much time.", "(ай си ёр пойнт, бат уи доунт хэв мач тайм)"], ["let's", "Давай, давайте. Одно короткое слово со звуками «тс» в конце: «лэтс».", "Let's vote on it.", "(лэтс воут он ит)"]], "phr": [["Предложить идею", [["What if we start with a survey?", "уадиф уи старт уиз э сёрвэй", "А что, если начать с опроса?"], ["We could split the work.", "уи куд сплит зэ уёрк", "Мы могли бы разделить работу."], ["How about meeting on Tuesday?", "хау эбаут митинг он тьюздэй", "Как насчёт встретиться во вторник?"], ["Why don't we make a shared document?", "уай доунт уи мэйк э шэрд докьюмэнт", "Давайте сделаем общий документ?"], ["Let's keep it simple.", "лэтс кип ит симпл", "Давайте не усложнять."]]], ["Согласиться", [["I agree with you.", "ай эгри уиз ю", "Я с тобой согласна."], ["That's a great idea.", "зэтс э грэйт айдиэ", "Отличная идея."], ["That makes sense.", "зэт мэйкс сэнс", "Логично. Звучит разумно."], ["That works for me.", "зэт уёркс фор ми", "Мне подходит."], ["I was thinking the same thing.", "ай уоз синкинг зэ сэйм синг", "Я думала о том же."]]], ["Вежливо не согласиться", [["I see your point, but we don't have much time.", "ай си ёр пойнт, бат уи доунт хэв мач тайм", "Я понимаю твою мысль, но у нас мало времени."], ["That's true, but it's a lot of work.", "зэтс тру, бат итс э лот эв уёрк", "Это правда, но работы будет много."], ["I'm not sure about that.", "айм нот шур эбаут зэт", "Я в этом не уверена."], ["I see it a little differently.", "ай си ит э литл дифрэнтли", "Я вижу это немного по-другому."], ["Could we try something else?", "куд уи трай самсинг элс", "Может, попробуем что-то другое?"]]], ["Разделить работу и решить", [["What do you think?", "уот ду ю синк", "Что ты думаешь? Что вы думаете?"], ["Who wants to do the slides?", "ху уонтс ту ду зэ слайдз", "Кто хочет сделать слайды?"], ["I can do the introduction.", "ай кэн ду зи интрэдакшн", "Я могу сделать вступление."], ["Let's vote on it.", "лэтс воут он ит", "Давайте проголосуем."], ["Are we all on the same page?", "а уи ол он зэ сэйм пэйдж", "Мы все друг друга поняли? (буквально: мы все на одной странице?)"]]]], "dlg": [["a", "Одногруппник", "Okay, our presentation is next Friday. Any ideas?", "Так, презентация в следующую пятницу. Есть идеи?"], ["b", "Ты", "What if we start with a short survey?", "А что, если начать с короткого опроса?"], ["a", "Одногруппник", "I like it, but we only have one week.", "Мне нравится, но у нас всего неделя."], ["b", "Ты", "I see your point, but five questions are enough.", "Я понимаю, о чём ты, но пяти вопросов достаточно."], ["a", "Одногруппник", "That's true. How about asking students in the library?", "Это правда. Как насчёт опросить студентов в библиотеке?"], ["b", "Ты", "That makes sense. We could also put it online.", "Логично. Ещё мы могли бы выложить его в интернет."], ["a", "Одногруппник", "I'm not sure about that. A lot of people don't answer online surveys.", "Я в этом не уверен. Многие не отвечают на онлайн-опросы."], ["b", "Ты", "Okay, that's fair. Let's just go to the library.", "Хорошо, справедливо. Давай просто пойдём в библиотеку."], ["a", "Одногруппник", "Great. Who wants to do the slides?", "Отлично. Кто хочет сделать слайды?"], ["b", "Ты", "I can do them. Could you write the introduction?", "Я могу. А ты напишешь вступление?"]], "qz": [["How about ___ on Tuesday?", ["meet", "meeting", "to meet"], 1], ["«Я с тобой согласна»", ["I agree with you.", "I am agree with you.", "I agree you."], 0], ["Let's ___ on it.", ["voting", "to vote", "vote"], 2], ["Идея одногруппника слишком дорогая. Как вежливо возразить?", ["You're wrong.", "I see your point, but it's too expensive.", "That's a bad idea."], 1], ["Что значит «That works for me»?", ["Я много работаю.", "Это моя работа.", "Мне подходит."], 2], ["Why don't we ___ a shared document?", ["make", "making", "to make"], 0], ["Что значит «Are we all on the same page?»", ["Мы все друг друга поняли?", "Мы все читаем одну книгу?", "Все открыли документ?"], 0], ["What if we ___ with a survey?", ["starting", "start", "to start"], 1]], "audio": {"url": "audio/lesson-18-88b1652e1851.mp3", "clips": {"We could split the work.": [0.0, 1.567], "I agree with you.": [1.787, 3.355], "What if we start with a survey?": [3.575, 5.816], "I see your point, but we don't have much time.": [6.036, 9.496], "Let's vote on it.": [9.716, 11.248], "How about meeting on Tuesday?": [11.468, 13.523], "Why don't we make a shared document?": [13.743, 16.089], "Let's keep it simple.": [16.309, 18.027], "That's a great idea.": [18.247, 19.977], "That makes sense.": [20.197, 21.66], "That works for me.": [21.88, 23.482], "I was thinking the same thing.": [23.702, 25.757], "That's true, but it's a lot of work.": [25.977, 28.706], "I'm not sure about that.": [28.926, 30.992], "I see it a little differently.": [31.212, 33.325], "Could we try something else?": [33.545, 35.775], "What do you think?": [35.995, 37.423], "Who wants to do the slides?": [37.643, 39.942], "I can do the introduction.": [40.162, 42.24], "Are we all on the same page?": [42.46, 44.875], "Okay, our presentation is next Friday. Any ideas?": [45.095, 49.333], "What if we start with a short survey?": [49.553, 52.06], "I like it, but we only have one week.": [52.28, 55.369], "I see your point, but five questions are enough.": [55.589, 59.327], "That's true. How about asking students in the library?": [59.547, 63.262], "That makes sense. We could also put it online.": [63.482, 66.699], "I'm not sure about that. A lot of people don't answer online surveys.": [66.919, 72.039], "Okay, that's fair. Let's just go to the library.": [72.259, 75.986], "Great. Who wants to do the slides?": [76.206, 78.899], "I can do them. Could you write the introduction?": [79.119, 82.149]}, "dialog": [45.095, 82.369], "error": "Не удалось воспроизвести запись. Проверь подключение и попробуй снова."}, "t": {"listen": "Послушать", "this_lesson": "этот урок", "tr": ["[", "]"], "right": "Верно!", "correct": "Правильно: ", "answered": "Отвечено {d} из {t}.", "v_all": "Отлично, все верно! Можно идти дальше.", "v_good": "Хорошо! Повтори фразы, где ошиблась.", "v_again": "Повтори фразы урока и пройди тест ещё раз.", "mark": "Отметить урок пройденным", "marked": "✓ Урок пройден"}},T=D.t;
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
 const note=s=>s?`<div class="ru">${esc(s)}</div>`:'';
 const $=i=>document.getElementById(i);
-$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
+// Learner's progress, kept in this browser only (localStorage), shared by all pages and languages.
+// {done:{lesson:day}, cards:{'English phrase':[box,dueDay]}, days:[day,...], today:[day,cardsFinished,newCardsSeen]}; day = local calendar day number.
+const progress = (() => {
+  const KEY = 'english-course-progress';
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  let memory = null; // used when the browser blocks storage
+  const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+  const read = () => {
+    let s = memory;
+    if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    s = obj(s);
+    return {...s, done: obj(s.done), cards: obj(s.cards), days: Array.isArray(s.days) ? s.days : [], today: Array.isArray(s.today) ? s.today : [0, 0, 0]};
+  };
+  const update = change => {
+    const s = read();
+    change(s);
+    try { localStorage.setItem(KEY, JSON.stringify(s)); memory = null; } catch (e) { memory = s; }
+  };
+  const addDay = s => { if (!s.days.includes(today())) s.days.push(today()); };
+  const streak = () => {
+    const days = new Set(read().days);
+    let d = today(), n = 0;
+    if (!days.has(d)) d--; // today is not over yet
+    while (days.has(d)) { n++; d--; }
+    return n;
+  };
+  const isDone = n => n in read().done;
+  // studied: the lesson was done now, so today counts for the streak (not when old lessons are just ticked in the list).
+  const setDone = (n, on, studied) => update(s => {
+    if (on) { s.done[n] ??= today(); if (studied) addDay(s); } else delete s.done[n];
+  });
+  return {today, read, update, addDay, streak, isDone, setDone};
+})();
+
+$('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');
 $('phr').innerHTML=D.phr.map(g=>`<div class="grp">${esc(g[0])}</div><div class="grid">${g[1].map(p=>`<div class="ph">${btn(p[0])}<div><b>${esc(p[0])}</b><span class="tr">${esc(T.tr[0]+p[1]+T.tr[1])}</span>${note(p[2])}</div></div>`).join('')}</div>`).join('');
 $('dlg').innerHTML=D.dlg.map(d=>`<div class="line ${d[0]}">${btn(d[2])}<div class="bubble txt"><div class="who">${esc(d[1])}</div><b>${esc(d[2])}</b>${note(d[3])}</div></div>`).join('');
@@ -291,10 +355,11 @@ const claim = button => {
 const play = (range, button) => {
   const token = claim(button);
   if (!token) return;
-  const [begin,end] = range;
+  const [begin,end,file] = range; // file: only on the review page, where clips come from many lessons
   token.end = end;
   try {
-    if (!player.src) player.src = D.audio.url;
+    const src = file || D.audio.url;
+    if (player.getAttribute('src') !== src) player.src = src;
     player.currentTime = begin;
     Promise.resolve(player.play()).catch(() => fail(token));
   } catch { fail(token); }
@@ -323,14 +388,21 @@ document.addEventListener('click',e => {
   const b = e.target.closest('.say');
   if (!b) return;
   const t = b.dataset.say;
-  if (D.audio.url && Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
+  if (Object.hasOwn(D.audio.clips,t)) play(D.audio.clips[t],b);
   else speak([t],b,.85);
 });
-all.addEventListener('click',() => {
+all?.addEventListener('click',() => {
   if (D.audio.url && D.audio.dialog) play(D.audio.dialog,all);
   else speak([...document.querySelectorAll('#dlg .say')].map(b => b.dataset.say),all,.9);
 });
 
+// Lesson done: automatically after the last quiz question, or by hand with the button.
+const mark=$('mark');
+const showDone=()=>{const on=progress.isDone(D.n);mark.textContent=on?T.marked:T.mark;mark.setAttribute('aria-pressed',on);document.querySelectorAll('#route li').forEach(li=>li.classList.toggle('done',progress.isDone(li.dataset.lesson)))};
+mark.addEventListener('click',()=>{progress.setDone(D.n,!progress.isDone(D.n),true);showDone()});
+qEl.addEventListener('click',e=>{if(e.target.closest('button[data-q]')&&Object.keys(st.a).length===qz.length){progress.setDone(D.n,true,true);showDone()}});
+addEventListener('pageshow',showDone);
+showDone();
 }
 </script>
 </body>
