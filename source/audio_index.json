@@ -3043,5 +3043,160 @@
     83.124
    ]
   }
+ },
+ "20": {
+  "file": "lesson-20-eed1c8b166fa.mp3",
+  "clips": {
+   "Let me think for a second.": [
+    0.0,
+    2.229
+   ],
+   "I want to speak without notes.": [
+    2.449,
+    4.748
+   ],
+   "Right now, I'm taking three classes.": [
+    4.968,
+    7.975
+   ],
+   "I'm more confident now than a year ago.": [
+    8.195,
+    11.098
+   ],
+   "Anyway, that's a little about me.": [
+    11.318,
+    13.872
+   ],
+   "Let me tell you a little about myself.": [
+    14.092,
+    16.611
+   ],
+   "I grew up in a small town, but now I travel a lot.": [
+    16.831,
+    20.849
+   ],
+   "I usually study in the morning and work in the afternoon.": [
+    21.069,
+    25.016
+   ],
+   "In my free time, I like to cook.": [
+    25.236,
+    28.232
+   ],
+   "I started learning English last year.": [
+    28.452,
+    31.505
+   ],
+   "At first, I was afraid to speak.": [
+    31.725,
+    34.303
+   ],
+   "I've lived in three different countries.": [
+    34.523,
+    37.239
+   ],
+   "I've made friends all over the world.": [
+    37.459,
+    39.944
+   ],
+   "This summer, I'm going to look for an internship.": [
+    40.164,
+    43.252
+   ],
+   "I'm moving to a new apartment next month.": [
+    43.472,
+    46.642
+   ],
+   "My goal is to give a talk in English.": [
+    46.862,
+    49.718
+   ],
+   "After that, we'll see.": [
+    49.938,
+    51.912
+   ],
+   "How do I say this?": [
+    52.132,
+    53.966
+   ],
+   "What I mean is, I learn faster with other people.": [
+    54.186,
+    57.321
+   ],
+   "How about you? What's your story?": [
+    57.541,
+    60.037
+   ],
+   "Hi! I don't think we've met. I'm Sam. Tell me about yourself!": [
+    60.257,
+    65.029
+   ],
+   "Hi, Sam! Sure. I grew up in a small town, but now I travel a lot.": [
+    65.249,
+    70.752
+   ],
+   "Nice! So what are you doing here in Boston?": [
+    70.972,
+    74.038
+   ],
+   "Right now, I'm taking three classes. I usually study in the morning and work in the afternoon.": [
+    74.258,
+    80.782
+   ],
+   "That sounds busy! Have you ever lived abroad before?": [
+    81.002,
+    84.59
+   ],
+   "Yes, I've lived in three different countries. Last year, I spent six months in Italy.": [
+    84.81,
+    91.358
+   ],
+   "Wow! Was it hard to learn English?": [
+    91.578,
+    94.249
+   ],
+   "Let me think for a second. At first, I was afraid to speak. But I'm more confident now than a year ago.": [
+    94.469,
+    101.748
+   ],
+   "I can hear that! What are your plans for the summer?": [
+    101.968,
+    105.173
+   ],
+   "I'm going to look for an internship. Anyway, that's a little about me. How about you?": [
+    105.393,
+    110.814
+   ]
+  },
+  "dialog": {
+   "ru": [
+    60.257,
+    111.034
+   ],
+   "en": [
+    60.257,
+    111.034
+   ],
+   "es": [
+    60.257,
+    111.034
+   ],
+   "fr": [
+    60.257,
+    111.034
+   ],
+   "de": [
+    60.257,
+    111.034
+   ],
+   "it": [
+    60.257,
+    111.034
+   ],
+   "zh": [
+    60.257,
+    111.034
+   ]
+  }
  }
 }
