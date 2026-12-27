@@ -3353,5 +3353,156 @@
     117.234
    ]
   }
+ },
+ "22": {
+  "file": "lesson-22-ae9f2380cdb0.mp3",
+  "clips": {
+   "I'll text you when I land.": [
+    0.0,
+    2.043
+   ],
+   "It might snow tonight.": [
+    2.263,
+    4.051
+   ],
+   "What will the weather be like tomorrow?": [
+    4.271,
+    6.408
+   ],
+   "It'll probably rain in the afternoon.": [
+    6.628,
+    9.275
+   ],
+   "I'll check the forecast.": [
+    9.495,
+    11.48
+   ],
+   "It won't be very cold.": [
+    11.7,
+    13.407
+   ],
+   "I might be a little late.": [
+    13.627,
+    15.775
+   ],
+   "We might not have enough time.": [
+    15.995,
+    17.98
+   ],
+   "I'm not sure yet. It depends on the weather.": [
+    18.2,
+    21.184
+   ],
+   "Maybe I'll take the train.": [
+    21.404,
+    23.204
+   ],
+   "I don't think they'll cancel it.": [
+    23.424,
+    25.572
+   ],
+   "I'll take an umbrella, just in case.": [
+    25.792,
+    28.822
+   ],
+   "I'll help you with your bag.": [
+    29.042,
+    31.074
+   ],
+   "I won't be late, I promise.": [
+    31.294,
+    33.535
+   ],
+   "Don't worry, it'll be fine.": [
+    33.755,
+    35.821
+   ],
+   "Will the flight be on time?": [
+    36.041,
+    37.876
+   ],
+   "How long will the delay be?": [
+    38.096,
+    39.884
+   ],
+   "I think we'll land around nine.": [
+    40.104,
+    42.647
+   ],
+   "Do you think we'll make it?": [
+    42.867,
+    44.806
+   ],
+   "Hi! What time will you be in Boston?": [
+    45.026,
+    47.65
+   ],
+   "I think we'll land around nine, but the flight might be late. It's snowing here.": [
+    47.87,
+    53.442
+   ],
+   "Oh no! Will they cancel it?": [
+    53.662,
+    55.868
+   ],
+   "I don't think they'll cancel it. It'll probably be about an hour late.": [
+    56.088,
+    60.674
+   ],
+   "OK. It'll be really cold tonight, so wear something warm.": [
+    60.894,
+    65.655
+   ],
+   "Thanks! I'll put a scarf in my backpack.": [
+    65.875,
+    68.731
+   ],
+   "How will you get to my place?": [
+    68.951,
+    71.064
+   ],
+   "I'm not sure yet. I might take the subway, or maybe I'll get a taxi.": [
+    71.284,
+    75.986
+   ],
+   "Don't get a taxi. I'll pick you up at the airport!": [
+    76.206,
+    79.527
+   ],
+   "Really? Thank you so much! I'll text you when I land.": [
+    79.747,
+    83.729
+   ]
+  },
+  "dialog": {
+   "ru": [
+    45.026,
+    83.949
+   ],
+   "en": [
+    45.026,
+    83.949
+   ],
+   "es": [
+    45.026,
+    83.949
+   ],
+   "fr": [
+    45.026,
+    83.949
+   ],
+   "de": [
+    45.026,
+    83.949
+   ],
+   "it": [
+    45.026,
+    83.949
+   ],
+   "zh": [
+    45.026,
+    83.949
+   ]
+  }
  }
 }
