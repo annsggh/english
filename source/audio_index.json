@@ -3198,5 +3198,160 @@
     111.034
    ]
   }
+ },
+ "21": {
+  "file": "lesson-21-8928186f16f9.mp3",
+  "clips": {
+   "I was wondering if I could have a two-day extension.": [
+    0.0,
+    3.204
+   ],
+   "I'm writing to ask about the deadline for Essay 2.": [
+    3.424,
+    6.966
+   ],
+   "I was wondering if you could help me.": [
+    7.186,
+    9.345
+   ],
+   "Would it be possible to submit it on Sunday?": [
+    9.565,
+    12.375
+   ],
+   "I'm afraid I won't be able to finish by Friday.": [
+    12.595,
+    15.764
+   ],
+   "Subject: Extension request for Essay 2": [
+    15.984,
+    19.2
+   ],
+   "Dear Professor Lee,": [
+    19.42,
+    21.185
+   ],
+   "My name is Anna, and I'm in your Monday class.": [
+    21.405,
+    25.004
+   ],
+   "I've been sick since Tuesday.": [
+    25.224,
+    27.384
+   ],
+   "I've already finished the first draft.": [
+    27.604,
+    30.565
+   ],
+   "I need a little more time to check my sources.": [
+    30.785,
+    34.117
+   ],
+   "I'm sorry for the short notice.": [
+    34.337,
+    36.659
+   ],
+   "Could you tell me if there is a late penalty?": [
+    36.879,
+    39.456
+   ],
+   "I can send you my draft today if that helps.": [
+    39.676,
+    43.554
+   ],
+   "I completely understand if this isn't possible.": [
+    43.774,
+    47.548
+   ],
+   "Thank you for your time and understanding.": [
+    47.768,
+    50.438
+   ],
+   "Thank you so much for the extension!": [
+    50.658,
+    53.061
+   ],
+   "I'll submit it by Sunday at noon.": [
+    53.281,
+    55.627
+   ],
+   "I've attached my draft to this email.": [
+    55.847,
+    58.68
+   ],
+   "I just wanted to follow up on my email from Monday.": [
+    58.9,
+    62.441
+   ],
+   "Dear Professor Lee, my name is Anna, and I'm in your Monday class.": [
+    62.661,
+    67.235
+   ],
+   "I'm writing to ask about the deadline for Essay 2. I've been sick since Tuesday, and I'm afraid I won't be able to finish by Friday.": [
+    67.455,
+    75.64
+   ],
+   "I've already finished the first draft. I was wondering if I could have a two-day extension.": [
+    75.86,
+    81.456
+   ],
+   "I completely understand if this isn't possible. Thank you for your time and understanding. Best regards, Anna": [
+    81.676,
+    88.921
+   ],
+   "Dear Anna, I'm sorry to hear that. I hope you feel better soon.": [
+    89.141,
+    93.808
+   ],
+   "Yes, you can have until Sunday at noon. There is no late penalty.": [
+    94.028,
+    98.08
+   ],
+   "Could you send me your draft today, please? Best, David Lee": [
+    98.3,
+    102.782
+   ],
+   "Dear Professor Lee, thank you so much for the extension! I've attached my draft to this email.": [
+    103.002,
+    109.434
+   ],
+   "I'll submit the final essay by Sunday at noon. Best regards, Anna": [
+    109.654,
+    114.17
+   ],
+   "Got it, thank you. Get some rest!": [
+    114.39,
+    117.014
+   ]
+  },
+  "dialog": {
+   "ru": [
+    62.661,
+    117.234
+   ],
+   "en": [
+    62.661,
+    117.234
+   ],
+   "es": [
+    62.661,
+    117.234
+   ],
+   "fr": [
+    62.661,
+    117.234
+   ],
+   "de": [
+    62.661,
+    117.234
+   ],
+   "it": [
+    62.661,
+    117.234
+   ],
+   "zh": [
+    62.661,
+    117.234
+   ]
+  }
  }
 }
