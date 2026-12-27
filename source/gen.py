@@ -125,7 +125,7 @@ T.update(T_MORE)
 from review_ui import REVIEW
 
 # Helpers and saved progress, used by the scripts of lesson, review and home pages.
-PROGRESS = open(os.path.join(HERE, 'progress.js'), encoding='utf-8').read()
+PROGRESS = ''.join(open(os.path.join(HERE, f), encoding='utf-8').read() for f in ('progress.js', 'menu.js'))
 SHARED = r'''const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=t=>`<button class="say" type="button" aria-pressed="false" data-say="${esc(t)}" aria-label="${esc(T.listen)}: ${esc(t)}">${ico}</button>`;
@@ -261,6 +261,26 @@ def module_lessons(lang, m): return [d for d in LESSONS[lang] if module_of(d['n'
 
 JS_KEYS = ('listen', 'this_lesson', 'tr', 'right', 'correct', 'answered', 'v_all', 'v_good', 'v_again')
 
+CLOSE = {'ru': 'Закрыть', 'en': 'Close', 'es': 'Cerrar', 'fr': 'Fermer', 'de': 'Schließen', 'it': 'Chiudi', 'zh': '关闭'}
+
+def all_link(lang, cls=''):
+    """"All lessons" button: menu.js opens the list from lessons_menu(); the link itself is the fallback."""
+    attr = f' class="{cls}"' if cls else ''
+    icon = '<span aria-hidden="true">☰</span> ' if cls else ''
+    return f'<a{attr} href="index.html#all" data-all aria-haspopup="dialog">{icon}{T[lang]["all_lessons"]}</a>'
+
+def lessons_menu(lang, current=0):
+    """The list of all lessons by module, on every page."""
+    item = lambda d: (f'<li><a href="lesson-{d["n"]:02d}.html" data-lesson="{d["n"]}"{" aria-current=page" if d["n"] == current else ""}>'
+                      f'<span class="n">{d["n"]}</span><span>{html.escape(d["title"])}</span></a></li>')
+    groups = ''.join(f'<h3>{module_name(lang, m)}</h3><ol>{"".join(map(item, module_lessons(lang, m)))}</ol>'
+                     for m in range(1, module_of(len(LESSONS[lang])) + 1))
+    return f'''<dialog class="menu" id="allLessons" aria-labelledby="allLessonsTitle">
+<div class="bar"><h2 id="allLessonsTitle">{T[lang]['all_lessons']}</h2><button class="x" type="button" aria-label="{CLOSE[lang]}">×</button></div>
+<div class="list">{groups}</div>
+</dialog>
+'''
+
 def game_block(lang, n):
     if n not in GAME_LINKS:
         return ''
@@ -321,12 +341,12 @@ def lesson(lang, d):
         nextblock = f'''<span class="gate">{t['next_lesson'].format(n=n+1)}</span>
 <h2>{nxt['title']}</h2>
 <p class="lead">{nxt['teaser']}</p>
-<div class="pager">{prev}<a href="index.html">{t['all_lessons']}</a><a class="go" href="lesson-{n+1:02d}.html">{t['lesson'].format(n=n+1)} →</a></div>'''
+<div class="pager">{prev}{all_link(lang)}<a class="go" href="lesson-{n+1:02d}.html">{t['lesson'].format(n=n+1)} →</a></div>'''
     else:
         nextblock = f'''<span class="gate">{t['newest']}</span>
 <h2>{t['tomorrow']}</h2>
 <p class="lead">{t['tomorrow_p']}</p>
-<div class="pager">{prev}<a href="index.html">{t['all_lessons']}</a></div>'''
+<div class="pager">{prev}{all_link(lang)}</div>'''
     data = json.dumps({'n': n, 'route': [[x['n'], x['title']] for x in module_lessons(lang, module_of(n))], 'snd': d['snd'], 'phr': d['phr'], 'dlg': d['dlg'], 'qz': d['qz'], 'audio': lesson_audio(lang, d),
                        't': {k: t[k] for k in JS_KEYS} | {k: REVIEW[lang][k] for k in ('mark', 'marked')}}, ensure_ascii=False).replace('</', '<\\/')
     search = t['lesson_search'].format(n=n, total=total, t=d['title'])
@@ -359,7 +379,7 @@ def lesson(lang, d):
 </header>
 
 <nav class="scroll" aria-label="{t['sections']}">
-<a href="index.html">{t['all_lessons']}</a><a href="#sounds">{d['snd_nav']}</a><a href="#phrases">{t['phrases']}</a><a href="#grammar">{d['g_nav']}</a><a href="#dialog">{t['dialog']}</a><a href="#quiz">{t['quiz']}</a><a href="#homework">{t['hw']}</a><a href="#next">{t['nxt']}</a><a href="review.html">{REVIEW[lang]['nav']}</a>
+{all_link(lang, 'all')}<a href="#sounds">{d['snd_nav']}</a><a href="#phrases">{t['phrases']}</a><a href="#grammar">{d['g_nav']}</a><a href="#dialog">{t['dialog']}</a><a href="#quiz">{t['quiz']}</a><a href="#homework">{t['hw']}</a><a href="#next">{t['nxt']}</a><a href="review.html">{REVIEW[lang]['nav']}</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -434,7 +454,7 @@ def lesson(lang, d):
 </div>
 </section>
 
-''' + JS.replace('__SHARED__', SHARED).replace('__PLAYER__', PLAYER).replace('__DATA__', data) + '\n</body>\n</html>\n'
+''' + lessons_menu(lang, n) + JS.replace('__SHARED__', SHARED).replace('__PLAYER__', PLAYER).replace('__DATA__', data) + '\n</body>\n</html>\n'
 
 REVIEW_JS = r'''<script>
 {
@@ -498,7 +518,7 @@ def review(lang):
 </header>
 
 <nav class="scroll" aria-label="{r['nav']}">
-<a href="index.html">{t['all_lessons']}</a><a href="#lessons">{r['pick_h']}</a>
+{all_link(lang, 'all')}<a href="#lessons">{r['pick_h']}</a>
 </nav>
 
 <section class="band zone slim">
@@ -519,7 +539,7 @@ def review(lang):
 </div>
 </section>
 
-''' + (REVIEW_JS.replace('__SHARED__', SHARED).replace('__PLAYER__', PLAYER)
+''' + lessons_menu(lang) + (REVIEW_JS.replace('__SHARED__', SHARED).replace('__PLAYER__', PLAYER)
            .replace('__REVIEW__', open(os.path.join(HERE, 'review.js'), encoding='utf-8').read())
            .replace('__DATA__', data)) + '\n</body>\n</html>\n'
 
@@ -564,6 +584,9 @@ def home(lang):
 </div>
 </div>
 </header>
+<nav class="scroll" aria-label="{t['lessons_h']}">
+{all_link(lang, 'all')}<a href="review.html">{r['nav']}</a><a href="#game">{t['game_gate']}</a>
+</nav>
 <section class="band zone" id="review">
 <div class="in">
 <h2>{r['h1']}</h2>
@@ -581,7 +604,7 @@ def home(lang):
 <div class="pager"><a class="go" href="{GAME_URL}" rel="noopener">{t['game_btn']}</a></div>
 </div>
 </section>
-<section class="band">
+<section class="band" id="all">
 <div class="in">
 <h2>{t['lessons_h']}</h2>
 <p>{t['lessons_p']}</p>
@@ -596,7 +619,7 @@ def home(lang):
 <div class="pager"><a class="go" href="lesson-{last['n']:02d}.html">{t['open_l'].format(n=last['n'])}</a></div>
 </div>
 </section>
-''' + HOME_JS.replace('__PROGRESS__', PROGRESS).replace('__BADGE__', json.dumps(r['badge'], ensure_ascii=False)) + '\n</body>\n</html>\n'
+''' + lessons_menu(lang) + HOME_JS.replace('__PROGRESS__', PROGRESS).replace('__BADGE__', json.dumps(r['badge'], ensure_ascii=False)) + '\n</body>\n</html>\n'
 
 if __name__ == '__main__':
     with open(os.path.join(HERE, 'audio_index.json'), encoding='utf-8') as f:

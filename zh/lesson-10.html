@@ -63,6 +63,23 @@ p{margin:0 0 12px;max-width:68ch}
 nav.scroll{display:flex;gap:8px;white-space:nowrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
 nav.scroll a{color:var(--ink);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-size:15px}
 nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--ink)}
+nav.scroll{position:sticky;top:0;z-index:5}
+nav.scroll a.all{position:sticky;left:0;z-index:1;background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800;box-shadow:0 0 0 6px var(--bg)}
+.menu{width:min(680px,calc(100vw - 24px));max-width:none;height:fit-content;max-height:min(86vh,86dvh);padding:0;border:0;border-radius:18px;background:var(--bg);color:var(--ink);overflow:hidden}
+.menu[open]{display:flex;flex-direction:column}
+.menu::backdrop{background:rgba(0,0,0,.6)}
+.menu .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 12px 22px;background:var(--sign);color:#121212}
+.menu .bar h2{font-size:24px;margin:0}
+.menu .x{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#121212;color:#fff;font-size:26px;line-height:1}
+.menu .list{overflow-y:auto;overscroll-behavior:contain;padding:0 12px 16px}
+.menu h3{margin:18px 10px 6px;font-size:15px;color:var(--soft)}
+.menu ol{list-style:none;margin:0;padding:0}
+.menu li a{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;min-height:48px;padding:7px 10px;border-radius:12px;color:var(--ink);text-decoration:none;line-height:1.3}
+.menu li a:hover{background:var(--zone)}
+.menu li a:focus-visible{outline-offset:-3px}
+.menu .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-size:15px;font-weight:800}
+.menu .done .n{background:#0a7a3d;color:#fff}
+.menu [aria-current]{background:var(--zone);font-weight:800}.menu [aria-current]:not(.done) .n{background:var(--sign);color:#121212}
 .scroll{overflow-x:auto}.scroll a{flex:none}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -176,7 +193,7 @@ a.play{display:inline-flex;align-items:center;text-decoration:none}
 </header>
 
 <nav class="scroll" aria-label="本课内容">
-<a href="index.html">全部课程</a><a href="#sounds">发音</a><a href="#phrases">句子</a><a href="#grammar">should / must</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a><a href="review.html">复习</a>
+<a class="all" href="index.html#all" data-all aria-haspopup="dialog"><span aria-hidden="true">☰</span> 全部课程</a><a href="#sounds">发音</a><a href="#phrases">句子</a><a href="#grammar">should / must</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a><a href="review.html">复习</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -259,10 +276,14 @@ a.play{display:inline-flex;align-items:center;text-decoration:none}
 <span class="gate">下一课：第11课</span>
 <h2>我的一天和日常习惯</h2>
 <p class="lead">说说你平常的一天：完整的一般现在时，he/she + -s，do/does，以及 always, usually, never。</p>
-<div class="pager"><a href="lesson-09.html">← 第9课</a><a href="index.html">全部课程</a><a class="go" href="lesson-11.html">第11课 →</a></div>
+<div class="pager"><a href="lesson-09.html">← 第9课</a><a href="index.html#all" data-all aria-haspopup="dialog">全部课程</a><a class="go" href="lesson-11.html">第11课 →</a></div>
 </div>
 </section>
 
+<dialog class="menu" id="allLessons" aria-labelledby="allLessonsTitle">
+<div class="bar"><h2 id="allLessonsTitle">全部课程</h2><button class="x" type="button" aria-label="关闭">×</button></div>
+<div class="list"><h3>第一单元：基础</h3><ol><li><a href="lesson-01.html" data-lesson="1"><span class="n">1</span><span>你好，很高兴认识你</span></a></li><li><a href="lesson-02.html" data-lesson="2"><span class="n">2</span><span>数字、价格、时间和日期</span></a></li><li><a href="lesson-03.html" data-lesson="3"><span class="n">3</span><span>介绍自己：学习和工作</span></a></li><li><a href="lesson-04.html" data-lesson="4"><span class="n">4</span><span>在机场和路上</span></a></li><li><a href="lesson-05.html" data-lesson="5"><span class="n">5</span><span>课堂上：向老师提问</span></a></li><li><a href="lesson-06.html" data-lesson="6"><span class="n">6</span><span>酒店和公寓</span></a></li><li><a href="lesson-07.html" data-lesson="7"><span class="n">7</span><span>和同学、同事闲聊（small talk）</span></a></li><li><a href="lesson-08.html" data-lesson="8"><span class="n">8</span><span>学习和工作中的邮件与消息</span></a></li><li><a href="lesson-09.html" data-lesson="9"><span class="n">9</span><span>咖啡馆、商店和钱</span></a></li><li><a href="lesson-10.html" data-lesson="10" aria-current=page><span class="n">10</span><span>求助、健康和遇到问题</span></a></li></ol><h3>第二单元：迈向 B1</h3><ol><li><a href="lesson-11.html" data-lesson="11"><span class="n">11</span><span>我的一天和日常习惯</span></a></li><li><a href="lesson-12.html" data-lesson="12"><span class="n">12</span><span>此刻：打电话和视频会议</span></a></li><li><a href="lesson-13.html" data-lesson="13"><span class="n">13</span><span>计划和约定：be going to</span></a></li><li><a href="lesson-14.html" data-lesson="14"><span class="n">14</span><span>城市出行：出租车、地铁和问路</span></a></li><li><a href="lesson-15.html" data-lesson="15"><span class="n">15</span><span>听懂大学课：抓住结构、做好笔记</span></a></li><li><a href="lesson-16.html" data-lesson="16"><span class="n">16</span><span>讲述一次旅行：过去时的不规则动词</span></a></li><li><a href="lesson-17.html" data-lesson="17"><span class="n">17</span><span>比较和选择：酒店、课程、公寓</span></a></li><li><a href="lesson-18.html" data-lesson="18"><span class="n">18</span><span>小组合作：提出想法，礼貌地表示不同意</span></a></li><li><a href="lesson-19.html" data-lesson="19"><span class="n">19</span><span>谈谈你的经历：Have you ever…? 和现在完成时</span></a></li><li><a href="lesson-20.html" data-lesson="20"><span class="n">20</span><span>第二单元复习：用两分钟介绍自己</span></a></li></ol><h3>第三单元：迈向 B1+</h3><ol><li><a href="lesson-21.html" data-lesson="21"><span class="n">21</span><span>给教授写邮件：申请延期交作业</span></a></li></ol></div>
+</dialog>
 <script>
 {
 const D={"n": 10, "route": [[1, "你好，很高兴认识你"], [2, "数字、价格、时间和日期"], [3, "介绍自己：学习和工作"], [4, "在机场和路上"], [5, "课堂上：向老师提问"], [6, "酒店和公寓"], [7, "和同学、同事闲聊（small talk）"], [8, "学习和工作中的邮件与消息"], [9, "咖啡馆、商店和钱"], [10, "求助、健康和遇到问题"]], "snd": [["help", "清楚地说，开头带一点送气。", "Help! Call an ambulance!", "/hɛlp kɔl ən ˈæmbjələns/"], ["pharmacy", "药店。在美国也说 drugstore。", "Where is the pharmacy?", "/wɛr ɪz ðə ˈfɑrməsi/"], ["headache", "头痛。ch 读\"k\"。", "I have a headache.", "/aɪ hæv ə ˈhɛdeɪk/"], ["stomach", "胃、肚子。ch 读\"k\"：\"STUM-uk\"。", "My stomach hurts.", "/maɪ ˈstʌmək hɜrts/"], ["emergency", "紧急情况：危险的、需要马上求助的情况。", "It's an emergency.", "/ɪts ən ɪˈmɜrdʒənsi/"]], "phr": [["紧急", [["Help!", "hɛlp", "救命！"], ["Call an ambulance!", "kɔl ən ˈæmbjələns", "叫救护车！"], ["Call the police!", "kɔl ðə pəˈlis", "报警！"], ["It's an emergency.", "ɪts ən ɪˈmɜrdʒənsi", "这是紧急情况。"]]], ["身体感觉", [["I don't feel well.", "aɪ doʊnt fil wɛl", "我不舒服。"], ["I have a headache.", "aɪ hæv ə ˈhɛdeɪk", "我头痛。"], ["I have a fever.", "aɪ hæv ə ˈfivər", "我发烧了。"], ["My stomach hurts.", "maɪ ˈstʌmək hɜrts", "我肚子疼。"], ["I need a doctor.", "aɪ nid ə ˈdɑktər", "我需要看医生。"], ["I'm allergic to penicillin.", "aɪm əˈlɜrdʒɪk tə ˌpɛnəˈsɪlɪn", "我对青霉素过敏。（换成你的过敏原）"]]], ["在药店", [["Something for a cold, please.", "ˈsʌmθɪŋ fɔr ə koʊld pliz", "请给我治感冒的药。"], ["Do I need a prescription?", "du aɪ nid ə prɪˈskrɪpʃən", "需要处方吗？"], ["How often should I take it?", "haʊ ˈɔfən ʃʊd aɪ teɪk ɪt", "多久吃一次？"], ["Twice a day.", "twaɪs ə deɪ", "一天两次。"]]], ["丢东西和其他问题", [["I lost my passport.", "aɪ lɔst maɪ ˈpæspɔrt", "我的护照丢了。"], ["My bag was stolen.", "maɪ bæɡ wʌz ˈstoʊlən", "我的包被偷了。"], ["I'm lost. Can you help me?", "aɪm lɔst kæn ju hɛlp mi", "我迷路了。您能帮我吗？"], ["Where is the embassy?", "wɛr ɪz ði ˈɛmbəsi", "大使馆在哪里？"]]]], "dlg": [["b", "你", "Hi. I don't feel well. I have a headache and a fever.", "你好。我不舒服，头痛，还发烧。"], ["a", "药剂师", "I see. Are you allergic to anything?", "明白了。您对什么过敏吗？"], ["b", "你", "No, I'm not.", "没有。"], ["a", "药剂师", "You can take this. Two tablets, twice a day, with food.", "您可以吃这个。一次两片，一天两次，饭时服用。"], ["b", "你", "Sorry, could you write it down, please?", "对不起，您能帮我写下来吗？"], ["a", "药剂师", "Sure. And you should rest. If the fever doesn't go down, you must see a doctor.", "当然。您最好多休息。如果还不退烧，一定要去看医生。"], ["b", "你", "Do I need a prescription?", "需要处方吗？"], ["a", "药剂师", "No, you don't. That's eight dollars.", "不需要。一共八美元。"], ["b", "你", "Thank you so much.", "非常感谢。"]], "qz": [["美国的急救电话是……", ["112", "911", "03"], 1], ["\"我头痛\"", ["I have a headache.", "My head is ache.", "I am headache."], 0], ["\"You should rest\" 的意思是……", ["你最好休息一下", "你必须离开", "你休息过了"], 0], ["\"You mustn't…\" 的意思是……", ["不必", "禁止", "可以"], 1], ["你的护照丢了：", ["I lost my passport.", "My passport is lose.", "I losed passport."], 0], ["怎么问需不需要处方？", ["Do I need a prescription?", "Need recipe?", "Where prescription?"], 0], ["\"Twice a day\" 的意思是……", ["一天一次", "一天两次", "隔天一次"], 1], ["你迷路了：", ["I'm lost. Can you help me?", "I am lose.", "Where I am lost?"], 0]], "audio": {"url": "../audio/lesson-10-36d33830a0c3.mp3", "clips": {"Help! Call an ambulance!": [0.0, 2.229], "Where is the pharmacy?": [2.449, 4.156], "I have a headache.": [4.376, 5.862], "My stomach hurts.": [6.082, 7.766], "It's an emergency.": [7.986, 9.495], "Help!": [9.715, 10.516], "Call an ambulance!": [10.736, 12.629], "Call the police!": [12.849, 14.277], "I don't feel well.": [14.497, 16.111], "I have a fever.": [16.331, 17.84], "I need a doctor.": [18.06, 19.511], "I'm allergic to penicillin.": [19.731, 21.705], "Something for a cold, please.": [21.925, 24.863], "Do I need a prescription?": [25.083, 26.929], "How often should I take it?": [27.149, 29.088], "Twice a day.": [29.308, 30.631], "I lost my passport.": [30.851, 32.86], "My bag was stolen.": [33.08, 34.659], "I'm lost. Can you help me?": [34.879, 37.12], "Where is the embassy?": [37.34, 39.186], "Hi. I don't feel well. I have a headache and a fever.": [39.406, 43.446], "I see. Are you allergic to anything?": [43.666, 46.592], "No, I'm not.": [46.812, 48.078], "You can take this. Two tablets, twice a day, with food.": [48.298, 52.605], "Sorry, could you write it down, please?": [52.825, 56.076], "Sure. And you should rest. If the fever doesn't go down, you must see a doctor.": [56.296, 62.24], "No, you don't. That's eight dollars.": [64.526, 67.383], "Thank you so much.": [67.603, 69.298]}, "dialog": [39.406, 69.518], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。", "mark": "标记本课为已完成", "marked": "✓ 本课已完成"}},T=D.t;
@@ -304,6 +325,23 @@ const progress = (() => {
   });
   return {today, read, update, addDay, streak, isDone, setDone};
 })();
+// "All lessons" button: opens the list of all lessons over the current page.
+// Without JavaScript (or with Ctrl/Cmd+click) the button is a plain link to the list on the home page.
+{
+  const menu = document.getElementById('allLessons');
+  const open = e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !menu.showModal) return;
+    e.preventDefault();
+    for (const a of menu.querySelectorAll('a[data-lesson]')) a.classList.toggle('done', progress.isDone(a.dataset.lesson));
+    menu.showModal();
+    const now = menu.querySelector('[aria-current]');
+    if (now) { now.focus({preventScroll: true}); now.scrollIntoView({block: 'center'}); }
+  };
+  document.querySelectorAll('a[data-all]').forEach(a => a.addEventListener('click', open));
+  // A click on the dark area outside the list or on × closes it (Esc works by itself).
+  menu.addEventListener('click', e => { if (e.target === menu || e.target.closest('.x')) menu.close(); });
+  addEventListener('pagehide', () => menu.close());
+}
 
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');

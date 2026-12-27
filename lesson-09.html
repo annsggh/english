@@ -63,6 +63,23 @@ p{margin:0 0 12px;max-width:68ch}
 nav.scroll{display:flex;gap:8px;white-space:nowrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
 nav.scroll a{color:var(--ink);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-size:15px}
 nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--ink)}
+nav.scroll{position:sticky;top:0;z-index:5}
+nav.scroll a.all{position:sticky;left:0;z-index:1;background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800;box-shadow:0 0 0 6px var(--bg)}
+.menu{width:min(680px,calc(100vw - 24px));max-width:none;height:fit-content;max-height:min(86vh,86dvh);padding:0;border:0;border-radius:18px;background:var(--bg);color:var(--ink);overflow:hidden}
+.menu[open]{display:flex;flex-direction:column}
+.menu::backdrop{background:rgba(0,0,0,.6)}
+.menu .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 12px 22px;background:var(--sign);color:#121212}
+.menu .bar h2{font-size:24px;margin:0}
+.menu .x{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#121212;color:#fff;font-size:26px;line-height:1}
+.menu .list{overflow-y:auto;overscroll-behavior:contain;padding:0 12px 16px}
+.menu h3{margin:18px 10px 6px;font-size:15px;color:var(--soft)}
+.menu ol{list-style:none;margin:0;padding:0}
+.menu li a{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;min-height:48px;padding:7px 10px;border-radius:12px;color:var(--ink);text-decoration:none;line-height:1.3}
+.menu li a:hover{background:var(--zone)}
+.menu li a:focus-visible{outline-offset:-3px}
+.menu .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-size:15px;font-weight:800}
+.menu .done .n{background:#0a7a3d;color:#fff}
+.menu [aria-current]{background:var(--zone);font-weight:800}.menu [aria-current]:not(.done) .n{background:var(--sign);color:#121212}
 .scroll{overflow-x:auto}.scroll a{flex:none}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -176,7 +193,7 @@ a.play{display:inline-flex;align-items:center;text-decoration:none}
 </header>
 
 <nav class="scroll" aria-label="Разделы урока">
-<a href="index.html">Все уроки</a><a href="#sounds">Произношение</a><a href="#phrases">Фразы</a><a href="#grammar">some / any</a><a href="#dialog">Диалог</a><a href="#quiz">Тест</a><a href="#homework">Задание</a><a href="#next">Дальше</a><a href="review.html">Повторение</a>
+<a class="all" href="index.html#all" data-all aria-haspopup="dialog"><span aria-hidden="true">☰</span> Все уроки</a><a href="#sounds">Произношение</a><a href="#phrases">Фразы</a><a href="#grammar">some / any</a><a href="#dialog">Диалог</a><a href="#quiz">Тест</a><a href="#homework">Задание</a><a href="#next">Дальше</a><a href="review.html">Повторение</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -250,10 +267,14 @@ a.play{display:inline-flex;align-items:center;text-decoration:none}
 <span class="gate">Следующий урок 10</span>
 <h2>Помощь, здоровье, проблемы</h2>
 <p class="lead">Срочная помощь, врач и аптека, потерянный паспорт. Фразы, которые лучше знать заранее.</p>
-<div class="pager"><a href="lesson-08.html">← Урок 8</a><a href="index.html">Все уроки</a><a class="go" href="lesson-10.html">Урок 10 →</a></div>
+<div class="pager"><a href="lesson-08.html">← Урок 8</a><a href="index.html#all" data-all aria-haspopup="dialog">Все уроки</a><a class="go" href="lesson-10.html">Урок 10 →</a></div>
 </div>
 </section>
 
+<dialog class="menu" id="allLessons" aria-labelledby="allLessonsTitle">
+<div class="bar"><h2 id="allLessonsTitle">Все уроки</h2><button class="x" type="button" aria-label="Закрыть">×</button></div>
+<div class="list"><h3>Модуль 1: база</h3><ol><li><a href="lesson-01.html" data-lesson="1"><span class="n">1</span><span>Приветствия и знакомство</span></a></li><li><a href="lesson-02.html" data-lesson="2"><span class="n">2</span><span>Цифры, цены, время и даты</span></a></li><li><a href="lesson-03.html" data-lesson="3"><span class="n">3</span><span>Рассказ о себе: учёба и работа</span></a></li><li><a href="lesson-04.html" data-lesson="4"><span class="n">4</span><span>Аэропорт и дорога</span></a></li><li><a href="lesson-05.html" data-lesson="5"><span class="n">5</span><span>На занятии: вопросы преподавателю</span></a></li><li><a href="lesson-06.html" data-lesson="6"><span class="n">6</span><span>Жильё и отель</span></a></li><li><a href="lesson-07.html" data-lesson="7"><span class="n">7</span><span>Small talk с однокурсниками и коллегами</span></a></li><li><a href="lesson-08.html" data-lesson="8"><span class="n">8</span><span>Письма и сообщения по-деловому</span></a></li><li><a href="lesson-09.html" data-lesson="9" aria-current=page><span class="n">9</span><span>Кафе, магазин, деньги</span></a></li><li><a href="lesson-10.html" data-lesson="10"><span class="n">10</span><span>Помощь, здоровье, проблемы</span></a></li></ol><h3>Модуль 2: к уровню B1</h3><ol><li><a href="lesson-11.html" data-lesson="11"><span class="n">11</span><span>Мой день и привычки</span></a></li><li><a href="lesson-12.html" data-lesson="12"><span class="n">12</span><span>Прямо сейчас: звонки и видеосвязь</span></a></li><li><a href="lesson-13.html" data-lesson="13"><span class="n">13</span><span>Планы и договорённости: be going to</span></a></li><li><a href="lesson-14.html" data-lesson="14"><span class="n">14</span><span>Транспорт в городе: такси, метро и дорога</span></a></li><li><a href="lesson-15.html" data-lesson="15"><span class="n">15</span><span>Лекция на слух: как понять структуру и вести конспект</span></a></li><li><a href="lesson-16.html" data-lesson="16"><span class="n">16</span><span>Рассказ о поездке: неправильные глаголы в прошедшем времени</span></a></li><li><a href="lesson-17.html" data-lesson="17"><span class="n">17</span><span>Сравнения: выбрать отель, курс и квартиру</span></a></li><li><a href="lesson-18.html" data-lesson="18"><span class="n">18</span><span>Работа в группе: предложить идею и вежливо поспорить</span></a></li><li><a href="lesson-19.html" data-lesson="19"><span class="n">19</span><span>Мой опыт: Have you ever…? и Present Perfect</span></a></li><li><a href="lesson-20.html" data-lesson="20"><span class="n">20</span><span>Повторение модуля 2: рассказ о себе на 2 минуты</span></a></li></ol><h3>Модуль 3: к уровню B1+</h3><ol><li><a href="lesson-21.html" data-lesson="21"><span class="n">21</span><span>Письмо преподавателю: просим продлить дедлайн</span></a></li></ol></div>
+</dialog>
 <script>
 {
 const D={"n": 9, "route": [[1, "Приветствия и знакомство"], [2, "Цифры, цены, время и даты"], [3, "Рассказ о себе: учёба и работа"], [4, "Аэропорт и дорога"], [5, "На занятии: вопросы преподавателю"], [6, "Жильё и отель"], [7, "Small talk с однокурсниками и коллегами"], [8, "Письма и сообщения по-деловому"], [9, "Кафе, магазин, деньги"], [10, "Помощь, здоровье, проблемы"]], "snd": [["water", "В Америке «уадэр», t звучит почти как «д».", "A glass of water, please.", "(э глас ов уадэр, плиз)"], ["check / bill", "Счёт. В Америке check, в Британии bill.", "Can I have the check, please?", "(кэн ай хэв зэ чек, плиз)"], ["menu", "Звучит «мэнью».", "Can I see the menu?", "(кэн ай си зэ мэнью)"], ["size", "Размер. «сайз» со звонким «з».", "a smaller size", "(э смолэ сайз)"], ["tip", "Чаевые. В США обычно 15–20% в кафе.", "Is the tip included?", "(из зэ тип инклудид)"]], "phr": [["В кафе", [["A table for two, please.", "э тэйбл фо ту, плиз", "Столик на двоих, пожалуйста."], ["Can I see the menu?", "кэн ай си зэ мэнью", "Можно меню?"], ["I'd like a coffee, please.", "айд лайк э кофи, плиз", "Мне кофе, пожалуйста."], ["Can I have the check, please?", "кэн ай хэв зэ чек, плиз", "Можно счёт?"], ["For here or to go?", "фо хиэ о ту гоу", "Здесь или с собой? (спросят тебя)"]]], ["Особые пожелания", [["I'm vegetarian.", "айм вэджитэриэн", "Я вегетарианка."], ["Without sugar, please.", "уизаут шугэ, плиз", "Без сахара, пожалуйста."], ["Does it have nuts?", "даз ит хэв натс", "Здесь есть орехи?"], ["To go, please.", "ту гоу, плиз", "С собой, пожалуйста."]]], ["В магазине", [["I'm just looking, thanks.", "айм джаст лукинг, сэнкс", "Я просто смотрю, спасибо."], ["Do you have this in a smaller size?", "ду ю хэв зис ин э смолэ сайз", "Есть размер поменьше?"], ["Can I try it on?", "кэн ай трай ит он", "Можно примерить?"], ["Where is the fitting room?", "уэа из зэ фитинг рум", "Где примерочная?"], ["I'll take it.", "айл тэйк ит", "Я возьму."]]], ["Деньги", [["Can I get a receipt?", "кэн ай гет э рисит", "Можно чек?"], ["Where is the nearest ATM?", "уэа из зэ ниэрист эй-ти-эм", "Где ближайший банкомат?"], ["I'd like to return this.", "айд лайк ту ритёрн зис", "Я хочу вернуть это."], ["Can I get a refund?", "кэн ай гет э рифанд", "Можно вернуть деньги?"]]]], "dlg": [["a", "Официант", "Hi! Are you ready to order?", "Здравствуйте! Готовы сделать заказ?"], ["b", "Ты", "Yes. I'd like a salad and a cappuccino, please.", "Да. Мне салат и капучино, пожалуйста."], ["a", "Официант", "Sure. Anything else?", "Конечно. Что-нибудь ещё?"], ["b", "Ты", "Can I have some water too? And does the salad have nuts?", "И можно воды? А в салате есть орехи?"], ["a", "Официант", "No, it doesn't.", "Нет."], ["b", "Ты", "Great, thank you.", "Отлично, спасибо."], ["b", "Ты", "Excuse me, can I have the check, please?", "Извините, можно счёт?"], ["a", "Официант", "Here you go. You can pay by card here.", "Пожалуйста. Картой можно оплатить здесь."], ["b", "Ты", "Thanks! Can I get a receipt?", "Спасибо! Можно чек?"]], "qz": [["Как попросить счёт в США?", ["Can I have the check, please?", "Give money paper.", "Can I have the receipt of eat?"], 0], ["«For here or to go?» значит…", ["Куда вы идёте?", "Здесь или с собой?", "Вы отсюда?"], 1], ["Выбери: Do you have ___ tea?", ["some", "any", "a"], 1], ["Выбери: I'd like ___ water.", ["any", "some", "an"], 1], ["Продавец спрашивает, помочь ли тебе. Ты просто смотришь:", ["I'm just looking, thanks.", "No help!", "I look only."], 0], ["Как попросить примерить?", ["Can I try it on?", "Can I wear it?", "Can I dress?"], 0], ["«Refund» это…", ["скидка", "возврат денег", "размер"], 1], ["Решила купить:", ["I'll take it.", "I take it now me.", "I buy."], 0]], "audio": {"url": "audio/lesson-09-f1b72228c109.mp3", "clips": {"A glass of water, please.": [0.0, 2.194], "Can I have the check, please?": [2.414, 4.62], "Can I see the menu?": [4.84, 6.594], "a smaller size": [6.814, 8.509], "Is the tip included?": [8.729, 10.435], "A table for two, please.": [10.655, 12.931], "I'd like a coffee, please.": [13.151, 15.845], "For here or to go?": [16.065, 17.574], "I'm vegetarian.": [17.794, 19.292], "Without sugar, please.": [19.512, 21.393], "Does it have nuts?": [21.613, 23.378], "To go, please.": [23.598, 25.107], "I'm just looking, thanks.": [25.327, 27.498], "Do you have this in a smaller size?": [27.718, 30.458], "Can I try it on?": [30.678, 32.211], "Where is the fitting room?": [32.431, 34.045], "I'll take it.": [34.265, 35.484], "Can I get a receipt?": [35.704, 37.492], "Where is the nearest ATM?": [37.712, 39.837], "I'd like to return this.": [40.057, 42.042], "Can I get a refund?": [42.262, 44.096], "Hi! Are you ready to order?": [44.316, 46.557], "Yes. I'd like a salad and a cappuccino, please.": [46.777, 51.073], "Sure. Anything else?": [51.293, 53.441], "Can I have some water too? And does the salad have nuts?": [53.661, 57.771], "No, it doesn't.": [57.991, 59.512], "Great, thank you.": [59.732, 61.148], "Excuse me, can I have the check, please?": [61.368, 64.631], "Here you go. You can pay by card here.": [64.851, 67.916], "Thanks! Can I get a receipt?": [68.136, 70.563]}, "dialog": [44.316, 70.783], "error": "Не удалось воспроизвести запись. Проверь подключение и попробуй снова."}, "t": {"listen": "Послушать", "this_lesson": "этот урок", "tr": ["[", "]"], "right": "Верно!", "correct": "Правильно: ", "answered": "Отвечено {d} из {t}.", "v_all": "Отлично, все верно! Можно идти дальше.", "v_good": "Хорошо! Повтори фразы, где ошиблась.", "v_again": "Повтори фразы урока и пройди тест ещё раз.", "mark": "Отметить урок пройденным", "marked": "✓ Урок пройден"}},T=D.t;
@@ -295,6 +316,23 @@ const progress = (() => {
   });
   return {today, read, update, addDay, streak, isDone, setDone};
 })();
+// "All lessons" button: opens the list of all lessons over the current page.
+// Without JavaScript (or with Ctrl/Cmd+click) the button is a plain link to the list on the home page.
+{
+  const menu = document.getElementById('allLessons');
+  const open = e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !menu.showModal) return;
+    e.preventDefault();
+    for (const a of menu.querySelectorAll('a[data-lesson]')) a.classList.toggle('done', progress.isDone(a.dataset.lesson));
+    menu.showModal();
+    const now = menu.querySelector('[aria-current]');
+    if (now) { now.focus({preventScroll: true}); now.scrollIntoView({block: 'center'}); }
+  };
+  document.querySelectorAll('a[data-all]').forEach(a => a.addEventListener('click', open));
+  // A click on the dark area outside the list or on × closes it (Esc works by itself).
+  menu.addEventListener('click', e => { if (e.target === menu || e.target.closest('.x')) menu.close(); });
+  addEventListener('pagehide', () => menu.close());
+}
 
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');

@@ -63,6 +63,23 @@ p{margin:0 0 12px;max-width:68ch}
 nav.scroll{display:flex;gap:8px;white-space:nowrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
 nav.scroll a{color:var(--ink);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-size:15px}
 nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--ink)}
+nav.scroll{position:sticky;top:0;z-index:5}
+nav.scroll a.all{position:sticky;left:0;z-index:1;background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800;box-shadow:0 0 0 6px var(--bg)}
+.menu{width:min(680px,calc(100vw - 24px));max-width:none;height:fit-content;max-height:min(86vh,86dvh);padding:0;border:0;border-radius:18px;background:var(--bg);color:var(--ink);overflow:hidden}
+.menu[open]{display:flex;flex-direction:column}
+.menu::backdrop{background:rgba(0,0,0,.6)}
+.menu .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 12px 22px;background:var(--sign);color:#121212}
+.menu .bar h2{font-size:24px;margin:0}
+.menu .x{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#121212;color:#fff;font-size:26px;line-height:1}
+.menu .list{overflow-y:auto;overscroll-behavior:contain;padding:0 12px 16px}
+.menu h3{margin:18px 10px 6px;font-size:15px;color:var(--soft)}
+.menu ol{list-style:none;margin:0;padding:0}
+.menu li a{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;min-height:48px;padding:7px 10px;border-radius:12px;color:var(--ink);text-decoration:none;line-height:1.3}
+.menu li a:hover{background:var(--zone)}
+.menu li a:focus-visible{outline-offset:-3px}
+.menu .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-size:15px;font-weight:800}
+.menu .done .n{background:#0a7a3d;color:#fff}
+.menu [aria-current]{background:var(--zone);font-weight:800}.menu [aria-current]:not(.done) .n{background:var(--sign);color:#121212}
 .scroll{overflow-x:auto}.scroll a{flex:none}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -176,7 +193,7 @@ a.play{display:inline-flex;align-items:center;text-decoration:none}
 </header>
 
 <nav class="scroll" aria-label="Lesson sections">
-<a href="index.html">All lessons</a><a href="#sounds">Hearing numbers</a><a href="#phrases">Phrases</a><a href="#grammar">at, on, in</a><a href="#dialog">Dialogue</a><a href="#quiz">Quiz</a><a href="#homework">Homework</a><a href="#next">Next</a><a href="review.html">Review</a>
+<a class="all" href="index.html#all" data-all aria-haspopup="dialog"><span aria-hidden="true">☰</span> All lessons</a><a href="#sounds">Hearing numbers</a><a href="#phrases">Phrases</a><a href="#grammar">at, on, in</a><a href="#dialog">Dialogue</a><a href="#quiz">Quiz</a><a href="#homework">Homework</a><a href="#next">Next</a><a href="review.html">Review</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -259,10 +276,14 @@ a.play{display:inline-flex;align-items:center;text-decoration:none}
 <span class="gate">Next: lesson 3</span>
 <h2>About me: study and work</h2>
 <p class="lead">Say what you do and what you study. Verbs in the present tense.</p>
-<div class="pager"><a href="lesson-01.html">← Lesson 1</a><a href="index.html">All lessons</a><a class="go" href="lesson-03.html">Lesson 3 →</a></div>
+<div class="pager"><a href="lesson-01.html">← Lesson 1</a><a href="index.html#all" data-all aria-haspopup="dialog">All lessons</a><a class="go" href="lesson-03.html">Lesson 3 →</a></div>
 </div>
 </section>
 
+<dialog class="menu" id="allLessons" aria-labelledby="allLessonsTitle">
+<div class="bar"><h2 id="allLessonsTitle">All lessons</h2><button class="x" type="button" aria-label="Close">×</button></div>
+<div class="list"><h3>Module 1: the basics</h3><ol><li><a href="lesson-01.html" data-lesson="1"><span class="n">1</span><span>Hello and nice to meet you</span></a></li><li><a href="lesson-02.html" data-lesson="2" aria-current=page><span class="n">2</span><span>Numbers, prices, time and dates</span></a></li><li><a href="lesson-03.html" data-lesson="3"><span class="n">3</span><span>About me: study and work</span></a></li><li><a href="lesson-04.html" data-lesson="4"><span class="n">4</span><span>At the airport and on the road</span></a></li><li><a href="lesson-05.html" data-lesson="5"><span class="n">5</span><span>In class: questions for the professor</span></a></li><li><a href="lesson-06.html" data-lesson="6"><span class="n">6</span><span>Hotels and apartments</span></a></li><li><a href="lesson-07.html" data-lesson="7"><span class="n">7</span><span>Small talk with classmates and coworkers</span></a></li><li><a href="lesson-08.html" data-lesson="8"><span class="n">8</span><span>Emails and messages for study and work</span></a></li><li><a href="lesson-09.html" data-lesson="9"><span class="n">9</span><span>Cafés, shops and money</span></a></li><li><a href="lesson-10.html" data-lesson="10"><span class="n">10</span><span>Help, health and problems</span></a></li></ol><h3>Module 2: toward B1</h3><ol><li><a href="lesson-11.html" data-lesson="11"><span class="n">11</span><span>My day and my habits</span></a></li><li><a href="lesson-12.html" data-lesson="12"><span class="n">12</span><span>Right now: calls and video meetings</span></a></li><li><a href="lesson-13.html" data-lesson="13"><span class="n">13</span><span>Plans and arrangements: be going to</span></a></li><li><a href="lesson-14.html" data-lesson="14"><span class="n">14</span><span>Getting around the city: taxi, subway and directions</span></a></li><li><a href="lesson-15.html" data-lesson="15"><span class="n">15</span><span>Listening to a lecture: follow the structure and take notes</span></a></li><li><a href="lesson-16.html" data-lesson="16"><span class="n">16</span><span>Tell a travel story: irregular verbs in the past</span></a></li><li><a href="lesson-17.html" data-lesson="17"><span class="n">17</span><span>Compare and choose: a hotel, a course, an apartment</span></a></li><li><a href="lesson-18.html" data-lesson="18"><span class="n">18</span><span>Group work: share ideas and disagree politely</span></a></li><li><a href="lesson-19.html" data-lesson="19"><span class="n">19</span><span>Your experience: Have you ever…? and the Present Perfect</span></a></li><li><a href="lesson-20.html" data-lesson="20"><span class="n">20</span><span>Module 2 review: talk about yourself for 2 minutes</span></a></li></ol><h3>Module 3: toward B1+</h3><ol><li><a href="lesson-21.html" data-lesson="21"><span class="n">21</span><span>Email a professor: ask for more time</span></a></li></ol></div>
+</dialog>
 <script>
 {
 const D={"n": 2, "route": [[1, "Hello and nice to meet you"], [2, "Numbers, prices, time and dates"], [3, "About me: study and work"], [4, "At the airport and on the road"], [5, "In class: questions for the professor"], [6, "Hotels and apartments"], [7, "Small talk with classmates and coworkers"], [8, "Emails and messages for study and work"], [9, "Cafés, shops and money"], [10, "Help, health and problems"]], "snd": [["13 and 30", "thirTEEN: the stress is at the end, with a long \"ee\". THIRty: the stress is at the start.", "thirteen, thirty", "/θɜrˈtin, ˈθɜrti/"], ["15 and 50", "The same: fifTEEN and FIFty. Listen for where the voice is strong.", "fifteen, fifty", "/fɪfˈtin, ˈfɪfti/"], ["0 = oh", "In phone, room and flight numbers, people often say zero as \"oh\".", "room two oh five", "/rum tu oʊ faɪv/"], ["1st, 2nd, 3rd", "For dates, use ordinal numbers: first, second, third.", "the first, the second, the third", "/ðə fɜrst, ðə ˈsɛkənd, ðə θɜrd/"], ["$12.50", "Say a price in two parts: twelve, fifty.", "twelve fifty", "/twɛlv ˈfɪfti/"]], "phr": [["Numbers", [["zero, one, two, three", "ˈzɪroʊ wʌn tu θri", "0, 1, 2, 3"], ["four, five, six, seven", "fɔr faɪv sɪks ˈsɛvən", "4, 5, 6, 7"], ["eight, nine, ten", "eɪt naɪn tɛn", "8, 9, 10"], ["eleven, twelve, thirteen", "ɪˈlɛvən twɛlv θɜrˈtin", "11, 12, 13"], ["twenty, thirty, forty, fifty", "ˈtwɛnti ˈθɜrti ˈfɔrti ˈfɪfti", "20, 30, 40, 50"], ["sixty, seventy, eighty, ninety", "ˈsɪksti ˈsɛvənti ˈeɪti ˈnaɪnti", "60, 70, 80, 90"], ["twenty-five", "ˌtwɛntiˈfaɪv", "25"], ["one hundred", "wʌn ˈhʌndrəd", "100"]]], ["Prices", [["How much is it?", "haʊ mʌtʃ ɪz ɪt", "Ask the price."], ["It's fifteen dollars.", "ɪts fɪfˈtin ˈdɑlərz", ""], ["That's too expensive.", "ðæts tu ɪkˈspɛnsɪv", "The price is too high for you."], ["Can I pay by card?", "kæn aɪ peɪ baɪ kɑrd", ""], ["Do you take cash?", "du ju teɪk kæʃ", "cash = paper money and coins"]]], ["Time", [["What time is it?", "wʌt taɪm ɪz ɪt", ""], ["It's nine o'clock.", "ɪts naɪn əˈklɑk", "9:00"], ["It's half past six.", "ɪts hæf pæst sɪks", "6:30"], ["It's a quarter to ten.", "ɪts ə ˈkwɔrtər tə tɛn", "9:45"], ["What time does it start?", "wʌt taɪm dʌz ɪt stɑrt", ""]]], ["Dates and deadlines", [["What's the date today?", "wʌts ðə deɪt təˈdeɪ", ""], ["It's the twentieth of December.", "ɪts ðə ˈtwɛntiəθ əv dɪˈsɛmbər", "December 20"], ["The deadline is on Friday.", "ðə ˈdɛdlaɪn ɪz ɑn ˈfraɪdeɪ", "deadline = the last day to finish something"], ["See you next week.", "si ju nɛkst wik", ""], ["Monday, Tuesday, Wednesday", "ˈmʌndeɪ ˈtuzdeɪ ˈwɛnzdeɪ", "In Wednesday, the first d is silent."]]]], "dlg": [["b", "You", "Excuse me, how much is this?", ""], ["a", "Cashier", "It's twelve fifty.", "$12.50"], ["b", "You", "Sorry, twelve or twenty?", "Check a number when you are not sure."], ["a", "Cashier", "Twelve. One, two. Twelve dollars fifty.", ""], ["b", "You", "OK. Can I pay by card?", ""], ["a", "Cashier", "Sure.", "Sure = yes, of course"], ["b", "You", "What time do you close today?", ""], ["a", "Cashier", "At nine p.m. And on Sunday at six.", "p.m. = after 12 noon"], ["b", "You", "Great, thank you!", ""]], "qz": [["How do you say 13?", ["thirty", "thirteen", "three"], 1], ["How do you ask the price?", ["How much is it?", "How many is it?", "What price you?"], 0], ["6:30 is…", ["half past seven", "half past six", "six thirty-six"], 1], ["Choose: ___ Monday", ["at", "in", "on"], 2], ["Choose: ___ 9 o'clock", ["at", "on", "in"], 0], ["Choose: ___ December", ["on", "in", "at"], 1], ["How do you say the date May 1?", ["the one of May", "the first of May", "May one-th"], 1], ["You did not hear a number well. What do you say?", ["Sorry, fifteen or fifty?", "What?", "No."], 0]], "audio": {"url": "../audio/lesson-02-23ab0ee7f1c7.mp3", "clips": {"thirteen, thirty": [0.0, 1.579], "fifteen, fifty": [1.799, 3.39], "room two oh five": [3.61, 5.258], "the first, the second, the third": [5.478, 7.94], "twelve fifty": [8.16, 9.553], "zero, one, two, three": [9.773, 12.293], "four, five, six, seven": [12.513, 14.951], "eight, nine, ten": [15.171, 16.831], "eleven, twelve, thirteen": [17.051, 19.396], "twenty, thirty, forty, fifty": [19.616, 22.879], "sixty, seventy, eighty, ninety": [23.099, 25.711], "twenty-five": [25.931, 27.243], "one hundred": [27.463, 28.648], "How much is it?": [28.868, 30.226], "It's fifteen dollars.": [30.446, 32.385], "That's too expensive.": [32.605, 34.288], "Can I pay by card?": [34.508, 36.331], "Do you take cash?": [36.551, 38.305], "What time is it?": [38.525, 40.011], "It's nine o'clock.": [40.231, 41.81], "It's half past six.": [42.03, 44.027], "It's a quarter to ten.": [44.247, 45.884], "What time does it start?": [46.104, 48.159], "What's the date today?": [48.379, 50.12], "It's the twentieth of December.": [50.34, 52.372], "The deadline is on Friday.": [52.592, 54.671], "See you next week.": [54.891, 56.632], "Monday, Tuesday, Wednesday": [56.852, 59.325], "Excuse me, how much is this?": [59.545, 62.088], "It's twelve fifty.": [62.308, 63.899], "Sorry, twelve or twenty?": [64.119, 66.081], "Twelve. One, two. Twelve dollars fifty.": [66.301, 69.633], "OK. Can I pay by card?": [69.853, 72.291], "Sure.": [72.511, 73.452], "What time do you close today?": [73.672, 75.785], "At nine p.m. And on Sunday at six.": [76.005, 79.256], "Great, thank you!": [79.476, 80.892]}, "dialog": [59.545, 81.112], "error": "Could not play the recording. Check your connection and try again."}, "t": {"listen": "Listen", "this_lesson": "this lesson", "tr": ["/", "/"], "right": "Correct!", "correct": "Correct answer: ", "answered": "{d} of {t} answered.", "v_all": "Excellent, all correct! You are ready for the next lesson.", "v_good": "Good job! Repeat the phrases you missed.", "v_again": "Repeat the phrases of this lesson and try the quiz again.", "mark": "Mark this lesson as done", "marked": "✓ Lesson done"}},T=D.t;
@@ -304,6 +325,23 @@ const progress = (() => {
   });
   return {today, read, update, addDay, streak, isDone, setDone};
 })();
+// "All lessons" button: opens the list of all lessons over the current page.
+// Without JavaScript (or with Ctrl/Cmd+click) the button is a plain link to the list on the home page.
+{
+  const menu = document.getElementById('allLessons');
+  const open = e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !menu.showModal) return;
+    e.preventDefault();
+    for (const a of menu.querySelectorAll('a[data-lesson]')) a.classList.toggle('done', progress.isDone(a.dataset.lesson));
+    menu.showModal();
+    const now = menu.querySelector('[aria-current]');
+    if (now) { now.focus({preventScroll: true}); now.scrollIntoView({block: 'center'}); }
+  };
+  document.querySelectorAll('a[data-all]').forEach(a => a.addEventListener('click', open));
+  // A click on the dark area outside the list or on × closes it (Esc works by itself).
+  menu.addEventListener('click', e => { if (e.target === menu || e.target.closest('.x')) menu.close(); });
+  addEventListener('pagehide', () => menu.close());
+}
 
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');
