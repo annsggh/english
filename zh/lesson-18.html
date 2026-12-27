@@ -63,6 +63,23 @@ p{margin:0 0 12px;max-width:68ch}
 nav.scroll{display:flex;gap:8px;white-space:nowrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
 nav.scroll a{color:var(--ink);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-size:15px}
 nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--ink)}
+nav.scroll{position:sticky;top:0;z-index:5}
+nav.scroll a.all{position:sticky;left:0;z-index:1;background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800;box-shadow:0 0 0 6px var(--bg)}
+.menu{width:min(680px,calc(100vw - 24px));max-width:none;height:fit-content;max-height:min(86vh,86dvh);padding:0;border:0;border-radius:18px;background:var(--bg);color:var(--ink);overflow:hidden}
+.menu[open]{display:flex;flex-direction:column}
+.menu::backdrop{background:rgba(0,0,0,.6)}
+.menu .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 12px 22px;background:var(--sign);color:#121212}
+.menu .bar h2{font-size:24px;margin:0}
+.menu .x{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#121212;color:#fff;font-size:26px;line-height:1}
+.menu .list{overflow-y:auto;overscroll-behavior:contain;padding:0 12px 16px}
+.menu h3{margin:18px 10px 6px;font-size:15px;color:var(--soft)}
+.menu ol{list-style:none;margin:0;padding:0}
+.menu li a{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;min-height:48px;padding:7px 10px;border-radius:12px;color:var(--ink);text-decoration:none;line-height:1.3}
+.menu li a:hover{background:var(--zone)}
+.menu li a:focus-visible{outline-offset:-3px}
+.menu .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-size:15px;font-weight:800}
+.menu .done .n{background:#0a7a3d;color:#fff}
+.menu [aria-current]{background:var(--zone);font-weight:800}.menu [aria-current]:not(.done) .n{background:var(--sign);color:#121212}
 .scroll{overflow-x:auto}.scroll a{flex:none}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -176,7 +193,7 @@ a.play{display:inline-flex;align-items:center;text-decoration:none}
 </header>
 
 <nav class="scroll" aria-label="本课内容">
-<a href="index.html">全部课程</a><a href="#sounds">发音</a><a href="#phrases">句子</a><a href="#grammar">提建议</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a><a href="review.html">复习</a>
+<a class="all" href="index.html#all" data-all aria-haspopup="dialog"><span aria-hidden="true">☰</span> 全部课程</a><a href="#sounds">发音</a><a href="#phrases">句子</a><a href="#grammar">提建议</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a><a href="review.html">复习</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -250,10 +267,14 @@ a.play{display:inline-flex;align-items:center;text-decoration:none}
 <span class="gate">下一课：第19课</span>
 <h2>谈谈你的经历：Have you ever…? 和现在完成时</h2>
 <p class="lead">怎样询问和讲述经历：Have you ever been to Japan? I've never tried it, I haven't finished yet. 什么时候说 have been，什么时候说 went。</p>
-<div class="pager"><a href="lesson-17.html">← 第17课</a><a href="index.html">全部课程</a><a class="go" href="lesson-19.html">第19课 →</a></div>
+<div class="pager"><a href="lesson-17.html">← 第17课</a><a href="index.html#all" data-all aria-haspopup="dialog">全部课程</a><a class="go" href="lesson-19.html">第19课 →</a></div>
 </div>
 </section>
 
+<dialog class="menu" id="allLessons" aria-labelledby="allLessonsTitle">
+<div class="bar"><h2 id="allLessonsTitle">全部课程</h2><button class="x" type="button" aria-label="关闭">×</button></div>
+<div class="list"><h3>第一单元：基础</h3><ol><li><a href="lesson-01.html" data-lesson="1"><span class="n">1</span><span>你好，很高兴认识你</span></a></li><li><a href="lesson-02.html" data-lesson="2"><span class="n">2</span><span>数字、价格、时间和日期</span></a></li><li><a href="lesson-03.html" data-lesson="3"><span class="n">3</span><span>介绍自己：学习和工作</span></a></li><li><a href="lesson-04.html" data-lesson="4"><span class="n">4</span><span>在机场和路上</span></a></li><li><a href="lesson-05.html" data-lesson="5"><span class="n">5</span><span>课堂上：向老师提问</span></a></li><li><a href="lesson-06.html" data-lesson="6"><span class="n">6</span><span>酒店和公寓</span></a></li><li><a href="lesson-07.html" data-lesson="7"><span class="n">7</span><span>和同学、同事闲聊（small talk）</span></a></li><li><a href="lesson-08.html" data-lesson="8"><span class="n">8</span><span>学习和工作中的邮件与消息</span></a></li><li><a href="lesson-09.html" data-lesson="9"><span class="n">9</span><span>咖啡馆、商店和钱</span></a></li><li><a href="lesson-10.html" data-lesson="10"><span class="n">10</span><span>求助、健康和遇到问题</span></a></li></ol><h3>第二单元：迈向 B1</h3><ol><li><a href="lesson-11.html" data-lesson="11"><span class="n">11</span><span>我的一天和日常习惯</span></a></li><li><a href="lesson-12.html" data-lesson="12"><span class="n">12</span><span>此刻：打电话和视频会议</span></a></li><li><a href="lesson-13.html" data-lesson="13"><span class="n">13</span><span>计划和约定：be going to</span></a></li><li><a href="lesson-14.html" data-lesson="14"><span class="n">14</span><span>城市出行：出租车、地铁和问路</span></a></li><li><a href="lesson-15.html" data-lesson="15"><span class="n">15</span><span>听懂大学课：抓住结构、做好笔记</span></a></li><li><a href="lesson-16.html" data-lesson="16"><span class="n">16</span><span>讲述一次旅行：过去时的不规则动词</span></a></li><li><a href="lesson-17.html" data-lesson="17"><span class="n">17</span><span>比较和选择：酒店、课程、公寓</span></a></li><li><a href="lesson-18.html" data-lesson="18" aria-current=page><span class="n">18</span><span>小组合作：提出想法，礼貌地表示不同意</span></a></li><li><a href="lesson-19.html" data-lesson="19"><span class="n">19</span><span>谈谈你的经历：Have you ever…? 和现在完成时</span></a></li><li><a href="lesson-20.html" data-lesson="20"><span class="n">20</span><span>第二单元复习：用两分钟介绍自己</span></a></li></ol><h3>第三单元：迈向 B1+</h3><ol><li><a href="lesson-21.html" data-lesson="21"><span class="n">21</span><span>给教授写邮件：申请延期交作业</span></a></li></ol></div>
+</dialog>
 <script>
 {
 const D={"n": 18, "route": [[11, "我的一天和日常习惯"], [12, "此刻：打电话和视频会议"], [13, "计划和约定：be going to"], [14, "城市出行：出租车、地铁和问路"], [15, "听懂大学课：抓住结构、做好笔记"], [16, "讲述一次旅行：过去时的不规则动词"], [17, "比较和选择：酒店、课程、公寓"], [18, "小组合作：提出想法，礼貌地表示不同意"], [19, "谈谈你的经历：Have you ever…? 和现在完成时"], [20, "第二单元复习：用两分钟介绍自己"]], "snd": [["could", "可以、能够（语气委婉）。字母 l 不发音。在句子中间读得又短又轻：/kəd/。", "We could split the work.", "/wi kəd splɪt ðə wɝk/"], ["agree", "同意。重音在第二个音节，/i/ 要读长：uh-GREE。", "I agree with you.", "/aɪ əˈɡri wɪð ju/"], ["What if we", "如果我们……怎么样？几个词连着读。美式英语里，两个元音之间的 t 很像快速的 d：/wʌɾɪf/。", "What if we start with a survey?", "/wʌɾ ɪf wi stɑrt wɪð ə ˈsɝveɪ/"], ["point, but", "point 后面稍微停一下，再轻轻地说 but。这样听起来更委婉。", "I see your point, but we don't have much time.", "/aɪ si jʊr pɔɪnt | bət wi doʊnt hæv mʌtʃ taɪm/"], ["let's", "我们……吧。一个很短的词，结尾是 /ts/。不要漏掉 s。", "Let's vote on it.", "/lɛts voʊt ˈɑn ɪt/"]], "phr": [["提出想法", [["What if we start with a survey?", "wʌɾ ɪf wi stɑrt wɪð ə ˈsɝveɪ", "我们先做个调查怎么样？"], ["We could split the work.", "wi kəd splɪt ðə wɝk", "我们可以分工。"], ["How about meeting on Tuesday?", "haʊ əˈbaʊt ˈmitɪŋ ɑn ˈtuzdeɪ", "星期二见面怎么样？"], ["Why don't we make a shared document?", "waɪ doʊnt wi meɪk ə ʃɛrd ˈdɑkjəmənt", "我们建一个共享文档吧？"], ["Let's keep it simple.", "lɛts kip ɪt ˈsɪmpəl", "我们别弄得太复杂。"]]], ["表示同意", [["I agree with you.", "aɪ əˈɡri wɪð ju", "我同意你的看法。"], ["That's a great idea.", "ðæts ə ɡreɪt aɪˈdiə", "这个主意很棒。"], ["That makes sense.", "ðæt meɪks sɛns", "有道理。"], ["That works for me.", "ðæt wɝks fər mi", "我可以。（这个安排适合我）"], ["I was thinking the same thing.", "aɪ wəz ˈθɪŋkɪŋ ðə seɪm θɪŋ", "我也是这么想的。"]]], ["礼貌地反对", [["I see your point, but we don't have much time.", "aɪ si jʊr pɔɪnt bət wi doʊnt hæv mʌtʃ taɪm", "我明白你的意思，但是我们时间不多。"], ["That's true, but it's a lot of work.", "ðæts tru bət ɪts ə lɑt əv wɝk", "没错，但是工作量很大。"], ["I'm not sure about that.", "aɪm nɑt ʃʊr əˈbaʊt ðæt", "这一点我不太确定。"], ["I see it a little differently.", "aɪ si ɪt ə ˈlɪtəl ˈdɪfrəntli", "我的看法有点不一样。"], ["Could we try something else?", "kʊd wi traɪ ˈsʌmθɪŋ ɛls", "我们可以试试别的办法吗？"]]], ["分工和决定", [["What do you think?", "wʌt də ju θɪŋk", "你觉得呢？"], ["Who wants to do the slides?", "hu wɑnts tə du ðə slaɪdz", "谁想做幻灯片？"], ["I can do the introduction.", "aɪ kən du ði ˌɪntrəˈdʌkʃən", "我可以做开头的介绍。"], ["Let's vote on it.", "lɛts voʊt ˈɑn ɪt", "我们投票决定吧。"], ["Are we all on the same page?", "ɑr wi ɔl ɑn ðə seɪm peɪdʒ", "大家的理解都一致吗？（字面意思：我们都在同一页上吗？）"]]]], "dlg": [["a", "同学", "Okay, our presentation is next Friday. Any ideas?", "好，我们的演示在下周五。有什么想法吗？"], ["b", "你", "What if we start with a short survey?", "我们先做个简短的调查怎么样？"], ["a", "同学", "I like it, but we only have one week.", "我喜欢，但是我们只有一个星期。"], ["b", "你", "I see your point, but five questions are enough.", "我明白你的意思，但是五个问题就够了。"], ["a", "同学", "That's true. How about asking students in the library?", "没错。去图书馆问学生怎么样？"], ["b", "你", "That makes sense. We could also put it online.", "有道理。我们也可以把它放到网上。"], ["a", "同学", "I'm not sure about that. A lot of people don't answer online surveys.", "这一点我不太确定。很多人不回答网上的调查。"], ["b", "你", "Okay, that's fair. Let's just go to the library.", "好，你说得有理。那我们就去图书馆吧。"], ["a", "同学", "Great. Who wants to do the slides?", "太好了。谁想做幻灯片？"], ["b", "你", "I can do them. Could you write the introduction?", "我可以做。你能写开头的介绍吗？"]], "qz": [["请选择：How about ___ on Tuesday?", ["meet", "meeting", "to meet"], 1], ["选出正确的句子：", ["I agree with you.", "I am agree with you.", "I agree you."], 0], ["请选择：Let's ___ on it.", ["voting", "to vote", "vote"], 2], ["同学的想法太贵了。哪个回答有礼貌？", ["You're wrong.", "I see your point, but it's too expensive.", "That's a bad idea."], 1], ["“That works for me” 的意思是：", ["I work a lot.", "This is my job.", "This plan is good for me."], 2], ["请选择：Why don't we ___ a shared document?", ["make", "making", "to make"], 0], ["“Are we all on the same page?” 的意思是：", ["Do we all understand and agree?", "Are we all reading one book?", "Is the document open?"], 0], ["请选择：What if we ___ with a survey?", ["starting", "start", "to start"], 1]], "audio": {"url": "../audio/lesson-18-88b1652e1851.mp3", "clips": {"We could split the work.": [0.0, 1.567], "I agree with you.": [1.787, 3.355], "What if we start with a survey?": [3.575, 5.816], "I see your point, but we don't have much time.": [6.036, 9.496], "Let's vote on it.": [9.716, 11.248], "How about meeting on Tuesday?": [11.468, 13.523], "Why don't we make a shared document?": [13.743, 16.089], "Let's keep it simple.": [16.309, 18.027], "That's a great idea.": [18.247, 19.977], "That makes sense.": [20.197, 21.66], "That works for me.": [21.88, 23.482], "I was thinking the same thing.": [23.702, 25.757], "That's true, but it's a lot of work.": [25.977, 28.706], "I'm not sure about that.": [28.926, 30.992], "I see it a little differently.": [31.212, 33.325], "Could we try something else?": [33.545, 35.775], "What do you think?": [35.995, 37.423], "Who wants to do the slides?": [37.643, 39.942], "I can do the introduction.": [40.162, 42.24], "Are we all on the same page?": [42.46, 44.875], "Okay, our presentation is next Friday. Any ideas?": [45.095, 49.333], "What if we start with a short survey?": [49.553, 52.06], "I like it, but we only have one week.": [52.28, 55.369], "I see your point, but five questions are enough.": [55.589, 59.327], "That's true. How about asking students in the library?": [59.547, 63.262], "That makes sense. We could also put it online.": [63.482, 66.699], "I'm not sure about that. A lot of people don't answer online surveys.": [66.919, 72.039], "Okay, that's fair. Let's just go to the library.": [72.259, 75.986], "Great. Who wants to do the slides?": [76.206, 78.899], "I can do them. Could you write the introduction?": [79.119, 82.149]}, "dialog": [45.095, 82.369], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。", "mark": "标记本课为已完成", "marked": "✓ 本课已完成"}},T=D.t;
@@ -295,6 +316,23 @@ const progress = (() => {
   });
   return {today, read, update, addDay, streak, isDone, setDone};
 })();
+// "All lessons" button: opens the list of all lessons over the current page.
+// Without JavaScript (or with Ctrl/Cmd+click) the button is a plain link to the list on the home page.
+{
+  const menu = document.getElementById('allLessons');
+  const open = e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !menu.showModal) return;
+    e.preventDefault();
+    for (const a of menu.querySelectorAll('a[data-lesson]')) a.classList.toggle('done', progress.isDone(a.dataset.lesson));
+    menu.showModal();
+    const now = menu.querySelector('[aria-current]');
+    if (now) { now.focus({preventScroll: true}); now.scrollIntoView({block: 'center'}); }
+  };
+  document.querySelectorAll('a[data-all]').forEach(a => a.addEventListener('click', open));
+  // A click on the dark area outside the list or on × closes it (Esc works by itself).
+  menu.addEventListener('click', e => { if (e.target === menu || e.target.closest('.x')) menu.close(); });
+  addEventListener('pagehide', () => menu.close());
+}
 
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');

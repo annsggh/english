@@ -63,6 +63,23 @@ p{margin:0 0 12px;max-width:68ch}
 nav.scroll{display:flex;gap:8px;white-space:nowrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
 nav.scroll a{color:var(--ink);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-size:15px}
 nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--ink)}
+nav.scroll{position:sticky;top:0;z-index:5}
+nav.scroll a.all{position:sticky;left:0;z-index:1;background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800;box-shadow:0 0 0 6px var(--bg)}
+.menu{width:min(680px,calc(100vw - 24px));max-width:none;height:fit-content;max-height:min(86vh,86dvh);padding:0;border:0;border-radius:18px;background:var(--bg);color:var(--ink);overflow:hidden}
+.menu[open]{display:flex;flex-direction:column}
+.menu::backdrop{background:rgba(0,0,0,.6)}
+.menu .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 12px 22px;background:var(--sign);color:#121212}
+.menu .bar h2{font-size:24px;margin:0}
+.menu .x{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#121212;color:#fff;font-size:26px;line-height:1}
+.menu .list{overflow-y:auto;overscroll-behavior:contain;padding:0 12px 16px}
+.menu h3{margin:18px 10px 6px;font-size:15px;color:var(--soft)}
+.menu ol{list-style:none;margin:0;padding:0}
+.menu li a{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;min-height:48px;padding:7px 10px;border-radius:12px;color:var(--ink);text-decoration:none;line-height:1.3}
+.menu li a:hover{background:var(--zone)}
+.menu li a:focus-visible{outline-offset:-3px}
+.menu .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-size:15px;font-weight:800}
+.menu .done .n{background:#0a7a3d;color:#fff}
+.menu [aria-current]{background:var(--zone);font-weight:800}.menu [aria-current]:not(.done) .n{background:var(--sign);color:#121212}
 .scroll{overflow-x:auto}.scroll a{flex:none}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -176,7 +193,7 @@ a.play{display:inline-flex;align-items:center;text-decoration:none}
 </header>
 
 <nav class="scroll" aria-label="本课内容">
-<a href="index.html">全部课程</a><a href="#sounds">发音</a><a href="#phrases">句子</a><a href="#grammar">介词</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a><a href="review.html">复习</a>
+<a class="all" href="index.html#all" data-all aria-haspopup="dialog"><span aria-hidden="true">☰</span> 全部课程</a><a href="#sounds">发音</a><a href="#phrases">句子</a><a href="#grammar">介词</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a><a href="review.html">复习</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -250,10 +267,14 @@ a.play{display:inline-flex;align-items:center;text-decoration:none}
 <span class="gate">下一课：第15课</span>
 <h2>听懂大学课：抓住结构、做好笔记</h2>
 <p class="lead">用信号词判断老师接下来要讲什么：First of all, In contrast, To sum up。还有快速记笔记的方法，以及没听清时怎么问。</p>
-<div class="pager"><a href="lesson-13.html">← 第13课</a><a href="index.html">全部课程</a><a class="go" href="lesson-15.html">第15课 →</a></div>
+<div class="pager"><a href="lesson-13.html">← 第13课</a><a href="index.html#all" data-all aria-haspopup="dialog">全部课程</a><a class="go" href="lesson-15.html">第15课 →</a></div>
 </div>
 </section>
 
+<dialog class="menu" id="allLessons" aria-labelledby="allLessonsTitle">
+<div class="bar"><h2 id="allLessonsTitle">全部课程</h2><button class="x" type="button" aria-label="关闭">×</button></div>
+<div class="list"><h3>第一单元：基础</h3><ol><li><a href="lesson-01.html" data-lesson="1"><span class="n">1</span><span>你好，很高兴认识你</span></a></li><li><a href="lesson-02.html" data-lesson="2"><span class="n">2</span><span>数字、价格、时间和日期</span></a></li><li><a href="lesson-03.html" data-lesson="3"><span class="n">3</span><span>介绍自己：学习和工作</span></a></li><li><a href="lesson-04.html" data-lesson="4"><span class="n">4</span><span>在机场和路上</span></a></li><li><a href="lesson-05.html" data-lesson="5"><span class="n">5</span><span>课堂上：向老师提问</span></a></li><li><a href="lesson-06.html" data-lesson="6"><span class="n">6</span><span>酒店和公寓</span></a></li><li><a href="lesson-07.html" data-lesson="7"><span class="n">7</span><span>和同学、同事闲聊（small talk）</span></a></li><li><a href="lesson-08.html" data-lesson="8"><span class="n">8</span><span>学习和工作中的邮件与消息</span></a></li><li><a href="lesson-09.html" data-lesson="9"><span class="n">9</span><span>咖啡馆、商店和钱</span></a></li><li><a href="lesson-10.html" data-lesson="10"><span class="n">10</span><span>求助、健康和遇到问题</span></a></li></ol><h3>第二单元：迈向 B1</h3><ol><li><a href="lesson-11.html" data-lesson="11"><span class="n">11</span><span>我的一天和日常习惯</span></a></li><li><a href="lesson-12.html" data-lesson="12"><span class="n">12</span><span>此刻：打电话和视频会议</span></a></li><li><a href="lesson-13.html" data-lesson="13"><span class="n">13</span><span>计划和约定：be going to</span></a></li><li><a href="lesson-14.html" data-lesson="14" aria-current=page><span class="n">14</span><span>城市出行：出租车、地铁和问路</span></a></li><li><a href="lesson-15.html" data-lesson="15"><span class="n">15</span><span>听懂大学课：抓住结构、做好笔记</span></a></li><li><a href="lesson-16.html" data-lesson="16"><span class="n">16</span><span>讲述一次旅行：过去时的不规则动词</span></a></li><li><a href="lesson-17.html" data-lesson="17"><span class="n">17</span><span>比较和选择：酒店、课程、公寓</span></a></li><li><a href="lesson-18.html" data-lesson="18"><span class="n">18</span><span>小组合作：提出想法，礼貌地表示不同意</span></a></li><li><a href="lesson-19.html" data-lesson="19"><span class="n">19</span><span>谈谈你的经历：Have you ever…? 和现在完成时</span></a></li><li><a href="lesson-20.html" data-lesson="20"><span class="n">20</span><span>第二单元复习：用两分钟介绍自己</span></a></li></ol><h3>第三单元：迈向 B1+</h3><ol><li><a href="lesson-21.html" data-lesson="21"><span class="n">21</span><span>给教授写邮件：申请延期交作业</span></a></li></ol></div>
+</dialog>
 <script>
 {
 const D={"n": 14, "route": [[11, "我的一天和日常习惯"], [12, "此刻：打电话和视频会议"], [13, "计划和约定：be going to"], [14, "城市出行：出租车、地铁和问路"], [15, "听懂大学课：抓住结构、做好笔记"], [16, "讲述一次旅行：过去时的不规则动词"], [17, "比较和选择：酒店、课程、公寓"], [18, "小组合作：提出想法，礼貌地表示不同意"], [19, "谈谈你的经历：Have you ever…? 和现在完成时"], [20, "第二单元复习：用两分钟介绍自己"]], "snd": [["subway", "美国的地铁。重音在第一部分：SUB-way。在伦敦，人们说 the Underground 或 the Tube。", "Which way is the subway?", "/wɪtʃ weɪ ɪz ðə ˈsʌbweɪ/"], ["straight", "直走。gh 不发音，读起来像 “streit”。ahead 的重音在 “head”。", "Go straight ahead.", "/ɡoʊ streɪt əˈhɛd/"], ["drop me off", "让某人下车。三个词连读成一个：“dropmeoff”。对出租车或 Uber 司机这样说。", "Could you drop me off here?", "/kʊd ju ˈdrɑp mi ˈɔf hɪr/"], ["across from", "在对面，在街道的另一边。重音在 “cross”，from 读得又短又轻。", "The station is across from the bank.", "/ðə ˈsteɪʃən ɪz əˈkrɔs frəm ðə bæŋk/"], ["route", "路线。美国人有两种读法：“raut” 和 “root”，都对。", "What's the best route?", "/wʌts ðə bɛst raʊt/"]], "phr": [["问路", [["Excuse me, how do I get to the subway?", "ɪkˈskjuz mi, haʊ du aɪ ɡɛt tə ðə ˈsʌbweɪ", "打扰一下，请问地铁站怎么走？"], ["Which way is the subway?", "wɪtʃ weɪ ɪz ðə ˈsʌbweɪ", "地铁站在哪个方向？"], ["Is it far from here?", "ɪz ɪt fɑr frəm hɪr", "离这里远吗？"], ["Can I walk there?", "kæn aɪ wɔk ðɛr", "可以走过去吗？"], ["It's a five-minute walk.", "ɪts ə ˈfaɪv ˈmɪnɪt wɔk", "走路五分钟。"]]], ["听懂回答", [["Go straight ahead.", "ɡoʊ streɪt əˈhɛd", "一直往前走。"], ["Turn left at the light.", "tɝn lɛft æt ðə laɪt", "在红绿灯处左转。"], ["Turn right at the corner.", "tɝn raɪt æt ðə ˈkɔrnər", "在拐角处右转。"], ["The station is across from the bank.", "ðə ˈsteɪʃən ɪz əˈkrɔs frəm ðə bæŋk", "车站在银行对面。"], ["It's next to the coffee shop.", "ɪts nɛkst tə ðə ˈkɔfi ʃɑp", "在咖啡店旁边。"], ["It's between the hotel and the park.", "ɪts bɪˈtwin ðə hoʊˈtɛl ənd ðə pɑrk", "在酒店和公园之间。"]]], ["地铁和公交", [["Which line should I take?", "wɪtʃ laɪn ʃʊd aɪ teɪk", "我应该坐哪条线？"], ["Where do I change trains?", "wɛr du aɪ tʃeɪndʒ treɪnz", "我在哪里换乘？"], ["Get off at the next stop.", "ɡɛt ɔf æt ðə nɛkst stɑp", "在下一站下车。"], ["Does this bus go downtown?", "dʌz ðɪs bʌs ɡoʊ ˌdaʊnˈtaʊn", "这辆公交车去市中心吗？"], ["How much is a ticket?", "haʊ mʌtʃ ɪz ə ˈtɪkɪt", "一张票多少钱？"]]], ["出租车和 Uber", [["Can you take me to this address?", "kæn ju teɪk mi tə ðɪs ˈædrɛs", "可以送我到这个地址吗？（给司机看手机）"], ["I'm waiting at the main entrance.", "aɪm ˈweɪtɪŋ æt ðə meɪn ˈɛntrəns", "我在正门等。"], ["My ride is waiting outside.", "maɪ raɪd ɪz ˈweɪtɪŋ ˌaʊtˈsaɪd", "我叫的车在外面等我（ride = 在应用里叫的车）。"], ["Could you drop me off here?", "kʊd ju ˈdrɑp mi ˈɔf hɪr", "可以在这里让我下车吗？"], ["Keep the change.", "kip ðə tʃeɪndʒ", "不用找零了。"]]]], "dlg": [["b", "你", "Excuse me, how do I get to the subway?", "打扰一下，请问地铁站怎么走？"], ["a", "路人", "Go straight ahead and turn left at the light.", "一直往前走，在红绿灯处左转。"], ["b", "你", "Is it far from here?", "离这里远吗？"], ["a", "路人", "No, it's a five-minute walk. The station is across from the bank.", "不远，走路五分钟。车站在银行对面。"], ["b", "你", "Great. Which line should I take to the airport?", "太好了。去机场应该坐哪条线？"], ["a", "路人", "Take the red line, then change to the blue line.", "先坐红线，然后换乘蓝线。"], ["b", "你", "Where do I change trains?", "我在哪里换乘？"], ["a", "路人", "At Central Station. Then get off at the last stop.", "在中央站（Central Station）。然后坐到终点站下车。"], ["b", "你", "Thank you so much!", "非常感谢！"], ["a", "路人", "No problem. Have a good trip!", "不客气。旅途愉快！"]], "qz": [["你要找地铁站。选择正确的问句：", ["Excuse me, how do I get to the subway?", "Excuse me, how I go to subway?", "Excuse me, where is going the subway?"], 0], ["选择正确的句子：", ["Turn left on the light.", "Turn left at the light.", "Turn left in the light."], 1], ["车站在街道另一边，正对着银行。选择：", ["The station is across from the bank.", "The station is opposite of the bank.", "The station is front the bank."], 0], ["你在公交车上。司机让你在下一站下车：", ["Get in at the next stop.", "Get off at the next stop.", "Get out at the next stop."], 1], ["出租车到了。选择正确的句子：", ["Get on the taxi.", "Get in the taxi.", "Get at the taxi."], 1], ["“It's a five-minute walk” 的意思是……", ["走路五分钟。", "开车五分钟。", "休息五分钟。"], 0], ["怎样请 Uber 司机在这里让你下车？", ["Could you drop me off here?", "Could you drop me here off?", "Could you put me out here?"], 0], ["It's ___ the hotel and the park.", ["next", "between", "across"], 1]], "audio": {"url": "../audio/lesson-14-e0dc5ac848fb.mp3", "clips": {"Which way is the subway?": [0.0, 1.834], "Go straight ahead.": [2.054, 3.471], "Could you drop me off here?": [3.691, 5.595], "The station is across from the bank.": [5.815, 8.335], "What's the best route?": [8.555, 10.285], "Excuse me, how do I get to the subway?": [10.505, 13.279], "Is it far from here?": [13.499, 15.16], "Can I walk there?": [15.38, 16.831], "It's a five-minute walk.": [17.051, 18.955], "Turn left at the light.": [19.175, 20.963], "Turn right at the corner.": [21.183, 22.902], "It's next to the coffee shop.": [23.122, 25.397], "It's between the hotel and the park.": [25.617, 28.102], "Which line should I take?": [28.322, 30.052], "Where do I change trains?": [30.272, 32.373], "Get off at the next stop.": [32.593, 34.509], "Does this bus go downtown?": [34.729, 37.005], "How much is a ticket?": [37.225, 38.85], "Can you take me to this address?": [39.07, 41.59], "I'm waiting at the main entrance.": [41.81, 44.039], "My ride is waiting outside.": [44.259, 46.697], "Keep the change.": [46.917, 48.426], "Go straight ahead and turn left at the light.": [51.641, 54.753], "No, it's a five-minute walk. The station is across from the bank.": [56.853, 61.37], "Great. Which line should I take to the airport?": [61.59, 64.713], "Take the red line, then change to the blue line.": [64.933, 68.66], "At Central Station. Then get off at the last stop.": [71.201, 74.615], "Thank you so much!": [74.835, 76.553], "No problem. Have a good trip!": [76.773, 79.002]}, "dialog": [48.646, 79.222], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。", "mark": "标记本课为已完成", "marked": "✓ 本课已完成"}},T=D.t;
@@ -295,6 +316,23 @@ const progress = (() => {
   });
   return {today, read, update, addDay, streak, isDone, setDone};
 })();
+// "All lessons" button: opens the list of all lessons over the current page.
+// Without JavaScript (or with Ctrl/Cmd+click) the button is a plain link to the list on the home page.
+{
+  const menu = document.getElementById('allLessons');
+  const open = e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !menu.showModal) return;
+    e.preventDefault();
+    for (const a of menu.querySelectorAll('a[data-lesson]')) a.classList.toggle('done', progress.isDone(a.dataset.lesson));
+    menu.showModal();
+    const now = menu.querySelector('[aria-current]');
+    if (now) { now.focus({preventScroll: true}); now.scrollIntoView({block: 'center'}); }
+  };
+  document.querySelectorAll('a[data-all]').forEach(a => a.addEventListener('click', open));
+  // A click on the dark area outside the list or on × closes it (Esc works by itself).
+  menu.addEventListener('click', e => { if (e.target === menu || e.target.closest('.x')) menu.close(); });
+  addEventListener('pagehide', () => menu.close());
+}
 
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');

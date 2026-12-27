@@ -63,6 +63,23 @@ p{margin:0 0 12px;max-width:68ch}
 nav.scroll{display:flex;gap:8px;white-space:nowrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
 nav.scroll a{color:var(--ink);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-size:15px}
 nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--ink)}
+nav.scroll{position:sticky;top:0;z-index:5}
+nav.scroll a.all{position:sticky;left:0;z-index:1;background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800;box-shadow:0 0 0 6px var(--bg)}
+.menu{width:min(680px,calc(100vw - 24px));max-width:none;height:fit-content;max-height:min(86vh,86dvh);padding:0;border:0;border-radius:18px;background:var(--bg);color:var(--ink);overflow:hidden}
+.menu[open]{display:flex;flex-direction:column}
+.menu::backdrop{background:rgba(0,0,0,.6)}
+.menu .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 12px 22px;background:var(--sign);color:#121212}
+.menu .bar h2{font-size:24px;margin:0}
+.menu .x{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#121212;color:#fff;font-size:26px;line-height:1}
+.menu .list{overflow-y:auto;overscroll-behavior:contain;padding:0 12px 16px}
+.menu h3{margin:18px 10px 6px;font-size:15px;color:var(--soft)}
+.menu ol{list-style:none;margin:0;padding:0}
+.menu li a{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;min-height:48px;padding:7px 10px;border-radius:12px;color:var(--ink);text-decoration:none;line-height:1.3}
+.menu li a:hover{background:var(--zone)}
+.menu li a:focus-visible{outline-offset:-3px}
+.menu .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-size:15px;font-weight:800}
+.menu .done .n{background:#0a7a3d;color:#fff}
+.menu [aria-current]{background:var(--zone);font-weight:800}.menu [aria-current]:not(.done) .n{background:var(--sign);color:#121212}
 .scroll{overflow-x:auto}.scroll a{flex:none}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -176,7 +193,7 @@ a.play{display:inline-flex;align-items:center;text-decoration:none}
 </header>
 
 <nav class="scroll" aria-label="本课内容">
-<a href="index.html">全部课程</a><a href="#sounds">发音</a><a href="#phrases">句子</a><a href="#grammar">I'd like</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a><a href="review.html">复习</a>
+<a class="all" href="index.html#all" data-all aria-haspopup="dialog"><span aria-hidden="true">☰</span> 全部课程</a><a href="#sounds">发音</a><a href="#phrases">句子</a><a href="#grammar">I'd like</a><a href="#dialog">对话</a><a href="#quiz">测验</a><a href="#homework">作业</a><a href="#next">下一步</a><a href="review.html">复习</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -250,10 +267,14 @@ a.play{display:inline-flex;align-items:center;text-decoration:none}
 <span class="gate">下一课：第7课</span>
 <h2>和同学、同事闲聊（small talk）</h2>
 <p class="lead">轻松聊天：开个头、接着聊、说说周末、礼貌地结束。</p>
-<div class="pager"><a href="lesson-05.html">← 第5课</a><a href="index.html">全部课程</a><a class="go" href="lesson-07.html">第7课 →</a></div>
+<div class="pager"><a href="lesson-05.html">← 第5课</a><a href="index.html#all" data-all aria-haspopup="dialog">全部课程</a><a class="go" href="lesson-07.html">第7课 →</a></div>
 </div>
 </section>
 
+<dialog class="menu" id="allLessons" aria-labelledby="allLessonsTitle">
+<div class="bar"><h2 id="allLessonsTitle">全部课程</h2><button class="x" type="button" aria-label="关闭">×</button></div>
+<div class="list"><h3>第一单元：基础</h3><ol><li><a href="lesson-01.html" data-lesson="1"><span class="n">1</span><span>你好，很高兴认识你</span></a></li><li><a href="lesson-02.html" data-lesson="2"><span class="n">2</span><span>数字、价格、时间和日期</span></a></li><li><a href="lesson-03.html" data-lesson="3"><span class="n">3</span><span>介绍自己：学习和工作</span></a></li><li><a href="lesson-04.html" data-lesson="4"><span class="n">4</span><span>在机场和路上</span></a></li><li><a href="lesson-05.html" data-lesson="5"><span class="n">5</span><span>课堂上：向老师提问</span></a></li><li><a href="lesson-06.html" data-lesson="6" aria-current=page><span class="n">6</span><span>酒店和公寓</span></a></li><li><a href="lesson-07.html" data-lesson="7"><span class="n">7</span><span>和同学、同事闲聊（small talk）</span></a></li><li><a href="lesson-08.html" data-lesson="8"><span class="n">8</span><span>学习和工作中的邮件与消息</span></a></li><li><a href="lesson-09.html" data-lesson="9"><span class="n">9</span><span>咖啡馆、商店和钱</span></a></li><li><a href="lesson-10.html" data-lesson="10"><span class="n">10</span><span>求助、健康和遇到问题</span></a></li></ol><h3>第二单元：迈向 B1</h3><ol><li><a href="lesson-11.html" data-lesson="11"><span class="n">11</span><span>我的一天和日常习惯</span></a></li><li><a href="lesson-12.html" data-lesson="12"><span class="n">12</span><span>此刻：打电话和视频会议</span></a></li><li><a href="lesson-13.html" data-lesson="13"><span class="n">13</span><span>计划和约定：be going to</span></a></li><li><a href="lesson-14.html" data-lesson="14"><span class="n">14</span><span>城市出行：出租车、地铁和问路</span></a></li><li><a href="lesson-15.html" data-lesson="15"><span class="n">15</span><span>听懂大学课：抓住结构、做好笔记</span></a></li><li><a href="lesson-16.html" data-lesson="16"><span class="n">16</span><span>讲述一次旅行：过去时的不规则动词</span></a></li><li><a href="lesson-17.html" data-lesson="17"><span class="n">17</span><span>比较和选择：酒店、课程、公寓</span></a></li><li><a href="lesson-18.html" data-lesson="18"><span class="n">18</span><span>小组合作：提出想法，礼貌地表示不同意</span></a></li><li><a href="lesson-19.html" data-lesson="19"><span class="n">19</span><span>谈谈你的经历：Have you ever…? 和现在完成时</span></a></li><li><a href="lesson-20.html" data-lesson="20"><span class="n">20</span><span>第二单元复习：用两分钟介绍自己</span></a></li></ol><h3>第三单元：迈向 B1+</h3><ol><li><a href="lesson-21.html" data-lesson="21"><span class="n">21</span><span>给教授写邮件：申请延期交作业</span></a></li></ol></div>
+</dialog>
 <script>
 {
 const D={"n": 6, "route": [[1, "你好，很高兴认识你"], [2, "数字、价格、时间和日期"], [3, "介绍自己：学习和工作"], [4, "在机场和路上"], [5, "课堂上：向老师提问"], [6, "酒店和公寓"], [7, "和同学、同事闲聊（small talk）"], [8, "学习和工作中的邮件与消息"], [9, "咖啡馆、商店和钱"], [10, "求助、健康和遇到问题"]], "snd": [["receipt", "收据、小票。p 不发音。", "Can I have a receipt?", "/kæn aɪ hæv ə rɪˈsit/"], ["towel", "毛巾。两个短音节：\"TOW-el\"。", "a clean towel", "/ə klin ˈtaʊəl/"], ["Wi-Fi", "读作\"why-fye\"。", "What's the Wi-Fi password?", "/wʌts ðə ˈwaɪfaɪ ˈpæswɜrd/"], ["key", "钥匙。长音\"ee\"。", "my room key", "/maɪ rum ki/"], ["rent", "房租：每个月为住公寓付的钱。", "How much is the rent?", "/haʊ mʌtʃ ɪz ðə rɛnt/"]], "phr": [["入住和退房", [["I have a reservation.", "aɪ hæv ə ˌrɛzərˈveɪʃən", "我有预订。"], ["I'd like to check in.", "aɪd laɪk tə ˈtʃɛk ɪn", "我想办理入住。"], ["I'd like to check out.", "aɪd laɪk tə ˈtʃɛk aʊt", "我想退房。"], ["For three nights.", "fɔr θri naɪts", "住三晚。"], ["Is breakfast included?", "ɪz ˈbrɛkfəst ɪnˈkludɪd", "含早餐吗？"]]], ["询问", [["What's the Wi-Fi password?", "wʌts ðə ˈwaɪfaɪ ˈpæswɜrd", "Wi-Fi 密码是多少？"], ["What time is checkout?", "wʌt taɪm ɪz ˈtʃɛkaʊt", "几点退房？"], ["Can I leave my luggage here?", "kæn aɪ liv maɪ ˈlʌɡɪdʒ hɪr", "我可以把行李放在这里吗？"], ["Could I have another towel?", "kʊd aɪ hæv əˈnʌðər ˈtaʊəl", "能再给我一条毛巾吗？"]]], ["问题", [["The air conditioning doesn't work.", "ði ɛr kənˈdɪʃənɪŋ ˈdʌzənt wɜrk", "空调坏了。"], ["There is no hot water.", "ðɛr ɪz noʊ hɑt ˈwɔtər", "没有热水。"], ["The room is too noisy.", "ðə rum ɪz tu ˈnɔɪzi", "房间太吵了。"], ["Can I change rooms?", "kæn aɪ tʃeɪndʒ rumz", "我可以换个房间吗？"]]], ["租公寓", [["I'm looking for an apartment.", "aɪm ˈlʊkɪŋ fɔr ən əˈpɑrtmənt", "我在找公寓。"], ["How much is the rent?", "haʊ mʌtʃ ɪz ðə rɛnt", "房租多少钱？"], ["Are utilities included?", "ɑr juˈtɪlətiz ɪnˈkludɪd", "包含水电费吗？（水、电、暖气）"], ["When can I move in?", "wɛn kæn aɪ muv ɪn", "我什么时候可以搬进去？"]]]], "dlg": [["b", "你", "Hi, this is room three-oh-four.", "你好，这里是 304 房间。"], ["a", "前台", "Hello! How can I help you?", "您好！有什么可以帮您？"], ["b", "你", "The air conditioning doesn't work, and it's very hot.", "空调坏了，房间里很热。"], ["a", "前台", "I'm sorry. I'll send someone right away.", "很抱歉。我马上派人过去。"], ["b", "你", "Thank you. Could I also have another towel?", "谢谢。能再给我一条毛巾吗？"], ["a", "前台", "Of course. Anything else?", "当然。还需要别的吗？"], ["b", "你", "What time is checkout tomorrow?", "明天几点退房？"], ["a", "前台", "At eleven a.m. You can leave your luggage here after that.", "上午十一点。之后您可以把行李寄存在这里。"], ["b", "你", "Perfect, thanks!", "太好了，谢谢！"]], "qz": [["礼貌地要一条毛巾：", ["I want towel.", "Could I have a towel?", "Give towel."], 1], ["\"I'd like\" 的意思是……", ["我喜欢", "我想要", "我以前喜欢"], 1], ["选择：I'd like ___ check in.", ["to", "for", "—"], 0], ["怎么问是否含早餐？", ["Is breakfast included?", "Breakfast is?", "Do breakfast include?"], 0], ["选择：The TV ___.", ["doesn't work", "not working is", "isn't work"], 0], ["\"receipt\" 中哪个字母不发音？", ["r", "p", "t"], 1], ["别人问你：\"Would you like some tea?\" 你回答：", ["Yes, please.", "Yes, I like.", "I would."], 0], ["怎么问房租是否包含水电费？", ["Are utilities included?", "Is utility?", "Where utilities?"], 0]], "audio": {"url": "../audio/lesson-06-f6f286f5b963.mp3", "clips": {"Can I have a receipt?": [0.0, 1.637], "a clean towel": [1.857, 3.366], "What's the Wi-Fi password?": [3.586, 5.63], "my room key": [5.85, 7.232], "How much is the rent?": [7.452, 9.054], "I have a reservation.": [9.274, 10.969], "I'd like to check in.": [11.189, 12.919], "I'd like to check out.": [13.139, 14.823], "For three nights.": [15.043, 16.645], "Is breakfast included?": [16.865, 18.873], "What time is checkout?": [19.093, 20.812], "Can I leave my luggage here?": [21.032, 23.133], "Could I have another towel?": [23.353, 25.072], "The air conditioning doesn't work.": [25.292, 27.788], "There is no hot water.": [28.008, 29.819], "The room is too noisy.": [30.039, 31.943], "Can I change rooms?": [32.163, 34.125], "I'm looking for an apartment.": [34.345, 36.203], "Are utilities included?": [36.423, 38.409], "When can I move in?": [38.629, 40.196], "Hi, this is room three-oh-four.": [40.416, 43.411], "Hello! How can I help you?": [43.631, 45.675], "The air conditioning doesn't work, and it's very hot.": [45.895, 50.017], "I'm sorry. I'll send someone right away.": [50.237, 53.011], "Thank you. Could I also have another towel?": [53.231, 55.983], "Of course. Anything else?": [56.203, 58.548], "What time is checkout tomorrow?": [58.768, 60.835], "At eleven a.m. You can leave your luggage here after that.": [61.055, 64.817], "Perfect, thanks!": [65.037, 66.581]}, "dialog": [40.416, 66.801], "error": "无法播放录音。请检查网络连接后重试。"}, "t": {"listen": "收听", "this_lesson": "本课", "tr": ["/", "/"], "right": "正确！", "correct": "正确答案：", "answered": "已回答 {d}/{t} 题。", "v_all": "太棒了，全部正确！可以进入下一课了。", "v_good": "很好！复习一下答错的句子。", "v_again": "复习本课的句子，然后再做一次测验。", "mark": "标记本课为已完成", "marked": "✓ 本课已完成"}},T=D.t;
@@ -295,6 +316,23 @@ const progress = (() => {
   });
   return {today, read, update, addDay, streak, isDone, setDone};
 })();
+// "All lessons" button: opens the list of all lessons over the current page.
+// Without JavaScript (or with Ctrl/Cmd+click) the button is a plain link to the list on the home page.
+{
+  const menu = document.getElementById('allLessons');
+  const open = e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !menu.showModal) return;
+    e.preventDefault();
+    for (const a of menu.querySelectorAll('a[data-lesson]')) a.classList.toggle('done', progress.isDone(a.dataset.lesson));
+    menu.showModal();
+    const now = menu.querySelector('[aria-current]');
+    if (now) { now.focus({preventScroll: true}); now.scrollIntoView({block: 'center'}); }
+  };
+  document.querySelectorAll('a[data-all]').forEach(a => a.addEventListener('click', open));
+  // A click on the dark area outside the list or on × closes it (Esc works by itself).
+  menu.addEventListener('click', e => { if (e.target === menu || e.target.closest('.x')) menu.close(); });
+  addEventListener('pagehide', () => menu.close());
+}
 
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');

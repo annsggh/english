@@ -63,6 +63,23 @@ p{margin:0 0 12px;max-width:68ch}
 nav.scroll{display:flex;gap:8px;white-space:nowrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
 nav.scroll a{color:var(--ink);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-size:15px}
 nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--ink)}
+nav.scroll{position:sticky;top:0;z-index:5}
+nav.scroll a.all{position:sticky;left:0;z-index:1;background:var(--sign);color:#121212;border-color:var(--sign);font-weight:800;box-shadow:0 0 0 6px var(--bg)}
+.menu{width:min(680px,calc(100vw - 24px));max-width:none;height:fit-content;max-height:min(86vh,86dvh);padding:0;border:0;border-radius:18px;background:var(--bg);color:var(--ink);overflow:hidden}
+.menu[open]{display:flex;flex-direction:column}
+.menu::backdrop{background:rgba(0,0,0,.6)}
+.menu .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 12px 22px;background:var(--sign);color:#121212}
+.menu .bar h2{font-size:24px;margin:0}
+.menu .x{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#121212;color:#fff;font-size:26px;line-height:1}
+.menu .list{overflow-y:auto;overscroll-behavior:contain;padding:0 12px 16px}
+.menu h3{margin:18px 10px 6px;font-size:15px;color:var(--soft)}
+.menu ol{list-style:none;margin:0;padding:0}
+.menu li a{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;min-height:48px;padding:7px 10px;border-radius:12px;color:var(--ink);text-decoration:none;line-height:1.3}
+.menu li a:hover{background:var(--zone)}
+.menu li a:focus-visible{outline-offset:-3px}
+.menu .n{width:32px;height:32px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font-size:15px;font-weight:800}
+.menu .done .n{background:#0a7a3d;color:#fff}
+.menu [aria-current]{background:var(--zone);font-weight:800}.menu [aria-current]:not(.done) .n{background:var(--sign);color:#121212}
 .scroll{overflow-x:auto}.scroll a{flex:none}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -176,7 +193,7 @@ a.play{display:inline-flex;align-items:center;text-decoration:none}
 </header>
 
 <nav class="scroll" aria-label="Parti della lezione">
-<a href="index.html">Tutte le lezioni</a><a href="#sounds">Pronuncia</a><a href="#phrases">Frasi</a><a href="#grammar">I'd like</a><a href="#dialog">Dialogo</a><a href="#quiz">Quiz</a><a href="#homework">Compiti</a><a href="#next">Avanti</a><a href="review.html">Ripasso</a>
+<a class="all" href="index.html#all" data-all aria-haspopup="dialog"><span aria-hidden="true">☰</span> Tutte le lezioni</a><a href="#sounds">Pronuncia</a><a href="#phrases">Frasi</a><a href="#grammar">I'd like</a><a href="#dialog">Dialogo</a><a href="#quiz">Quiz</a><a href="#homework">Compiti</a><a href="#next">Avanti</a><a href="review.html">Ripasso</a>
 </nav>
 
 <section class="band zone" id="sounds">
@@ -250,10 +267,14 @@ a.play{display:inline-flex;align-items:center;text-decoration:none}
 <span class="gate">Prossima: lezione 7</span>
 <h2>Small talk con compagni di corso e colleghi</h2>
 <p class="lead">Chiacchiere leggere: cominciare, tenere viva la conversazione, raccontare il weekend e chiudere con gentilezza.</p>
-<div class="pager"><a href="lesson-05.html">← Lezione 5</a><a href="index.html">Tutte le lezioni</a><a class="go" href="lesson-07.html">Lezione 7 →</a></div>
+<div class="pager"><a href="lesson-05.html">← Lezione 5</a><a href="index.html#all" data-all aria-haspopup="dialog">Tutte le lezioni</a><a class="go" href="lesson-07.html">Lezione 7 →</a></div>
 </div>
 </section>
 
+<dialog class="menu" id="allLessons" aria-labelledby="allLessonsTitle">
+<div class="bar"><h2 id="allLessonsTitle">Tutte le lezioni</h2><button class="x" type="button" aria-label="Chiudi">×</button></div>
+<div class="list"><h3>Modulo 1: le basi</h3><ol><li><a href="lesson-01.html" data-lesson="1"><span class="n">1</span><span>Ciao e piacere di conoscerti</span></a></li><li><a href="lesson-02.html" data-lesson="2"><span class="n">2</span><span>Numeri, prezzi, ore e date</span></a></li><li><a href="lesson-03.html" data-lesson="3"><span class="n">3</span><span>Parlare di sé: studio e lavoro</span></a></li><li><a href="lesson-04.html" data-lesson="4"><span class="n">4</span><span>In aeroporto e in viaggio</span></a></li><li><a href="lesson-05.html" data-lesson="5"><span class="n">5</span><span>A lezione: domande al professore</span></a></li><li><a href="lesson-06.html" data-lesson="6" aria-current=page><span class="n">6</span><span>Hotel e appartamenti</span></a></li><li><a href="lesson-07.html" data-lesson="7"><span class="n">7</span><span>Small talk con compagni di corso e colleghi</span></a></li><li><a href="lesson-08.html" data-lesson="8"><span class="n">8</span><span>E-mail e messaggi per studio e lavoro</span></a></li><li><a href="lesson-09.html" data-lesson="9"><span class="n">9</span><span>Bar, negozi e soldi</span></a></li><li><a href="lesson-10.html" data-lesson="10"><span class="n">10</span><span>Aiuto, salute e problemi</span></a></li></ol><h3>Modulo 2: verso il B1</h3><ol><li><a href="lesson-11.html" data-lesson="11"><span class="n">11</span><span>La mia giornata e le mie abitudini</span></a></li><li><a href="lesson-12.html" data-lesson="12"><span class="n">12</span><span>In questo momento: chiamate e videochiamate</span></a></li><li><a href="lesson-13.html" data-lesson="13"><span class="n">13</span><span>Progetti e appuntamenti: be going to</span></a></li><li><a href="lesson-14.html" data-lesson="14"><span class="n">14</span><span>Muoversi in città: taxi, metro e indicazioni</span></a></li><li><a href="lesson-15.html" data-lesson="15"><span class="n">15</span><span>Ascoltare una lezione: seguire la struttura e prendere appunti</span></a></li><li><a href="lesson-16.html" data-lesson="16"><span class="n">16</span><span>Raccontare un viaggio: i verbi irregolari al passato</span></a></li><li><a href="lesson-17.html" data-lesson="17"><span class="n">17</span><span>Confrontare e scegliere: un hotel, un corso, un appartamento</span></a></li><li><a href="lesson-18.html" data-lesson="18"><span class="n">18</span><span>Lavoro di gruppo: proporre idee e dissentire con gentilezza</span></a></li><li><a href="lesson-19.html" data-lesson="19"><span class="n">19</span><span>Le tue esperienze: Have you ever…? e il Present Perfect</span></a></li><li><a href="lesson-20.html" data-lesson="20"><span class="n">20</span><span>Ripasso del modulo 2: parla di te per 2 minuti</span></a></li></ol><h3>Modulo 3: verso il B1+</h3><ol><li><a href="lesson-21.html" data-lesson="21"><span class="n">21</span><span>E-mail a un professore: chiedere più tempo</span></a></li></ol></div>
+</dialog>
 <script>
 {
 const D={"n": 6, "route": [[1, "Ciao e piacere di conoscerti"], [2, "Numeri, prezzi, ore e date"], [3, "Parlare di sé: studio e lavoro"], [4, "In aeroporto e in viaggio"], [5, "A lezione: domande al professore"], [6, "Hotel e appartamenti"], [7, "Small talk con compagni di corso e colleghi"], [8, "E-mail e messaggi per studio e lavoro"], [9, "Bar, negozi e soldi"], [10, "Aiuto, salute e problemi"]], "snd": [["receipt", "La ricevuta, lo scontrino. La p è muta.", "Can I have a receipt?", "/kæn aɪ hæv ə rɪˈsit/"], ["towel", "L'asciugamano. Due parti brevi: \"TÀU-el\".", "a clean towel", "/ə klin ˈtaʊəl/"], ["Wi-Fi", "Si pronuncia \"uài-fai\".", "What's the Wi-Fi password?", "/wʌts ðə ˈwaɪfaɪ ˈpæswɜrd/"], ["key", "La chiave. Una \"i\" lunga.", "my room key", "/maɪ rum ki/"], ["rent", "L'affitto: i soldi che paghi ogni mese per un appartamento.", "How much is the rent?", "/haʊ mʌtʃ ɪz ðə rɛnt/"]], "phr": [["Arrivo e partenza", [["I have a reservation.", "aɪ hæv ə ˌrɛzərˈveɪʃən", "Ho una prenotazione."], ["I'd like to check in.", "aɪd laɪk tə ˈtʃɛk ɪn", "Vorrei fare il check-in."], ["I'd like to check out.", "aɪd laɪk tə ˈtʃɛk aʊt", "Vorrei fare il check-out."], ["For three nights.", "fɔr θri naɪts", "Per tre notti."], ["Is breakfast included?", "ɪz ˈbrɛkfəst ɪnˈkludɪd", "La colazione è inclusa?"]]], ["Chiedere", [["What's the Wi-Fi password?", "wʌts ðə ˈwaɪfaɪ ˈpæswɜrd", "Qual è la password del Wi-Fi?"], ["What time is checkout?", "wʌt taɪm ɪz ˈtʃɛkaʊt", "A che ora è il check-out?"], ["Can I leave my luggage here?", "kæn aɪ liv maɪ ˈlʌɡɪdʒ hɪr", "Posso lasciare qui i bagagli?"], ["Could I have another towel?", "kʊd aɪ hæv əˈnʌðər ˈtaʊəl", "Potrei avere un altro asciugamano?"]]], ["Problemi", [["The air conditioning doesn't work.", "ði ɛr kənˈdɪʃənɪŋ ˈdʌzənt wɜrk", "L'aria condizionata non funziona."], ["There is no hot water.", "ðɛr ɪz noʊ hɑt ˈwɔtər", "Non c'è acqua calda."], ["The room is too noisy.", "ðə rum ɪz tu ˈnɔɪzi", "La camera è troppo rumorosa."], ["Can I change rooms?", "kæn aɪ tʃeɪndʒ rumz", "Posso cambiare camera?"]]], ["Affittare un appartamento", [["I'm looking for an apartment.", "aɪm ˈlʊkɪŋ fɔr ən əˈpɑrtmənt", "Cerco un appartamento."], ["How much is the rent?", "haʊ mʌtʃ ɪz ðə rɛnt", "Quanto è l'affitto?"], ["Are utilities included?", "ɑr juˈtɪlətiz ɪnˈkludɪd", "Le utenze sono incluse? (acqua, luce, riscaldamento)"], ["When can I move in?", "wɛn kæn aɪ muv ɪn", "Quando posso trasferirmi?"]]]], "dlg": [["b", "Tu", "Hi, this is room three-oh-four.", "Salve, chiamo dalla camera trecentoquattro."], ["a", "Reception", "Hello! How can I help you?", "Salve! Come posso aiutarla?"], ["b", "Tu", "The air conditioning doesn't work, and it's very hot.", "L'aria condizionata non funziona e fa molto caldo."], ["a", "Reception", "I'm sorry. I'll send someone right away.", "Mi dispiace. Mando subito qualcuno."], ["b", "Tu", "Thank you. Could I also have another towel?", "Grazie. Potrei avere anche un altro asciugamano?"], ["a", "Reception", "Of course. Anything else?", "Certo. Altro?"], ["b", "Tu", "What time is checkout tomorrow?", "A che ora è il check-out domani?"], ["a", "Reception", "At eleven a.m. You can leave your luggage here after that.", "Alle undici. Dopo può lasciare qui i bagagli."], ["b", "Tu", "Perfect, thanks!", "Perfetto, grazie!"]], "qz": [["Chiedi un asciugamano con gentilezza:", ["I want towel.", "Could I have a towel?", "Give towel."], 1], ["\"I'd like\" vuol dire…", ["adoro", "vorrei", "mi piaceva"], 1], ["Scegli: I'd like ___ check in.", ["to", "for", "—"], 0], ["Come chiedi se la colazione è inclusa?", ["Is breakfast included?", "Breakfast is?", "Do breakfast include?"], 0], ["Scegli: The TV ___.", ["doesn't work", "not working is", "isn't work"], 0], ["In \"receipt\", quale lettera è muta?", ["r", "p", "t"], 1], ["Ti chiedono: \"Would you like some tea?\" Rispondi:", ["Yes, please.", "Yes, I like.", "I would."], 0], ["Come chiedi se le utenze sono incluse?", ["Are utilities included?", "Is utility?", "Where utilities?"], 0]], "audio": {"url": "../audio/lesson-06-f6f286f5b963.mp3", "clips": {"Can I have a receipt?": [0.0, 1.637], "a clean towel": [1.857, 3.366], "What's the Wi-Fi password?": [3.586, 5.63], "my room key": [5.85, 7.232], "How much is the rent?": [7.452, 9.054], "I have a reservation.": [9.274, 10.969], "I'd like to check in.": [11.189, 12.919], "I'd like to check out.": [13.139, 14.823], "For three nights.": [15.043, 16.645], "Is breakfast included?": [16.865, 18.873], "What time is checkout?": [19.093, 20.812], "Can I leave my luggage here?": [21.032, 23.133], "Could I have another towel?": [23.353, 25.072], "The air conditioning doesn't work.": [25.292, 27.788], "There is no hot water.": [28.008, 29.819], "The room is too noisy.": [30.039, 31.943], "Can I change rooms?": [32.163, 34.125], "I'm looking for an apartment.": [34.345, 36.203], "Are utilities included?": [36.423, 38.409], "When can I move in?": [38.629, 40.196], "Hi, this is room three-oh-four.": [40.416, 43.411], "Hello! How can I help you?": [43.631, 45.675], "The air conditioning doesn't work, and it's very hot.": [45.895, 50.017], "I'm sorry. I'll send someone right away.": [50.237, 53.011], "Thank you. Could I also have another towel?": [53.231, 55.983], "Of course. Anything else?": [56.203, 58.548], "What time is checkout tomorrow?": [58.768, 60.835], "At eleven a.m. You can leave your luggage here after that.": [61.055, 64.817], "Perfect, thanks!": [65.037, 66.581]}, "dialog": [40.416, 66.801], "error": "Impossibile riprodurre l’audio. Controlla la connessione e riprova."}, "t": {"listen": "Ascolta", "this_lesson": "questa lezione", "tr": ["/", "/"], "right": "Giusto!", "correct": "Risposta giusta: ", "answered": "{d} di {t} risposte.", "v_all": "Ottimo, tutto giusto! Puoi passare alla prossima lezione.", "v_good": "Brava/o! Ripassa le frasi in cui hai sbagliato.", "v_again": "Ripassa le frasi della lezione e rifai il quiz.", "mark": "Segna la lezione come fatta", "marked": "✓ Lezione fatta"}},T=D.t;
@@ -295,6 +316,23 @@ const progress = (() => {
   });
   return {today, read, update, addDay, streak, isDone, setDone};
 })();
+// "All lessons" button: opens the list of all lessons over the current page.
+// Without JavaScript (or with Ctrl/Cmd+click) the button is a plain link to the list on the home page.
+{
+  const menu = document.getElementById('allLessons');
+  const open = e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !menu.showModal) return;
+    e.preventDefault();
+    for (const a of menu.querySelectorAll('a[data-lesson]')) a.classList.toggle('done', progress.isDone(a.dataset.lesson));
+    menu.showModal();
+    const now = menu.querySelector('[aria-current]');
+    if (now) { now.focus({preventScroll: true}); now.scrollIntoView({block: 'center'}); }
+  };
+  document.querySelectorAll('a[data-all]').forEach(a => a.addEventListener('click', open));
+  // A click on the dark area outside the list or on × closes it (Esc works by itself).
+  menu.addEventListener('click', e => { if (e.target === menu || e.target.closest('.x')) menu.close(); });
+  addEventListener('pagehide', () => menu.close());
+}
 
 $('route').innerHTML=D.route.map(([k,r])=>`<li class="${k===D.n?'now':''}" data-lesson="${k}"><span class="n">${k}</span><a href="lesson-${String(k).padStart(2,'0')}.html">${esc(r)}</a><span class="t">${k===D.n?esc(T.this_lesson):''}</span></li>`).join('');
 $('snd').innerHTML=D.snd.map(s=>`<div class="card"><div class="big">${esc(s[0])}</div><p>${esc(s[1])}</p><div class="ex">${btn(s[2])}<span><b>${esc(s[2])}</b> <span class="note">${esc(s[3])}</span></span></div></div>`).join('');
