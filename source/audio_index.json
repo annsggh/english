@@ -3504,5 +3504,156 @@
     83.949
    ]
   }
+ },
+ "23": {
+  "file": "lesson-23-c1672cff7b1e.mp3",
+  "clips": {
+   "In my view, the author is right.": [
+    0.0,
+    3.355
+   ],
+   "What does the author mean by that?": [
+    3.575,
+    6.339
+   ],
+   "Sorry, I didn't catch that.": [
+    6.559,
+    8.997
+   ],
+   "That's not quite what I meant.": [
+    9.217,
+    11.26
+   ],
+   "Can I jump in here?": [
+    11.48,
+    13.083
+   ],
+   "I have a question about the article.": [
+    13.303,
+    15.555
+   ],
+   "Why do you think that is?": [
+    15.775,
+    17.667
+   ],
+   "Could you say more about that?": [
+    17.887,
+    19.919
+   ],
+   "What does everyone else think?": [
+    20.139,
+    22.566
+   ],
+   "I'm not sure what you mean.": [
+    22.786,
+    24.736
+   ],
+   "Do you mean people like classmates?": [
+    24.956,
+    27.615
+   ],
+   "So you're saying phones can help us?": [
+    27.835,
+    30.471
+   ],
+   "The way I see it, there are two problems.": [
+    30.691,
+    33.918
+   ],
+   "I agree up to a point.": [
+    34.138,
+    36.228
+   ],
+   "I'm not convinced.": [
+    36.448,
+    38.132
+   ],
+   "I think it depends on the person.": [
+    38.352,
+    40.767
+   ],
+   "I'd like to go back to that point.": [
+    40.987,
+    43.321
+   ],
+   "I was going to say the same thing.": [
+    43.541,
+    45.723
+   ],
+   "Good question. Let me think.": [
+    45.943,
+    48.37
+   ],
+   "So, what did you think of the article? Who wants to start?": [
+    48.59,
+    52.177
+   ],
+   "I have a question first. What does the author mean by \"weak ties\"?": [
+    52.397,
+    57.123
+   ],
+   "Good question. Weak ties are people you know, but not very well.": [
+    57.343,
+    61.882
+   ],
+   "Do you mean people like classmates and neighbors?": [
+    62.102,
+    65.655
+   ],
+   "Exactly. The author says phones help us stay in touch with them. Do you agree?": [
+    65.875,
+    70.763
+   ],
+   "I agree up to a point. In my view, a message can't replace a real conversation.": [
+    70.983,
+    76.974
+   ],
+   "Interesting. Why do you think that is?": [
+    77.194,
+    79.864
+   ],
+   "Sorry, I'm not sure what you mean.": [
+    80.084,
+    82.766
+   ],
+   "I mean, what does a conversation give us that a message does not?": [
+    82.986,
+    87.328
+   ],
+   "Oh, I see. Let me think for a second. In a message, you can't hear how the person feels.": [
+    87.548,
+    94.108
+   ]
+  },
+  "dialog": {
+   "ru": [
+    48.59,
+    94.328
+   ],
+   "en": [
+    48.59,
+    94.328
+   ],
+   "es": [
+    48.59,
+    94.328
+   ],
+   "fr": [
+    48.59,
+    94.328
+   ],
+   "de": [
+    48.59,
+    94.328
+   ],
+   "it": [
+    48.59,
+    94.328
+   ],
+   "zh": [
+    48.59,
+    94.328
+   ]
+  }
  }
 }
