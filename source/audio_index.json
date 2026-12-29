@@ -3655,5 +3655,152 @@
     94.328
    ]
   }
+ },
+ "24": {
+  "file": "lesson-24-4dc58638990b.mp3",
+  "clips": {
+   "If it rains, we'll stay home.": [
+    0.0,
+    2.612
+   ],
+   "What happens if I lose my key?": [
+    2.832,
+    5.154
+   ],
+   "When the alarm goes off, everyone goes outside.": [
+    5.374,
+    9.183
+   ],
+   "If you don't hurry, you'll miss your train.": [
+    9.403,
+    11.992
+   ],
+   "I'll call you if anything changes.": [
+    12.212,
+    14.929
+   ],
+   "If you press this button, the door opens.": [
+    15.149,
+    18.457
+   ],
+   "If you lose your key card, you pay thirty dollars.": [
+    18.677,
+    22.648
+   ],
+   "If it snows, the bus is always late.": [
+    22.868,
+    26.282
+   ],
+   "If you need help, call the front desk.": [
+    26.502,
+    29.567
+   ],
+   "If the card doesn't work, try it again.": [
+    29.787,
+    32.805
+   ],
+   "If you smell smoke, leave the building.": [
+    33.025,
+    35.928
+   ],
+   "Don't use the elevator if there's a fire.": [
+    36.148,
+    38.923
+   ],
+   "If you have any questions, just ask.": [
+    39.143,
+    41.987
+   ],
+   "If I miss the bus, I'll take a taxi.": [
+    42.207,
+    44.75
+   ],
+   "If the store is closed, I'll go tomorrow.": [
+    44.97,
+    47.559
+   ],
+   "What if it rains?": [
+    47.779,
+    49.463
+   ],
+   "What will you do if the flight is canceled?": [
+    49.683,
+    52.051
+   ],
+   "Is it okay if I open the window?": [
+    52.271,
+    54.698
+   ],
+   "Welcome! Here's your key card. If you hold it here, the door opens.": [
+    54.918,
+    59.841
+   ],
+   "Thank you. What happens if I lose it?": [
+    60.061,
+    62.801
+   ],
+   "If you lose it, come to the front desk. A new card costs thirty dollars.": [
+    63.021,
+    68.802
+   ],
+   "Okay, I'll be careful. And what if the fire alarm goes off?": [
+    69.022,
+    73.237
+   ],
+   "If it goes off, leave the building. Don't use the elevator.": [
+    73.457,
+    77.544
+   ],
+   "Got it. Is it okay if a friend visits me?": [
+    77.764,
+    80.991
+   ],
+   "Sure. But if your friend stays overnight, you need to tell us.": [
+    81.211,
+    85.612
+   ],
+   "No problem. If she stays, I'll let you know.": [
+    85.832,
+    89.384
+   ],
+   "Great. If you have any questions, just ask. I'm here until midnight.": [
+    89.604,
+    94.794
+   ],
+   "Thanks! If I get lost, I'll come back.": [
+    95.014,
+    98.52
+   ]
+  },
+  "dialog": {
+   "ru": [
+    54.918,
+    98.74
+   ],
+   "en": [
+    54.918,
+    98.74
+   ],
+   "es": [
+    54.918,
+    98.74
+   ],
+   "fr": [
+    54.918,
+    98.74
+   ],
+   "de": [
+    54.918,
+    98.74
+   ],
+   "it": [
+    54.918,
+    98.74
+   ],
+   "zh": [
+    54.918,
+    98.74
+   ]
+  }
  }
 }
