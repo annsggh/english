@@ -170,6 +170,17 @@ SITE = 'https://annsggh.github.io/english/'
 OG_IMAGE = SITE + 'og-image.png'
 # Anna's free game, shown on both home pages.
 GAME_URL = 'https://annsggh.github.io/night-racers/'
+# Telegram practice is kept in the source generator for future daily lessons.
+BOT_URL = 'https://t.me/CuriousFoxEnglishBot'
+BOT_LABEL = {
+    'ru': 'Практиковаться в Telegram бесплатно 🦊',
+    'en': 'Practise in Telegram for free 🦊',
+    'es': 'Practica gratis en Telegram 🦊',
+    'fr': 'Pratiquer gratuitement sur Telegram 🦊',
+    'de': 'Kostenlos auf Telegram üben 🦊',
+    'it': 'Fai pratica gratis su Telegram 🦊',
+    'zh': '在 Telegram 免费练习 🦊',
+}
 # "Practice in the race" button in lessons: lesson number -> game chapter number.
 # The link opens that chapter in the page language (?chapter=N&lang=xx). A lesson without an entry shows no button.
 # Chapters come from the game (Curious Fox Racing v1.8.0); add new lessons here when the game adds chapters.
@@ -601,7 +612,7 @@ def home(lang):
 <span class="gate">{t['game_gate']}</span>
 <h2>{t['game_h']}</h2>
 <p class="lead">{t['game_p']}</p>
-<div class="pager"><a class="go" href="{GAME_URL}" rel="noopener">{t['game_btn']}</a></div>
+<div class="pager"><a class="go" href="{GAME_URL}" rel="noopener">{t['game_btn']}</a><a href="{BOT_URL}" target="_blank" rel="noopener noreferrer">{BOT_LABEL[lang]}</a></div>
 </div>
 </section>
 <section class="band" id="all">
