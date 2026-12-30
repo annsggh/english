@@ -3802,5 +3802,156 @@
     98.74
    ]
   }
+ },
+ "25": {
+  "file": "lesson-25-1bb2196c275e.mp3",
+  "clips": {
+   "I'd like to open a checking account.": [
+    0.0,
+    2.38
+   ],
+   "How much is the security deposit?": [
+    2.6,
+    5.154
+   ],
+   "I need a SIM card with data.": [
+    5.374,
+    7.592
+   ],
+   "Do I have to sign a one-year lease?": [
+    7.812,
+    10.308
+   ],
+   "You have to show your passport.": [
+    10.528,
+    12.746
+   ],
+   "What documents do I need?": [
+    12.966,
+    15.16
+   ],
+   "Do I have to pay a monthly fee?": [
+    15.38,
+    17.935
+   ],
+   "Is there a minimum balance?": [
+    18.155,
+    20.291
+   ],
+   "My card was declined.": [
+    20.511,
+    22.485
+   ],
+   "How much data do I get?": [
+    22.705,
+    24.795
+   ],
+   "Is this plan prepaid?": [
+    25.015,
+    27.012
+   ],
+   "Can I keep my number?": [
+    27.232,
+    28.961
+   ],
+   "I don't have any signal.": [
+    29.181,
+    30.923
+   ],
+   "Is the apartment still available?": [
+    31.143,
+    33.674
+   ],
+   "How much is the rent?": [
+    33.894,
+    35.473
+   ],
+   "Are utilities included?": [
+    35.693,
+    37.679
+   ],
+   "When do I get my deposit back?": [
+    37.899,
+    40.105
+   ],
+   "You don't have to pay today.": [
+    40.325,
+    42.171
+   ],
+   "You can't smoke in the apartment.": [
+    42.391,
+    44.597
+   ],
+   "I'd like to read the lease before I sign it.": [
+    44.817,
+    47.731
+   ],
+   "So, this is the apartment. It's twelve hundred dollars a month.": [
+    47.951,
+    52.27
+   ],
+   "It's very nice. Are utilities included?": [
+    52.49,
+    55.787
+   ],
+   "Water and heat are included. You have to pay for electricity and internet.": [
+    56.007,
+    61.626
+   ],
+   "Okay. How much is the security deposit?": [
+    61.846,
+    65.016
+   ],
+   "It's one month's rent. If there's no damage, you get it back when you move out.": [
+    65.236,
+    71.134
+   ],
+   "No, you don't have to. A six-month lease is fine too.": [
+    74.07,
+    77.878
+   ],
+   "Great. Can I have a cat here?": [
+    78.098,
+    80.328
+   ],
+   "Sorry, you can't have pets. It's in the lease.": [
+    80.548,
+    83.996
+   ],
+   "I understand. I'd like to read the lease before I sign it.": [
+    84.216,
+    88.372
+   ]
+  },
+  "dialog": {
+   "ru": [
+    47.951,
+    88.592
+   ],
+   "en": [
+    47.951,
+    88.592
+   ],
+   "es": [
+    47.951,
+    88.592
+   ],
+   "fr": [
+    47.951,
+    88.592
+   ],
+   "de": [
+    47.951,
+    88.592
+   ],
+   "it": [
+    47.951,
+    88.592
+   ],
+   "zh": [
+    47.951,
+    88.592
+   ]
+  }
  }
 }

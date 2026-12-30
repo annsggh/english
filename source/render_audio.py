@@ -11,6 +11,15 @@ from collections import defaultdict
 from gen import LESSONS
 from piper_tts import PiperVoice, SynthesisConfig
 
+# Words the voice reads wrong as written (SIM -> "S-I-M"); page text stays the same.
+# To re-record a lesson after adding a word here, delete its MP3 first.
+SAY = {'SIM card': 'sim card'}
+
+def spoken(text):
+    for word, say in SAY.items():
+        text = text.replace(word, say)
+    return text
+
 def render(model):
     root = Path(__file__).resolve().parents[1]
     audio = root / 'audio'
@@ -46,7 +55,7 @@ def render(model):
             start = offset()
             pause(.11)
             if text not in cache:
-                cache[text] = b''.join(c.audio_int16_bytes for c in voice.synthesize(text, syn_config=cfg))
+                cache[text] = b''.join(c.audio_int16_bytes for c in voice.synthesize(spoken(text), syn_config=cfg))
                 if len(cache[text]) < sr // 3:
                     raise ValueError(f'No valid speech for {text!r}')
             pcm.extend(cache[text])
