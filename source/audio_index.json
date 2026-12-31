@@ -3953,5 +3953,160 @@
     88.592
    ]
   }
+ },
+ "26": {
+  "file": "lesson-26-dc39c5d5bee1.mp3",
+  "clips": {
+   "The authors argue that sleep is important for learning.": [
+    0.0,
+    3.576
+   ],
+   "There is strong evidence for this idea.": [
+    3.796,
+    6.362
+   ],
+   "The study found a significant difference.": [
+    6.582,
+    9.31
+   ],
+   "I've only read the abstract so far.": [
+    9.53,
+    12.294
+   ],
+   "The results suggest that sleep helps memory.": [
+    12.514,
+    15.637
+   ],
+   "This paper looks at sleep and memory.": [
+    15.857,
+    18.26
+   ],
+   "The study focuses on college students.": [
+    18.48,
+    21.499
+   ],
+   "What is the main argument?": [
+    21.719,
+    23.751
+   ],
+   "The evidence is weak.": [
+    23.971,
+    25.666
+   ],
+   "More research is needed.": [
+    25.886,
+    27.732
+   ],
+   "Many students sleep less than seven hours a night.": [
+    27.952,
+    31.679
+   ],
+   "This study examines how sleep affects memory.": [
+    31.899,
+    35.08
+   ],
+   "We tested two hundred students over four weeks.": [
+    35.3,
+    38.864
+   ],
+   "Students who slept more remembered more words.": [
+    39.084,
+    42.614
+   ],
+   "Our findings suggest that sleep may improve learning.": [
+    42.834,
+    47.246
+   ],
+   "According to the authors, sleep improves memory.": [
+    47.466,
+    51.135
+   ],
+   "What evidence do the authors give?": [
+    51.355,
+    54.083
+   ],
+   "The sample was quite small.": [
+    54.303,
+    56.335
+   ],
+   "I'm not convinced by this argument.": [
+    56.555,
+    59.202
+   ],
+   "What does this term mean?": [
+    59.422,
+    61.941
+   ],
+   "Did you read the article for tomorrow?": [
+    62.161,
+    64.553
+   ],
+   "Only the abstract so far. The authors argue that students need more sleep.": [
+    64.773,
+    70.16
+   ],
+   "What evidence do they give?": [
+    70.38,
+    72.459
+   ],
+   "They tested two hundred students. The ones who slept more remembered more words.": [
+    72.679,
+    78.368
+   ],
+   "Was it a real difference, or just chance?": [
+    78.588,
+    81.838
+   ],
+   "It was significant, so it probably wasn't just chance.": [
+    82.058,
+    85.878
+   ],
+   "So sleep improves learning?": [
+    86.098,
+    88.327
+   ],
+   "Maybe. The authors are careful. They say it may improve learning.": [
+    88.547,
+    92.762
+   ],
+   "Right. It's only one study.": [
+    92.982,
+    95.432
+   ],
+   "Exactly. I'm going to read the full article tonight.": [
+    95.652,
+    99.309
+   ]
+  },
+  "dialog": {
+   "ru": [
+    62.161,
+    99.529
+   ],
+   "en": [
+    62.161,
+    99.529
+   ],
+   "es": [
+    62.161,
+    99.529
+   ],
+   "fr": [
+    62.161,
+    99.529
+   ],
+   "de": [
+    62.161,
+    99.529
+   ],
+   "it": [
+    62.161,
+    99.529
+   ],
+   "zh": [
+    62.161,
+    99.529
+   ]
+  }
  }
 }
