@@ -4108,5 +4108,160 @@
     99.529
    ]
   }
+ },
+ "27": {
+  "file": "lesson-27-67794b419c73.mp3",
+  "clips": {
+   "This museum was built in the nineteenth century.": [
+    0.0,
+    3.17
+   ],
+   "The vase is made of glass.": [
+    3.39,
+    5.596
+   ],
+   "This picture was painted by a young artist.": [
+    5.816,
+    8.625
+   ],
+   "First, the beans are dried in the sun.": [
+    8.845,
+    11.69
+   ],
+   "The study was conducted last year.": [
+    11.91,
+    14.441
+   ],
+   "These coins were found near the river.": [
+    14.661,
+    17.18
+   ],
+   "Flash is not allowed here.": [
+    17.4,
+    19.281
+   ],
+   "When was it built?": [
+    19.501,
+    20.999
+   ],
+   "Who was it painted by?": [
+    21.219,
+    22.937
+   ],
+   "What is it made of?": [
+    23.157,
+    24.783
+   ],
+   "What was it used for?": [
+    25.003,
+    26.71
+   ],
+   "Is the tour included in the price?": [
+    26.93,
+    29.716
+   ],
+   "How is chocolate made?": [
+    29.936,
+    31.747
+   ],
+   "Then they are roasted.": [
+    31.967,
+    33.93
+   ],
+   "After that, sugar and milk are added.": [
+    34.15,
+    37.191
+   ],
+   "Finally, the chocolate is cooled and packed.": [
+    37.411,
+    40.395
+   ],
+   "Two hundred students were invited to take part.": [
+    40.615,
+    43.727
+   ],
+   "The students were divided into two groups.": [
+    43.947,
+    46.803
+   ],
+   "The answers were collected online.": [
+    47.023,
+    49.542
+   ],
+   "The results were published in a journal.": [
+    49.762,
+    52.05
+   ],
+   "Welcome! This house was built for a rich family.": [
+    52.27,
+    55.486
+   ],
+   "It's beautiful. When was it built?": [
+    55.706,
+    58.144
+   ],
+   "In the nineteenth century. It was turned into a museum much later.": [
+    58.364,
+    62.149
+   ],
+   "What was this room used for?": [
+    62.369,
+    64.587
+   ],
+   "It was the kitchen. Hot chocolate was made here every morning.": [
+    64.807,
+    68.673
+   ],
+   "Really? How was it made?": [
+    68.893,
+    70.878
+   ],
+   "The beans were roasted, and then sugar and milk were added.": [
+    71.098,
+    74.767
+   ],
+   "I love this picture. Who was it painted by?": [
+    74.987,
+    77.878
+   ],
+   "Nobody knows. It was found in this house, without a name.": [
+    78.098,
+    82.22
+   ],
+   "What a mystery! Thank you, I learned a lot today.": [
+    82.44,
+    85.783
+   ]
+  },
+  "dialog": {
+   "ru": [
+    52.27,
+    86.003
+   ],
+   "en": [
+    52.27,
+    86.003
+   ],
+   "es": [
+    52.27,
+    86.003
+   ],
+   "fr": [
+    52.27,
+    86.003
+   ],
+   "de": [
+    52.27,
+    86.003
+   ],
+   "it": [
+    52.27,
+    86.003
+   ],
+   "zh": [
+    52.27,
+    86.003
+   ]
+  }
  }
 }
