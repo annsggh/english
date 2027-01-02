@@ -4263,5 +4263,132 @@
     86.003
    ]
   }
+ },
+ "28": {
+  "file": "lesson-28-016a839c6546.mp3",
+  "clips": {
+   "Let's go over today's agenda.": [
+    0.0,
+    2.415
+   ],
+   "Can we start with the update?": [
+    2.635,
+    4.725
+   ],
+   "I'm still working on the dashboard.": [
+    4.945,
+    7.104
+   ],
+   "Can we agree on a deadline?": [
+    7.324,
+    9.507
+   ],
+   "Let's write down the action items.": [
+    9.727,
+    12.374
+   ],
+   "What's on the agenda?": [
+    12.594,
+    14.278
+   ],
+   "Let's keep this brief.": [
+    14.498,
+    16.216
+   ],
+   "I've finished the report.": [
+    16.436,
+    18.375
+   ],
+   "We haven't tested it yet.": [
+    18.595,
+    20.65
+   ],
+   "We're on track.": [
+    20.87,
+    22.252
+   ],
+   "There's a problem with the data.": [
+    22.472,
+    24.446
+   ],
+   "We might need more time.": [
+    24.666,
+    26.686
+   ],
+   "Could you check the numbers?": [
+    26.906,
+    28.81
+   ],
+   "I'll look into it.": [
+    29.03,
+    30.563
+   ],
+   "What are the next steps?": [
+    30.783,
+    32.582
+   ],
+   "I'll send the file by Friday.": [
+    32.802,
+    35.078
+   ],
+   "Let's go over today's agenda. First, the dashboard.": [
+    35.298,
+    39.095
+   ],
+   "I've finished the report, but we haven't tested the dashboard yet.": [
+    39.315,
+    43.552
+   ],
+   "Are we on track?": [
+    43.772,
+    45.305
+   ],
+   "There's a problem with the data. We might need more time.": [
+    45.525,
+    49.147
+   ],
+   "Of course. I'll look into it today.": [
+    51.491,
+    54.301
+   ],
+   "Great. Can you send the file by Friday?": [
+    54.521,
+    57.342
+   ],
+   "Yes. I'll send the file by Friday. Let's write down the action items.": [
+    57.562,
+    62.59
+   ]
+  },
+  "dialog": {
+   "ru": [
+    35.298,
+    62.81
+   ],
+   "en": [
+    35.298,
+    62.81
+   ],
+   "es": [
+    35.298,
+    62.81
+   ],
+   "fr": [
+    35.298,
+    62.81
+   ],
+   "de": [
+    35.298,
+    62.81
+   ],
+   "it": [
+    35.298,
+    62.81
+   ],
+   "zh": [
+    35.298,
+    62.81
+   ]
+  }
  }
 }
